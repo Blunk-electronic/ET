@@ -62,9 +62,10 @@ with et_board_ops_signal_layers;	use et_board_ops_signal_layers;
 package body et_module_read_via is
 
 	use pac_geometry_2;
+	use pac_basic_objects;
 
-
-	via_place			: type_vector_model;
+	-- via_place			: type_vector_model;
+	via_position		: type_object_with_rotation;
 	via_diameter		: type_drill_size;
 	via_category		: type_via_category;
 	via_restring_inner	: type_restring_width; -- CS default DRC
@@ -83,11 +84,11 @@ package body et_module_read_via is
 		kw : constant string := f (line, 1);
 	begin
 		-- CS: In the following: set a corresponding parameter-found-flag
-		if kw = keyword_position then -- position x 22.3 y 23.3
+		if kw = keyword_position then -- position x 22.3 y 23.3 rotation 0.0
 			expect_field_count (line, 5);
 
 			-- extract the position starting at field 2 of line
-			via_place := to_vector_model (line, 2);
+			set_position (via_position, line, 2);
 
 		elsif kw = keyword_via_category then -- category through/buried/...
 			expect_field_count (line, 2);
@@ -142,7 +143,9 @@ package body et_module_read_via is
 		procedure build_through is
 			via : type_via (THROUGH);
 		begin
-			set_place (via, via_place);
+			set_place (via, get_place (via_position));
+			set_rotation (via, get_rotation (via_position));
+
 			set_diameter (via, via_diameter);
 			set_restring_inner (via, via_restring_inner);
 			set_restring_outer (via, via_restring_outer);
@@ -154,7 +157,9 @@ package body et_module_read_via is
 		procedure build_blind_from_top is
 			via : type_via (BLIND_DRILLED_FROM_TOP);
 		begin
-			set_place (via, via_place);
+			set_place (via, get_place (via_position));
+			set_rotation (via, get_rotation (via_position));
+
 			set_diameter (via, via_diameter);
 			set_restring_inner (via, via_restring_inner);
 			set_restring_top (via, via_restring_outer);
@@ -170,7 +175,9 @@ package body et_module_read_via is
 		procedure build_blind_from_bottom is
 			via : type_via (BLIND_DRILLED_FROM_BOTTOM);
 		begin
-			set_place (via, via_place);
+			set_place (via, get_place (via_position));
+			set_rotation (via, get_rotation (via_position));
+
 			set_diameter (via, via_diameter);
 			set_restring_inner (via, via_restring_inner);
 			set_restring_bottom (via, via_restring_outer);
@@ -186,7 +193,9 @@ package body et_module_read_via is
 		procedure build_buried is
 			via : type_via (BURIED);
 		begin
-			set_place (via, via_place);
+			set_place (via, get_place (via_position));
+			set_rotation (via, get_rotation (via_position));
+
 			set_diameter (via, via_diameter);
 			set_restring_inner (via, via_restring_inner);
 			set_buried_layers (via, via_layers_buried);
@@ -211,7 +220,7 @@ package body et_module_read_via is
 		end case;
 
 		-- clean up:
-		via_place := origin;
+		reset_position (via_position);
 		via_diameter := type_drill_size'first;
 		via_category := via_category_default;
 		via_layers_buried := (others => <>);
