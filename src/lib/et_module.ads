@@ -57,9 +57,6 @@ with et_assembly_variant_name;		use et_assembly_variant_name;
 
 with et_meta;						use et_meta;
 
-with et_meta_device_libraries_schematic;	use et_meta_device_libraries_schematic;
-with et_meta_device_libraries_board;		use et_meta_device_libraries_board;
-
 with et_commit;
 with et_text_content;				use et_text_content;
 with et_drawing_frame;
@@ -182,16 +179,6 @@ package et_module is
 
 
 -- CS: Move this stuff to separate packages:
-
-	function get_preferred_device_libraries_schematic (
-		module : in type_generic_module)
-		return pac_library_paths_schematic.list;
-
-
-	function get_preferred_device_libraries_board (
-		module : in type_generic_module)
-		return pac_library_paths_board.list;
-
 
 
 	-- Returns the design rules (both for schematic and board):

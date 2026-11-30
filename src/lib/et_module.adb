@@ -47,22 +47,6 @@ package body et_module is
 
 
 
-
-	function get_preferred_device_libraries_schematic (
-		module : in type_generic_module)
-		return pac_library_paths_schematic.list
-	is (get_device_libraries (module.meta.schematic));
-
-
-	function get_preferred_device_libraries_board (
-		module : in type_generic_module)
-		return pac_library_paths_board.list
-	is (get_device_libraries (module.meta.board));
-
-
-
-
-
 	function get_design_rules (
 		module : in type_generic_module)
 		return type_design_rules

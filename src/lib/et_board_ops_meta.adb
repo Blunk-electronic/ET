@@ -23,7 +23,7 @@
 -- <http://www.gnu.org/licenses/>.                                          --
 ------------------------------------------------------------------------------
 
---   For correct displaying set tab with in your edtior to 4.
+--   For correct displaying set tab width in your editor to 4.
 
 --   The two letters "CS" indicate a "construction site" where things are not
 --   finished yet or intended for the future.
@@ -41,6 +41,7 @@
 
 -- with ada.text_io;			use ada.text_io;
 with et_module;						use et_module;
+with et_module_libraries;			use et_module_libraries;
 with et_module_names;				use et_module_names;
 
 
