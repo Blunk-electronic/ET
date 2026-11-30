@@ -108,7 +108,7 @@ package body et_device_unit is
 	function get_mirror_status (
 		unit	: in type_unit)
 		return string
-	is (type_mirror'image (unit.mirror_status));
+	is (to_string (unit.mirror_status));
 
 
 	procedure set_mirror_status (

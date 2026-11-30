@@ -35,14 +35,16 @@
 --
 --   history of changes:
 --
---   ToDo:
+-- To Do:
+--
+--
 
 
 
 package et_mirroring is
 
 	mirror_prefix : constant string := ("MIRROR_");
-	-- CS: the prefix is probably not required ?
+
 
 
 	-- Objects can be placed mirrored along the x or y axis or not at all.
@@ -53,6 +55,8 @@ package et_mirroring is
 	-- CAUTION: Package et_text derives a subtype from type_mirror !
 
 
+	-- Returns an image of type_mirror and strips
+	-- the prefix "MIRROR_" :
 	function to_string (
 		mirror	: in type_mirror)
 		return string;
@@ -65,6 +69,9 @@ package et_mirroring is
 		return string;
 
 
+	-- Converts a string like "no", "along_x_axis" or
+	-- "along_y_axis" to a type_mirror by prepending
+	-- the prefix "MIRROR_" to the given string first:
 	function to_mirror_style (
 		style : in string)
 		return type_mirror;

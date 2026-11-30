@@ -639,7 +639,7 @@ package body et_module_read_device_electrical is
 			-- extract position of unit starting at field 2
 			set_position (device_unit_position, line, 2);
 
-		elsif kw = keyword_mirrored then -- mirrored no/x_axis/y_axis
+		elsif kw = keyword_mirrored then -- mirrored no/along_x_axis/along_y_axis
 			expect_field_count (line, 2);
 			device_unit_mirror := to_mirror_style (f (line, 2));
 

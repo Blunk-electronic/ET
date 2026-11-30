@@ -35,7 +35,9 @@
 --
 --   history of changes:
 --
---   ToDo:
+-- To Do:
+--
+--
 
 
 -- with ada.text_io;			use ada.text_io;
