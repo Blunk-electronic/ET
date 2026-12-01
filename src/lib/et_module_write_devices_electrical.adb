@@ -47,6 +47,8 @@ with ada.strings;					use ada.strings;
 
 with et_module;						use et_module;
 with et_module_names;				use et_module_names;
+with et_module_libraries;			use et_module_libraries;
+
 with et_schematic_geometry;
 with et_schematic_coordinates;
 
@@ -67,6 +69,7 @@ with et_device_partcode;
 
 with et_package_variant_name;
 
+with et_device_model_names;				use et_device_model_names;
 with et_device_electrical;				use et_device_electrical;
 with et_device_electrical.units;		use et_device_electrical.units;
 with et_devices_electrical;				use et_devices_electrical;
@@ -87,6 +90,8 @@ with et_file_write;						use et_file_write;
 with et_file_sections;					use et_file_sections;
 
 with et_schematic_text;					use et_schematic_text;
+
+with et_meta_device_libraries_schematic;	use et_meta_device_libraries_schematic;
 
 
 package body et_module_write_devices_electrical is
@@ -277,6 +282,10 @@ package body et_module_write_devices_electrical is
 
 
 
+		-- device_library_root : type_library_path_schematic;
+
+
+
 		procedure write (d : in pac_devices_electrical.cursor) is
 			device : type_device_electrical renames element (d);
 
@@ -299,7 +308,16 @@ package body et_module_write_devices_electrical is
 			-- Write the relative path to the device model like
 			-- "model passive/capacitors/capacitor.dev"
 			write (keyword => keyword_model,
-				parameters => get_device_model_name (device));
+				parameters => get_device_model_name (
+					device		=> device));
+
+				-- CS: experimental:
+				-- parameters => get_device_model_name (
+				-- 	device		=> device,
+				-- 	relative	=> true,
+				-- 	root		=> device_library_root));
+
+
 
 			case element (d).appearance is
 				when APPEARANCE_PCB =>
@@ -351,6 +369,9 @@ package body et_module_write_devices_electrical is
 		is
 			pragma unreferenced (module_name);
 		begin
+			-- CS: experimental:
+			--device_library_root := get_first_device_library_root (module);
+
 			section_mark (section_devices, HEADER);
 			iterate (module.devices, write'access);
 			section_mark (section_devices, FOOTER);

@@ -41,6 +41,9 @@
 
 
 -- with ada.text_io;			use ada.text_io;
+
+
+
 package body et_module_libraries is
 
 
@@ -49,6 +52,17 @@ package body et_module_libraries is
 		module : in type_generic_module)
 		return pac_library_paths_schematic.list
 	is (get_device_libraries (module.meta.schematic));
+
+
+	function get_first_device_library_root (
+		module : in type_generic_module)
+		return type_library_path_schematic
+	is begin
+		return get_first (
+			get_preferred_device_libraries_schematic (module));
+	end get_first_device_library_root;
+
+
 
 
 	function get_preferred_device_libraries_board (

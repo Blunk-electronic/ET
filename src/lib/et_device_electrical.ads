@@ -66,6 +66,8 @@ with et_package_model_name;				use et_package_model_name;
 with et_package_variant_name;			use et_package_variant_name;
 with et_package_variant;				use et_package_variant;
 
+with et_meta_device_libraries_schematic;	use et_meta_device_libraries_schematic;
+
 with et_object_status;					use et_object_status;
 with et_unit_name;						use et_unit_name;
 with et_device_units;					use et_device_units;
@@ -240,8 +242,15 @@ package et_device_electrical is
 	-- CS rename to get_device_model_name
 
 
+	-- Returns the name of the device model which
+	-- is a path to a *.dev file like
+	-- $HOME/git/BEL/ET_component_library/devices/passive/capacitors/C_pol.dev
+	-- CS: The parameters "relative" and "root" are experimental
+	-- and have currently no meaning. See body.
 	function get_device_model_name (
-		device : in type_device_electrical)
+		device		: in type_device_electrical;
+		-- relative	: in boolean;
+		root		: in type_library_path_schematic)
 		return string;
 
 

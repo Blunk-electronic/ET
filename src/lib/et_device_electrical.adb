@@ -37,7 +37,9 @@
 --
 
 
--- with ada.text_io;			use ada.text_io;
+with ada.text_io;			use ada.text_io;
+with ada.strings.fixed;
+
 with et_string_processing;			use et_string_processing;
 
 with et_device_library.packages;	use et_device_library.packages;
@@ -280,11 +282,27 @@ package body et_device_electrical is
 
 
 	function get_device_model_name (
-		device : in type_device_electrical)
+		device		: in type_device_electrical;
+		-- relative	: in boolean;
+		root		: in type_library_path_schematic)
 		return string
 	is
+		use ada.strings.fixed;
 		use pac_device_models;
+
+		-- full_name : constant string := to_string (
+		-- 	key (device.model_cursor));
+
+		-- root_string : constant string := to_string (root);
+		-- root_length : natural;
+
 	begin
+		-- put_line ("full_name: " & full_name);
+		-- put_line ("root     : " & root_string);
+
+		-- root_length := root_string'length;
+
+		-- return full_name (root_length + 1 .. full_name'last);
 		return to_string (key (device.model_cursor));
 	end get_device_model_name;
 

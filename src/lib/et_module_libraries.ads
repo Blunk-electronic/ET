@@ -38,8 +38,8 @@
 --
 -- DESCRIPTION:
 --
--- This package is about the paths to the component libraries
--- of a module.
+-- This package is about the paths to the preferred
+-- component libraries of a module.
 -- There are two kinds of libraries:
 -- 1. for electrical devices. This is about device models.
 --
@@ -51,12 +51,15 @@
 --
 --
 
+
 with et_meta;								use et_meta;
 
 with et_meta_device_libraries_schematic;	use et_meta_device_libraries_schematic;
 with et_meta_device_libraries_board;		use et_meta_device_libraries_board;
 
 with et_module;								use et_module;
+
+with et_device_model_names;					use et_device_model_names;
 
 
 package et_module_libraries is
@@ -65,6 +68,11 @@ package et_module_libraries is
 	function get_preferred_device_libraries_schematic (
 		module : in type_generic_module)
 		return pac_library_paths_schematic.list;
+
+
+	function get_first_device_library_root (
+		module : in type_generic_module)
+		return type_library_path_schematic;
 
 
 	-- Non-electrical devices:
