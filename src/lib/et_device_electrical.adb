@@ -302,6 +302,8 @@ package body et_device_electrical is
 
 		-- root_length := root_string'length;
 
+		-- CS: translate something like /home/tom to $HOME ?
+
 		-- return full_name (root_length + 1 .. full_name'last);
 		return to_string (key (device.model_cursor));
 	end get_device_model_name;
