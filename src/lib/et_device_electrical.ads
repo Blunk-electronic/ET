@@ -248,9 +248,9 @@ package et_device_electrical is
 	-- CS: The parameters "relative" and "root" are experimental
 	-- and have currently no meaning. See body.
 	function get_device_model_name (
-		device		: in type_device_electrical;
+		device		: in type_device_electrical)
 		-- relative	: in boolean;
-		root		: in type_library_path_schematic)
+		-- root		: in type_library_path_schematic)
 		return string;
 
 

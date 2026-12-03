@@ -282,9 +282,9 @@ package body et_device_electrical is
 
 
 	function get_device_model_name (
-		device		: in type_device_electrical;
+		device		: in type_device_electrical)
 		-- relative	: in boolean;
-		root		: in type_library_path_schematic)
+		-- root		: in type_library_path_schematic)
 		return string
 	is
 		use ada.strings.fixed;
