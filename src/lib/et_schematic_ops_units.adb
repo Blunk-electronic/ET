@@ -4392,19 +4392,11 @@ package body et_schematic_ops_units is
 					unit		: in out type_device_unit)
 				is
 					pragma unreferenced (unit_name);
-					use et_device_placeholders.symbols;
+
+					meaning : constant type_placeholder_meaning :=
+						get_meaning (placeholder);
 				begin
-					case get_meaning (placeholder) is
-						when NAME =>
-							modify_status (unit.placeholders.name, operation);
-
-						when VALUE =>
-							modify_status (unit.placeholders.value, operation);
-
-						when PURPOSE =>
-							modify_status (unit.placeholders.purpose, operation);
-
-					end case;
+					set_placeholder_status (unit, meaning, operation);
 				end query_unit;
 
 
@@ -4466,30 +4458,26 @@ package body et_schematic_ops_units is
 				procedure query_unit (
 					unit_name	: in type_unit_name;
 					unit		: in out type_device_unit)
-				is
-					unit_position : constant type_vector_model := get_place (unit);
-
-					use et_device_placeholders.symbols;
-				begin
+				is begin
 					if get_sheet (unit) = active_sheet then
 						log (text => to_string (unit_name), level => log_threshold + 2);
 						log_indentation_up;
 
-						if in_catch_zone (unit.placeholders.name, unit_position, catch_zone) then
+						if placeholder_in_catch_zone (unit, NAME, catch_zone) then
 							log (text => to_string (NAME), level => log_threshold + 3);
-							set_proposed (unit.placeholders.name);
+							set_placeholder_status_proposed (unit, NAME);
 							count := count + 1;
 						end if;
 
-						if in_catch_zone (unit.placeholders.value, unit_position, catch_zone) then
+						if placeholder_in_catch_zone (unit, VALUE, catch_zone) then
 							log (text => to_string (VALUE), level => log_threshold + 3);
-							set_proposed (unit.placeholders.value);
+							set_placeholder_status_proposed (unit, VALUE);
 							count := count + 1;
 						end if;
 
-						if in_catch_zone (unit.placeholders.purpose, unit_position, catch_zone) then
+						if placeholder_in_catch_zone (unit, PURPOSE, catch_zone) then
 							log (text => to_string (PURPOSE), level => log_threshold + 3);
-							set_proposed (unit.placeholders.purpose);
+							set_placeholder_status_proposed (unit, PURPOSE);
 							count := count + 1;
 						end if;
 
@@ -4566,11 +4554,9 @@ package body et_schematic_ops_units is
 				procedure query_unit (
 					unit_name	: in type_unit_name;
 					unit		: in out type_device_unit)
-				is
-					use et_device_placeholders.symbols;
-				begin
+				is begin
 					log (text => to_string (unit_name), level => log_threshold + 2);
-					reset_status (unit.placeholders);
+					reset_placeholders_status (unit);
 				end query_unit;
 
 
@@ -4661,41 +4647,40 @@ package body et_schematic_ops_units is
 						proceed := false; -- no further probing required
 					end set_result;
 
-					use et_device_placeholders.symbols;
 				begin
 					log (text => "unit " & to_string (unit_name), level => log_threshold + 2);
 					log_indentation_up;
 
 					case flag is
 						when PROPOSED =>
-							if is_proposed (unit.placeholders.name) then
+							if is_proposed (unit, NAME) then
 								result.meaning := NAME;
 								set_result;
 							end if;
 
-							if is_proposed (unit.placeholders.value) then
+							if is_proposed (unit, VALUE) then
 								result.meaning := VALUE;
 								set_result;
 							end if;
 
-							if is_proposed (unit.placeholders.purpose) then
+							if is_proposed (unit, PURPOSE) then
 								result.meaning := PURPOSE;
 								set_result;
 							end if;
 
 
 						when SELECTED =>
-							if is_selected (unit.placeholders.name) then
+							if is_selected (unit, NAME) then
 								result.meaning := NAME;
 								set_result;
 							end if;
 
-							if is_selected (unit.placeholders.value) then
+							if is_selected (unit, VALUE) then
 								result.meaning := VALUE;
 								set_result;
 							end if;
 
-							if is_selected (unit.placeholders.purpose) then
+							if is_selected (unit, PURPOSE) then
 								result.meaning := PURPOSE;
 								set_result;
 							end if;
@@ -4989,29 +4974,29 @@ package body et_schematic_ops_units is
 
 						case flag is
 							when PROPOSED =>
-								if is_proposed (unit.placeholders.name) then
+								if is_proposed (unit, et_device_placeholders.NAME) then
 									collect (et_device_placeholders.NAME);
 								end if;
 
-								if is_proposed (unit.placeholders.value) then
+								if is_proposed (unit, et_device_placeholders.VALUE) then
 									collect (et_device_placeholders.VALUE);
 								end if;
 
-								if is_proposed (unit.placeholders.purpose) then
+								if is_proposed (unit, et_device_placeholders.PURPOSE) then
 									collect (et_device_placeholders.PURPOSE);
 								end if;
 
 
 							when SELECTED =>
-								if is_selected (unit.placeholders.name) then
+								if is_selected (unit, et_device_placeholders.NAME) then
 									collect (et_device_placeholders.NAME);
 								end if;
 
-								if is_selected (unit.placeholders.value) then
+								if is_selected (unit, et_device_placeholders.VALUE) then
 									collect (et_device_placeholders.VALUE);
 								end if;
 
-								if is_selected (unit.placeholders.purpose) then
+								if is_selected (unit, et_device_placeholders.PURPOSE) then
 									collect (et_device_placeholders.PURPOSE);
 								end if;
 

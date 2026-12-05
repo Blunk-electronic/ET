@@ -152,6 +152,173 @@ package body et_device_unit is
 	end get_placeholders;
 
 
+
+
+	function get_placeholder (
+		unit	: in type_device_unit;
+		meaning	: in type_placeholder_meaning)
+		return type_text_placeholder
+	is
+		p : constant type_text_placeholders := get_placeholders (unit);
+	begin
+		case meaning is
+			when NAME =>
+				return p.name;
+
+			when PURPOSE =>
+				return p.purpose;
+
+			when VALUE =>
+				return p.value;
+		end case;
+	end get_placeholder;
+
+
+
+
+	function get_placeholder_place (
+		unit	: in type_device_unit;
+		meaning	: in type_placeholder_meaning)
+		return type_vector_model
+	is
+		p : constant type_text_placeholders := get_placeholders (unit);
+	begin
+		case meaning is
+			when NAME =>
+				return get_place (p.name);
+
+			when PURPOSE =>
+				return get_place (p.purpose);
+
+			when VALUE =>
+				return get_place (p.value);
+		end case;
+	end get_placeholder_place;
+
+
+
+
+
+	function placeholder_in_catch_zone (
+		unit	: in type_device_unit;
+		meaning	: in type_placeholder_meaning;
+		zone	: in type_catch_zone)
+		return boolean
+	is
+		ph : constant type_text_placeholders := get_placeholders (unit);
+		up : constant type_vector_model := get_place (unit);
+
+		result : boolean := false;
+	begin
+		case meaning is
+			when NAME =>
+				result := in_catch_zone (ph.name, up, zone);
+
+			when PURPOSE =>
+				result := in_catch_zone (ph.purpose, up, zone);
+
+			when VALUE =>
+				result := in_catch_zone (ph.value, up, zone);
+		end case;
+
+		return result;
+	end placeholder_in_catch_zone;
+
+
+
+
+	procedure set_placeholder_status (
+		unit		: in out type_device_unit;
+		meaning		: in type_placeholder_meaning;
+		operation	: in type_status_operation)
+	is begin
+		case meaning is
+			when NAME =>
+				modify_status (unit.placeholders.name, operation);
+
+			when VALUE =>
+				modify_status (unit.placeholders.value, operation);
+
+			when PURPOSE =>
+				modify_status (unit.placeholders.purpose, operation);
+
+		end case;
+	end set_placeholder_status;
+
+
+
+
+	function is_proposed (
+		unit	: in type_device_unit;
+		meaning	: in type_placeholder_meaning)
+		return boolean
+	is begin
+		case meaning is
+			when NAME =>
+				return is_proposed (unit.placeholders.name);
+
+			when VALUE =>
+				return is_proposed (unit.placeholders.value);
+
+			when PURPOSE =>
+				return is_proposed (unit.placeholders.purpose);
+		end case;
+	end is_proposed;
+
+
+
+
+	function is_selected (
+		unit	: in type_device_unit;
+		meaning	: in type_placeholder_meaning)
+		return boolean
+	is begin
+		case meaning is
+			when NAME =>
+				return is_selected (unit.placeholders.name);
+
+			when VALUE =>
+				return is_selected (unit.placeholders.value);
+
+			when PURPOSE =>
+				return is_selected (unit.placeholders.purpose);
+		end case;
+	end is_selected;
+
+
+
+
+
+	procedure set_placeholder_status_proposed (
+		unit		: in out type_device_unit;
+		meaning		: in type_placeholder_meaning)
+	is begin
+		case meaning is
+			when NAME =>
+				set_proposed (unit.placeholders.name);
+
+			when VALUE =>
+				set_proposed (unit.placeholders.value);
+
+			when PURPOSE =>
+				set_proposed (unit.placeholders.purpose);
+
+		end case;
+	end set_placeholder_status_proposed;
+
+
+
+
+	procedure reset_placeholders_status (
+		unit		: in out type_device_unit)
+	is begin
+		reset_status (unit.placeholders);
+	end reset_placeholders_status;
+
+
+
+
+
 	procedure set_placeholders (
 		unit			: in out type_device_unit;
 		placeholders	: in type_text_placeholders)
@@ -212,6 +379,8 @@ package body et_device_unit is
 
 
 
+
+
 	procedure rotate_placeholder (
 		unit		: in out type_device_unit;
 		meaning		: in type_placeholder_meaning;
@@ -245,6 +414,16 @@ package body et_device_unit is
 		end case;
 	end rotate_placeholder;
 
+
+
+
+
+	procedure rotate_placeholders (
+		unit		: in out type_device_unit;
+		rotation	: in type_rotation_model)
+	is begin
+		rotate_placeholders (unit.placeholders, rotation);
+	end rotate_placeholders;
 
 
 

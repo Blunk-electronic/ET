@@ -84,7 +84,11 @@ package body et_device_units is
 	function get_mirror_status (
 		unit	: in pac_units.cursor)
 		return type_mirror
-	is (element (unit).mirror_status);
+	is
+		u : type_device_unit renames element (unit);
+	begin
+		return get_mirror_status (u);
+	end get_mirror_status;
 
 
 

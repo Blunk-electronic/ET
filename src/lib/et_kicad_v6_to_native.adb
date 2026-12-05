@@ -1252,7 +1252,7 @@ package body et_kicad_v6_to_native is
 							-- 	status			=> object_status_default,
 							-- 	placeholders	=> plc);
 
-							new_unit.placeholders := plc;
+							set_placeholders (new_unit, plc);
 						end;
 				end case;
 

@@ -140,7 +140,7 @@ is
 					placeholders := get_default_placeholders (
 						unit_cursors.int, destination);
 
-					unit.placeholders := placeholders;
+					set_placeholders (unit, placeholders);
 
 					add_unit (device, key (unit_cursors.int), unit);
 				end add_real;
@@ -244,7 +244,7 @@ is
 					placeholders := get_default_placeholders (
 						symbol_cursor, destination);
 
-					unit.placeholders := placeholders;
+					set_placeholders (unit, placeholders);
 
 					add_unit (device, key (unit_cursors.ext), unit);
 				end add_real;

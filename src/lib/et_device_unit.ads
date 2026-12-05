@@ -80,19 +80,7 @@ package et_device_unit is
 	-- in both schematic and layout:
 	type type_device_unit (
 		appearance : type_appearance_schematic)
-	is new type_schematic_object with record -- CS make private
-		mirror_status	: type_mirror := MIRROR_NO;
-
-		case appearance is
-			when APPEARANCE_VIRTUAL =>
-				null; -- CS
-
-			when APPEARANCE_PCB =>
-				placeholders : type_text_placeholders;
-		end case;
-		-- The plaeholders have only x/y positions relative
-		-- to the unit position.
-	end record;
+	is new type_schematic_object with private;
 
 
 
@@ -159,12 +147,67 @@ package et_device_unit is
 
 -- PLACEHOLDERS:
 
+	-- CS: Placeholder related stuff should be moved
+	-- to a child package ?
+
 	-- Returns the placeholders of the unit.
 	-- If the unit is virtual, then default placeholders
 	-- are returned:
 	function get_placeholders (
 		unit : in type_device_unit)
 		return type_text_placeholders;
+
+
+	function get_placeholder (
+		unit	: in type_device_unit;
+		meaning	: in type_placeholder_meaning)
+		return type_text_placeholder;
+
+
+	-- Returns the place of a placeholder:
+	function get_placeholder_place (
+		unit	: in type_device_unit;
+		meaning	: in type_placeholder_meaning)
+		return type_vector_model;
+
+
+	function placeholder_in_catch_zone (
+		unit	: in type_device_unit;
+		meaning	: in type_placeholder_meaning;
+		zone	: in type_catch_zone)
+		return boolean;
+
+
+
+	procedure set_placeholder_status ( -- CS rename to reset_status
+		unit		: in out type_device_unit;
+		meaning		: in type_placeholder_meaning;
+		operation	: in type_status_operation);
+
+
+	-- Returns true if the given placeholder is proposed:
+	function is_proposed (
+		unit	: in type_device_unit;
+		meaning	: in type_placeholder_meaning)
+		return boolean;
+
+
+	-- Returns true if the given placeholder is selected:
+	function is_selected (
+		unit	: in type_device_unit;
+		meaning	: in type_placeholder_meaning)
+		return boolean;
+
+
+
+	procedure set_placeholder_status_proposed ( -- CS rename to set_proposed
+		unit		: in out type_device_unit;
+		meaning		: in type_placeholder_meaning);
+
+
+	-- Resets the status of all placeholders:
+	procedure reset_placeholders_status ( -- CS rename to reset_status ?
+		unit		: in out type_device_unit);
 
 
 	-- Assigns the placeholders to the given unit.
@@ -196,6 +239,39 @@ package et_device_unit is
 		meaning		: in type_placeholder_meaning;
 		toggle		: in boolean;
 		rotation	: in type_rotation_documentation);
+
+
+
+	-- If a unit is rotated in the schematic, then according
+	-- to the new rotation of the unit,
+	-- the placeholders must be rotated also. This is
+	-- about the rotation of the placeholders about their own origin
+	-- and the rotation about the origin of the unit:
+	procedure rotate_placeholders (
+		unit		: in out type_device_unit;
+		rotation	: in type_rotation_model);
+
+
+
+
+private
+
+	type type_device_unit (
+		appearance : type_appearance_schematic)
+	is new type_schematic_object with record
+		mirror_status	: type_mirror := MIRROR_NO;
+
+		case appearance is
+			when APPEARANCE_VIRTUAL =>
+				null; -- CS
+
+			when APPEARANCE_PCB =>
+				placeholders : type_text_placeholders;
+		end case;
+		-- The plaeholders have only x/y positions relative
+		-- to the unit position.
+	end record;
+
 
 
 end et_device_unit;

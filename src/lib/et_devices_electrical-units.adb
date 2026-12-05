@@ -433,7 +433,7 @@ package body et_devices_electrical.units is
 		category	: in type_placeholder_meaning)
 		return type_vector_model
 	is
-		-- CS: use renames for unit
+		unit_here : type_device_unit renames element (unit);
 
 		placeholder_position : type_vector_model; -- to be returned
 
@@ -447,22 +447,12 @@ package body et_devices_electrical.units is
 			pragma unreferenced (device_name, device);
 		begin
 			-- get the coordinates of the unit
-			unit_position := get_position (unit);
+			unit_position := get_position (unit_here);
 
 			-- get the coordinates of the placeholder:
-			case category is
-				when NAME =>
-					placeholder_position := get_place (element (unit).placeholders.name);
-
-				when PURPOSE =>
-					placeholder_position := get_place (element (unit).placeholders.purpose);
-
-				when VALUE =>
-					placeholder_position := get_place (element (unit).placeholders.value);
-			end case;
+			placeholder_position := get_placeholder_place (unit_here, category);
 
 			move_by (placeholder_position, unit_position.place);
-
 		end query_unit;
 
 

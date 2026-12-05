@@ -474,9 +474,9 @@ package body et_device_electrical.units is
 
 			-- According to the new rotation of the unit,
 			-- the placeholders must be rotated also. This is
-			-- about the rotation of the about their own origin
+			-- about the rotation of the placeholders about their own origin
 			-- and the rotation about the origin of the unit:
-			rotate_placeholders (unit.placeholders, rotation);
+			rotate_placeholders (unit, rotation);
 		end query_unit;
 
 
