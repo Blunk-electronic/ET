@@ -53,7 +53,7 @@ package et_device_placeholders.symbols is
 	-- This is a placeholder for a name, value or purpose.
 	-- It does not have content yet, but a meaning.
 	-- The position is just x/y relative to the symbol origin.
-	type type_text_placeholder (
+	type type_text_placeholder ( -- CS: make private
 		meaning : type_placeholder_meaning)
 	is new type_text_basic with null record;
 

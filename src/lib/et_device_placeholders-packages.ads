@@ -63,6 +63,7 @@ package et_device_placeholders.packages is
 		meaning		: type_placeholder_meaning := placeholder_meaning_default;
 		anchor_mode	: type_anchor_mode := anchor_mode_default;
 	end record;
+	-- CS: make private
 
 
 	-- Resets size, alignment, status, position,

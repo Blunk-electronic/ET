@@ -96,7 +96,7 @@ package et_schematic_text is
 
 
 	-- These are basic properties a text has got:
-	type type_text_basic is new type_text with record
+	type type_text_basic is new type_text with record -- CS: make private
 		-- CS font : type_font; ?
 		rotation : type_rotation_documentation := type_rotation_documentation'first;
 	end record;
@@ -114,7 +114,9 @@ package et_schematic_text is
 
 
 	-- A free text/note in the schematic:
-	type type_text is new type_text_basic with record -- CS rename to type_free_text ?
+	type type_text is new type_text_basic with record
+	-- CS rename to type_free_text ?
+	-- CS: make private
 		sheet		: type_sheet := type_sheet'first;
 		content		: type_text_content;
 	end record;
