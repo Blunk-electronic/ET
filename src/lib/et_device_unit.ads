@@ -76,14 +76,13 @@ package et_device_unit is
 
 	-- In a schematic we find units spread all over.
 	-- A unit is a subset of a device.
-	-- Placeholders are available if the device appears in both schematic and layout:
-	--	type type_unit (appearance : type_appearance_schematic) is record -- CS make private
-	type type_unit ( -- CS: rename to type_device_unit ?
+	-- Placeholders are available if the device appears
+	-- in both schematic and layout:
+	type type_device_unit (
 		appearance : type_appearance_schematic)
 	is new type_schematic_object with record -- CS make private
-		-- position		: type_object_position; -- incl. rotation and sheet number
 		mirror_status	: type_mirror := MIRROR_NO;
-		-- status			: type_object_status;
+
 		case appearance is
 			when APPEARANCE_VIRTUAL =>
 				null; -- CS
@@ -98,7 +97,7 @@ package et_device_unit is
 
 
 	function is_real (
-		unit : in type_unit)
+		unit : in type_device_unit)
 		return boolean;
 
 
@@ -110,168 +109,50 @@ package et_device_unit is
 		object			: in type_schematic_object'class;
 		mirror			: in type_mirror := MIRROR_NO;
 		placeholders	: in type_text_placeholders := default_text_placeholders)
-		return type_unit;
+		return type_device_unit;
 
-
-	-- Returns x/y position of the given unit:
-	-- function get_place (
-	-- 	unit	: in type_unit)
-	-- 	return type_vector_model;
 
 
 
 	function get_position ( -- CS move to et_schematic_coordinates ?
-		unit	: in type_unit)
+		unit	: in type_device_unit)
 		return type_schematic_object;
 
 
-	-- procedure set_position (
-	-- 	unit		: in out type_unit;
-	-- 	position	: in type_object_position);
 
 
 
 
+-- MIRROR STATUS:
 
 	function get_mirror_status (
-		unit	: in type_unit)
+		unit	: in type_device_unit)
 		return type_mirror;
 
 
 	function get_mirror_status (
-		unit	: in type_unit)
+		unit	: in type_device_unit)
 		return string;
 
 
 	procedure set_mirror_status (
-		unit	: in out type_unit;
+		unit	: in out type_device_unit;
 		mirror	: in type_mirror);
 
 
 	procedure toggle_mirror_status (
-		unit	: in out type_unit);
+		unit	: in out type_device_unit);
 
 
 
 
 
-
-	-- function get_rotation (
-	-- 	unit	: in type_unit)
-	-- 	return type_rotation_model;
-
-
-	-- -- Sets the absolute rotation of a unit:
-	-- procedure set_rotation (
-	-- 	unit		: in out type_unit;
-	-- 	rotation	: in type_rotation_model);
-
-
-	-- Rotates the unit by a given angle:
-	-- procedure rotate_by (
-	-- 	unit		: in out type_unit;
-	-- 	rotation	: in type_rotation_model);
-
-
-
-	-- function get_sheet (
-	-- 	unit	: in type_unit)
-	-- 	return type_sheet;
-
-	-- procedure set_sheet (
-	-- 	unit	: in out type_unit;
-	-- 	sheet	: in type_sheet);
-
-
-
-	-- -- Moves a unit by the given offset:
-	-- procedure move_unit (
-	-- 	unit	: in out type_unit;
-	-- 	offset	: in type_vector_model);
-
-
-	-- -- Moves a unit by the given number of sheets:
-	-- procedure move_unit (
-	-- 	unit	: in out type_unit;
-	-- 	offset	: in type_sheet_relative);
-
-
-
-
-	-- Returns true if the given unit is in
-	-- the given catch zone:
-	-- function in_catch_zone (
-	-- 	unit	: in type_unit;
-	-- 	zone	: in type_catch_zone;
-	-- 	sheet	: in type_sheet)
-	-- 	return boolean;
-
-
-
-	-- -- Returns true if the given unit is
-	-- -- on the given sheet and in the given
-	-- -- rectangular area:
-	-- function on_sheet_and_in_area (
-	-- 	unit	: in type_unit;
-	-- 	sheet	: in type_sheet;
-	-- 	area	: in type_area)
-	-- 	return boolean;
-
-	-- -- Returns true if the given unit is
-	-- -- on the given sheet and if it is selected:
-	-- function on_sheet_and_selected (
-	-- 	unit	: in type_unit;
-	-- 	sheet	: in type_sheet)
-	-- 	return boolean;
 
 
 	procedure unit_not_found (
 		name : in type_unit_name);
 
 
-
-
-	-- procedure set_selected (
-	-- 	unit : in out type_unit);
-
-	-- procedure clear_selected (
-	-- 	unit : in out type_unit);
-
-	-- function is_selected (
-	-- 	unit : in type_unit)
-	-- 	return boolean;
-
-	-- procedure set_proposed (
-	-- 	unit : in out type_unit);
-
-	-- procedure clear_proposed (
-	-- 	unit : in out type_unit);
-
-	-- function is_proposed (
-	-- 	unit : in type_unit)
-	-- 	return boolean;
-
-
-
-
-	-- procedure set_moving (
-	-- 	unit : in out type_unit);
-
-	-- procedure clear_moving (
-	-- 	unit : in out type_unit);
-
-	-- function is_moving (
-	-- 	unit : in type_unit)
-	-- 	return boolean;
-
-	-- procedure modify_status (
-	-- 	unit		: in out type_unit;
-	-- 	operation	: in type_status_operation);
-
-
-
-	-- procedure reset_status (
-	-- 	unit : in out type_unit);
 
 
 
@@ -282,14 +163,14 @@ package et_device_unit is
 	-- If the unit is virtual, then default placeholders
 	-- are returned:
 	function get_placeholders (
-		unit : in type_unit)
+		unit : in type_device_unit)
 		return type_text_placeholders;
 
 
 	-- Assigns the placeholders to the given unit.
 	-- The unit must be real. Otherwise exception is raised:
 	procedure set_placeholders (
-		unit			: in out type_unit;
+		unit			: in out type_device_unit;
 		placeholders	: in type_text_placeholders);
 
 
@@ -299,7 +180,7 @@ package et_device_unit is
 	-- If coordinates is relative, then the placeholder
 	-- is moved by the x/y-distance given by point:
 	procedure move_placeholder (
-		unit		: in out type_unit;
+		unit		: in out type_device_unit;
 		meaning		: in type_placeholder_meaning;
 		coordinates	: in type_coordinates; -- relative/absolute
 		point		: in type_vector_model); -- x/y
@@ -311,7 +192,7 @@ package et_device_unit is
 	-- horizonal and vertical. Otherwise, the rotation is
 	-- set as given by rotation:
 	procedure rotate_placeholder (
-		unit		: in out type_unit;
+		unit		: in out type_device_unit;
 		meaning		: in type_placeholder_meaning;
 		toggle		: in boolean;
 		rotation	: in type_rotation_documentation);

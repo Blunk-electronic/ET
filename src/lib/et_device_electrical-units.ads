@@ -184,7 +184,7 @@ package et_device_electrical.units is
 	procedure add_unit (
 		device	: in out type_device_electrical;
 		name	: in type_unit_name; -- A, B, C, GPIO1
-		unit	: in type_unit);
+		unit	: in type_device_unit);
 
 
 	procedure delete_unit (
@@ -316,7 +316,7 @@ package et_device_electrical.units is
 		unit_cursor	: in pac_units.cursor;
 		process		: not null access procedure (
 				name	: in type_unit_name;
-				unit	: in out type_unit));
+				unit	: in out type_device_unit));
 
 
 

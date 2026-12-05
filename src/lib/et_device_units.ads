@@ -73,7 +73,7 @@ package et_device_units is
 	-- A unit is accessed by its name like "I/O Bank 3" or "PWR" or "A" or "B" ...
 	package pac_units is new indefinite_ordered_maps (
 		key_type		=> type_unit_name,
-		element_type	=> type_unit);
+		element_type	=> type_device_unit);
 
 	use pac_units;
 
@@ -81,7 +81,7 @@ package et_device_units is
 	-- Returns a unit as indicated by unit cursor:
 	function get_unit (
 		unit_cursor	: in pac_units.cursor)
-		return type_unit;
+		return type_device_unit;
 
 
 

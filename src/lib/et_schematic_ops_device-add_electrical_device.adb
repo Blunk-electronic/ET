@@ -264,7 +264,7 @@ is
 			-- This procedure composes the virtual unit and adds
 			-- it to the schematic:
 			procedure add_virtual is
-				unit : constant type_unit := to_unit (
+				unit : constant type_device_unit := to_unit (
 					appearance	=> APPEARANCE_VIRTUAL,
 					object		=> destination);
 			begin
@@ -279,7 +279,7 @@ is
 			-- This procedure composes the real unit and adds
 			-- it to the schematic:
 			procedure add_real is
-				unit : type_unit := to_unit (
+				unit : type_device_unit := to_unit (
 					appearance	=> APPEARANCE_PCB,
 					object		=> destination);
 
@@ -336,7 +336,7 @@ is
 			-- This procedure composes the virtual unit and adds
 			-- it to the schematic:
 			procedure add_virtual is
-				unit : constant type_unit := to_unit (
+				unit : constant type_device_unit := to_unit (
 					appearance	=> APPEARANCE_VIRTUAL,
 					object		=> destination);
 
@@ -356,7 +356,7 @@ is
 				symbol_cursor : pac_symbol_models.cursor;
 				placeholders : type_text_placeholders;
 
-				unit : type_unit := to_unit (
+				unit : type_device_unit := to_unit (
 					appearance	=> APPEARANCE_PCB,
 					object		=> destination);
 			begin

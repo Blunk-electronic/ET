@@ -531,7 +531,7 @@ package body et_schematic_ops_units is
 
 			procedure query_unit (c : in pac_units.cursor) is
 				use pac_unit_names;
-				unit : type_unit renames element (c);
+				unit : type_device_unit renames element (c);
 				name : constant type_unit_name := key (c);
 			begin
 				-- If the unit is on the given sheet then append it to the result:
@@ -2962,7 +2962,7 @@ package body et_schematic_ops_units is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in out type_unit)
+					unit		: in out type_device_unit)
 				is begin
 					if in_catch_zone (unit, catch_zone, active_sheet) then
 						log_indentation_up;
@@ -3063,7 +3063,7 @@ package body et_schematic_ops_units is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in out type_unit)
+					unit		: in out type_device_unit)
 				is begin
 					log (text => to_string (unit_name), level => log_threshold + 2);
 					reset_status (unit);
@@ -3302,7 +3302,7 @@ package body et_schematic_ops_units is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in out type_unit)
+					unit		: in out type_device_unit)
 				is begin
 					if on_sheet_and_in_area (unit, sheet, area) then
 
@@ -3383,7 +3383,7 @@ package body et_schematic_ops_units is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in type_unit)
+					unit		: in type_device_unit)
 				is
 					place : type_vector_model;
 				begin
@@ -3487,7 +3487,7 @@ package body et_schematic_ops_units is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in type_unit)
+					unit		: in type_device_unit)
 				is begin
 					if is_selected (unit) then
 
@@ -3593,7 +3593,7 @@ package body et_schematic_ops_units is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in out type_unit)
+					unit		: in out type_device_unit)
 				is begin
 					if is_selected (unit) then
 
@@ -3681,7 +3681,7 @@ package body et_schematic_ops_units is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in out type_unit)
+					unit		: in out type_device_unit)
 				is begin
 					if is_selected (unit) then
 
@@ -3760,7 +3760,7 @@ package body et_schematic_ops_units is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in out type_unit)
+					unit		: in out type_device_unit)
 				is begin
 					if is_selected (unit) then
 
@@ -3839,7 +3839,7 @@ package body et_schematic_ops_units is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in out type_unit)
+					unit		: in out type_device_unit)
 				is begin
 					-- Log device and unit name:
 					log (text => to_string (device_name, unit_name),
@@ -3941,7 +3941,7 @@ package body et_schematic_ops_units is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in out type_unit)
+					unit		: in out type_device_unit)
 				is begin
 					if is_selected (unit) then
 
@@ -4142,7 +4142,7 @@ package body et_schematic_ops_units is
 
 				procedure move_placeholder (
 					unit_name	: in type_unit_name;
-					unit		: in out type_unit)
+					unit		: in out type_device_unit)
 				is
 					pragma unreferenced (unit_name);
 				begin
@@ -4254,7 +4254,7 @@ package body et_schematic_ops_units is
 
 				procedure rotate_placeholder (
 					name	: in type_unit_name; -- A
-					unit	: in out type_unit)
+					unit	: in out type_device_unit)
 				is
 					pragma unreferenced (name);
 				begin
@@ -4389,7 +4389,7 @@ package body et_schematic_ops_units is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in out type_unit)
+					unit		: in out type_device_unit)
 				is
 					pragma unreferenced (unit_name);
 					use et_device_placeholders.symbols;
@@ -4465,7 +4465,7 @@ package body et_schematic_ops_units is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in out type_unit)
+					unit		: in out type_device_unit)
 				is
 					unit_position : constant type_vector_model := get_place (unit);
 
@@ -4565,7 +4565,7 @@ package body et_schematic_ops_units is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in out type_unit)
+					unit		: in out type_device_unit)
 				is
 					use et_device_placeholders.symbols;
 				begin
@@ -4652,7 +4652,7 @@ package body et_schematic_ops_units is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in type_unit)
+					unit		: in type_device_unit)
 				is
 					procedure set_result is begin
 						log (text => to_string (result.meaning), level => log_threshold + 3);
@@ -4967,7 +4967,7 @@ package body et_schematic_ops_units is
 
 					procedure query_unit (
 						name	: in type_unit_name;
-						unit	: in type_unit)
+						unit	: in type_device_unit)
 					is
 						use et_device_placeholders.symbols;
 

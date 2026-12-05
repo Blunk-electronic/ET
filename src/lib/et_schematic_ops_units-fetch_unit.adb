@@ -106,7 +106,7 @@ is
 
 
 				procedure add_virtual is
-					unit : type_unit (APPEARANCE_VIRTUAL);
+					unit : type_device_unit (APPEARANCE_VIRTUAL);
 				begin
 					unit.set_place (get_place (destination));
 					unit.set_rotation (get_rotation (destination));
@@ -117,7 +117,7 @@ is
 
 
 				procedure add_real is
-					unit : type_unit (APPEARANCE_PCB);
+					unit : type_device_unit (APPEARANCE_PCB);
 
 					use et_device_placeholders.symbols;
 					placeholders : type_text_placeholders;
@@ -202,7 +202,7 @@ is
 
 
 				procedure add_virtual is
-					unit : type_unit (APPEARANCE_VIRTUAL);
+					unit : type_device_unit (APPEARANCE_VIRTUAL);
 				begin
 					unit.set_place (get_place (destination));
 					unit.set_rotation (get_rotation (destination));
@@ -213,7 +213,7 @@ is
 
 
 				procedure add_real is
-					unit : type_unit (APPEARANCE_PCB);
+					unit : type_device_unit (APPEARANCE_PCB);
 
 					use et_device_placeholders.symbols;
 					symbol_cursor : pac_symbol_models.cursor;

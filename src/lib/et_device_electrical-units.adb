@@ -204,7 +204,7 @@ package body et_device_electrical.units is
 	procedure add_unit (
 		device	: in out type_device_electrical;
 		name	: in type_unit_name;
-		unit	: in type_unit)
+		unit	: in type_device_unit)
 	is
 		inserted : boolean;
 		cursor : pac_units.cursor;
@@ -292,7 +292,7 @@ package body et_device_electrical.units is
 
 		procedure query_unit (
 			unit_name	: in type_unit_name;
-			unit		: in type_unit)
+			unit		: in type_device_unit)
 		is
 			pragma unreferenced (unit_name);
 		begin
@@ -366,7 +366,7 @@ package body et_device_electrical.units is
 
 		procedure query_unit (
 			unit_name	: in type_unit_name;
-			unit		: in out type_unit)
+			unit		: in out type_device_unit)
 		is
 			pragma unreferenced (unit_name);
 		begin
@@ -411,7 +411,7 @@ package body et_device_electrical.units is
 
 		procedure query_unit (
 			unit_name	: in type_unit_name;
-			unit		: in out type_unit)
+			unit		: in out type_device_unit)
 		is
 			pragma unreferenced (unit_name);
 		begin
@@ -458,7 +458,7 @@ package body et_device_electrical.units is
 
 		procedure query_unit (
 			unit_name	: in type_unit_name;
-			unit		: in out type_unit)
+			unit		: in out type_device_unit)
 		is
 			pragma unreferenced (unit_name);
 
@@ -506,7 +506,7 @@ package body et_device_electrical.units is
 
 		procedure query_unit (
 			unit_name	: in type_unit_name;
-			unit		: in out type_unit)
+			unit		: in out type_device_unit)
 		is
 			pragma unreferenced (unit_name);
 		begin
@@ -544,7 +544,7 @@ package body et_device_electrical.units is
 		-- if it is on the given sheet:
 		procedure query_unit (
 			unit_name	: in type_unit_name;
-			unit		: in out type_unit)
+			unit		: in out type_device_unit)
 		is
 			pragma unreferenced (unit_name);
 		begin
@@ -578,7 +578,7 @@ package body et_device_electrical.units is
 		-- Make a copy of the given unit.
 		-- This includes placeholders, position,
 		-- rotation and mirror status:
-		unit : type_unit := get_unit (source_unit_cursor);
+		unit : type_device_unit := get_unit (source_unit_cursor);
 
 		c : pac_units.cursor;
 		inserted : boolean;
@@ -616,7 +616,7 @@ package body et_device_electrical.units is
 
 		procedure query_unit (
 			unit_name	: in type_unit_name;
-			unit		: in out type_unit)
+			unit		: in out type_device_unit)
 		is
 			pragma unreferenced (unit_name);
 		begin
@@ -651,7 +651,7 @@ package body et_device_electrical.units is
 
 		procedure query_unit (
 			unit_name	: in type_unit_name;
-			unit		: in out type_unit)
+			unit		: in out type_device_unit)
 		is
 			pragma unreferenced (unit_name);
 		begin
@@ -671,7 +671,7 @@ package body et_device_electrical.units is
 		unit_cursor	: in pac_units.cursor;
 		process		: not null access procedure (
 				name	: in type_unit_name;
-				unit	: in out type_unit))
+				unit	: in out type_device_unit))
 	is begin
 		-- CS: not sure if this is correct:
 		device.units.update_element (unit_cursor, process);

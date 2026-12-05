@@ -1207,7 +1207,7 @@ package body et_kicad_v6_to_native is
 				-- 	sheet		=> sheet_num,
 				-- 	rotation	=> sym.orientation);
 
-				new_unit : type_unit (element.appearance);
+				new_unit : type_device_unit (element.appearance);
 			begin
 				set_place (new_unit, flip_sheet_y (
 					sym.position, containing.data.paper_height));

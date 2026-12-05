@@ -998,7 +998,7 @@ procedure draw_units is
 			-- This procedure queries a unit:
 			procedure query_unit (
 				unit_name	: in type_unit_name;
-				unit		: in type_unit)
+				unit		: in type_device_unit)
 			is
 				-- Get the position of the unit candidate as it is
 				-- in the schematic database:
@@ -1377,7 +1377,7 @@ procedure draw_units is
 			-- This procedure queries a unit:
 			procedure query_unit (
 				unit_name	: in type_unit_name;
-				unit		: in type_unit)
+				unit		: in type_device_unit)
 			is
 				use et_schematic_ops_groups;
 

@@ -2733,8 +2733,8 @@ package body et_kicad_to_native is
 				unit_cursor_native	: et_device_units.pac_units.cursor;
 				unit_inserted		: boolean;
 
-				unit_native_virtual	: et_device_unit.type_unit (APPEARANCE_VIRTUAL);
-				unit_native_real	: et_device_unit.type_unit (APPEARANCE_PCB);
+				unit_native_virtual	: et_device_unit.type_device_unit (APPEARANCE_VIRTUAL);
+				unit_native_real	: et_device_unit.type_device_unit (APPEARANCE_PCB);
 
 				use et_device_unit;
 				use et_object_status;

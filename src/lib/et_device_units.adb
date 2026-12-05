@@ -50,7 +50,7 @@ package body et_device_units is
 
 	function get_unit (
 		unit_cursor : in pac_units.cursor)
-		return type_unit
+		return type_device_unit
 	is (element (unit_cursor));
 
 
@@ -63,7 +63,7 @@ package body et_device_units is
 		unit_cursor	: in pac_units.cursor)
 		return type_vector_model
 	is
-		u : type_unit renames element (unit_cursor);
+		u : type_device_unit renames element (unit_cursor);
 	begin
 		return get_place (u);
 	end get_place;
@@ -222,7 +222,7 @@ package body et_device_units is
 			c : in pac_units.cursor)
 		is
 			use pac_units;
-			unit : type_unit renames element (c);
+			unit : type_device_unit renames element (c);
 			sheet : type_sheet;
 		begin
 			sheet := get_sheet (unit);
@@ -304,7 +304,7 @@ package body et_device_units is
 		end ins_LF;
 
 
-		unit : type_unit renames element (unit_cursor);
+		unit : type_device_unit renames element (unit_cursor);
 
 	begin
 		case level is

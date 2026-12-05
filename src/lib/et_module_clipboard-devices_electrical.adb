@@ -95,7 +95,7 @@ package body et_module_clipboard.devices_electrical is
 				device		: in out type_device_electrical)
 			is
 				use pac_units;
-				unit : constant type_unit := element (unit_cursor);
+				unit : constant type_device_unit := element (unit_cursor);
 			begin
 				log (text => "insert unit " & to_string (unit_name),
 					level => log_threshold + 2);
@@ -190,7 +190,7 @@ package body et_module_clipboard.devices_electrical is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in type_unit)
+					unit		: in type_device_unit)
 				is
 					use et_devices_electrical.units;
 				begin
@@ -288,7 +288,7 @@ package body et_module_clipboard.devices_electrical is
 
 				procedure query_unit (
 					unit_name	: in type_unit_name;
-					unit		: in type_unit)
+					unit		: in type_device_unit)
 				is
 					pragma unreferenced (unit);
 					use et_schematic_ops_units;
