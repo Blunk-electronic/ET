@@ -281,7 +281,7 @@ package body et_device_electrical.units is
 	function get_position (
 		device	: in type_device_electrical;
 		unit	: in type_unit_name)
-		return type_schematic_object
+		return type_schematic_object'class
 	is
 		-- Locate the given unit in the device:
 		unit_cursor : constant pac_units.cursor :=

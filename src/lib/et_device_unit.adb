@@ -82,10 +82,10 @@ package body et_device_unit is
 
 
 
-	function get_position (
-		unit	: in type_unit)
-		return type_schematic_object
-	is (type_schematic_object (unit));
+	-- function get_position (
+	-- 	unit	: in type_unit)
+	-- 	return type_schematic_object
+	-- is (type_schematic_object (unit));
 
 
 

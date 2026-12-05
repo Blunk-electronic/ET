@@ -289,6 +289,14 @@ package body et_schematic_coordinates is
 
 
 
+	function get_position (
+		object	: in type_schematic_object)
+		return type_schematic_object'class
+	is begin
+		return type_schematic_object (object);
+	end get_position;
+
+
 
 
 	function get_position (

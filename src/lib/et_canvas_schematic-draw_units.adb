@@ -1002,7 +1002,7 @@ procedure draw_units is
 			is
 				-- Get the position of the unit candidate as it is
 				-- in the schematic database:
-				unit_position : constant type_schematic_object :=
+				unit_position : constant type_schematic_object'class :=
 					get_position (unit);
 
 				unit_place : type_vector_model; -- x/y
@@ -1383,7 +1383,7 @@ procedure draw_units is
 
 				-- Get the position of the unit candidate as it is
 				-- in the clipboard:
-				unit_position : constant type_schematic_object :=
+				unit_position : constant type_schematic_object'class :=
 					get_position (unit);
 
 				unit_place : type_vector_model; -- x/y

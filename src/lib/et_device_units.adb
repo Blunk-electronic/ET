@@ -77,7 +77,7 @@ package body et_device_units is
 
 	function get_position (
 		unit	: in pac_units.cursor)
-		return type_schematic_object
+		return type_schematic_object'class
 	is (get_position (element (unit)));
 
 
@@ -261,7 +261,7 @@ package body et_device_units is
 		is begin
 			list.insert (
 				key (cursor),
-				get_position (cursor));
+				type_schematic_object (get_position (cursor)));
 		end query_unit;
 
 	begin

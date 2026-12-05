@@ -101,7 +101,7 @@ package et_device_units is
 
 	function get_position (
 		unit	: in pac_units.cursor)
-		return type_schematic_object;
+		return type_schematic_object'class;
 
 
 

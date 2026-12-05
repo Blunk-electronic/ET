@@ -180,6 +180,10 @@ package et_schematic_coordinates is
 		from	: in type_field_count_positive);
 
 
+	function get_position (
+		object	: in type_schematic_object)
+		return type_schematic_object'class;
+
 
 	-- This function returns the given object position
 	-- as string formatted as follows:

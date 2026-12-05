@@ -222,7 +222,7 @@ package et_device_electrical.units is
 	function get_position (
 		device	: in type_device_electrical; -- R2
 		unit	: in type_unit_name) -- A, B, C
-		return type_schematic_object;
+		return type_schematic_object'class;
 
 
 	function get_unit_positions (
