@@ -197,23 +197,23 @@ package body et_symbol_read_text is
 		-- placeholder would overwrite the previous one.
 
 		case symbol_placeholder_meaning is
-			when NAME =>
+			when MEANING_NAME =>
 				symbol.placeholders.name := (symbol_text_base with
-					meaning		=> symbol_placeholder_meaning);
+					meaning => symbol_placeholder_meaning);
 
 				symbol.placeholders.name.set_place (symbol_text_position);
 
 
-			when VALUE =>
+			when MEANING_VALUE =>
 				symbol.placeholders.value := (symbol_text_base with
-					meaning		=> symbol_placeholder_meaning);
+					meaning => symbol_placeholder_meaning);
 
 				symbol.placeholders.value.set_place (symbol_text_position);
 
 
-			when PURPOSE =>
+			when MEANING_PURPOSE =>
 				symbol.placeholders.purpose := (symbol_text_base with
-					meaning		=> symbol_placeholder_meaning);
+					meaning => symbol_placeholder_meaning);
 
 				symbol.placeholders.purpose.set_place (symbol_text_position);
 

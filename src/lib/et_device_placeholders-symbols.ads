@@ -74,9 +74,9 @@ package et_device_placeholders.symbols is
 
 
 	type type_text_placeholders is record
-		name	: type_text_placeholder (meaning => et_device_placeholders.NAME);
-		value	: type_text_placeholder (meaning => et_device_placeholders.VALUE);
-		purpose	: type_text_placeholder (meaning => et_device_placeholders.PURPOSE);
+		name	: type_text_placeholder (meaning => MEANING_NAME);
+		value	: type_text_placeholder (meaning => MEANING_VALUE);
+		purpose	: type_text_placeholder (meaning => MEANING_PURPOSE);
 	end record;
 
 

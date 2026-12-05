@@ -6,7 +6,7 @@
 --                                                                          --
 --                              S p e c                                     --
 --                                                                          --
--- Copyright (C) 2017 - 2025                                                --
+-- Copyright (C) 2017 - 2026                                                --
 -- Mario Blunk / Blunk electronic                                           --
 -- Buchfinkenweg 3 / 99097 Erfurt / Germany                                 --
 --                                                                          --
@@ -23,7 +23,7 @@
 -- <http://www.gnu.org/licenses/>.                                          --
 ------------------------------------------------------------------------------
 
---   For correct displaying set tab width in your edtior to 4.
+--   For correct displaying set tab width in your editor to 4.
 
 --   The two letters "CS" indicate a "construction site" where things are not
 --   finished yet or intended for the future.
@@ -35,29 +35,32 @@
 --
 --   history of changes:
 --
---   to do:
-
+-- To Do:
+-- 1. rename this package to et_device_unit_placeholder ?
 
 
 
 
 package et_device_placeholders is
 
+	meaning_prefix : constant string := ("MEANING_");
 
 
 	-- Text placeholders have a meaning:
 	type type_placeholder_meaning is (
-		NAME,	-- for things like R301 or X9
-		VALUE,	-- for component values like "200R"
-		PURPOSE	-- for the purpose of the component in the design.
+		MEANING_NAME,	-- for things like R301 or X9
+		MEANING_VALUE,	-- for component values like "200R"
+		MEANING_PURPOSE	-- for the purpose of the component in the design.
 		-- CS partcode ?
 		);
-	-- CS use prefix
 
 
-	placeholder_meaning_default : constant type_placeholder_meaning := NAME;
+
+	placeholder_meaning_default : constant type_placeholder_meaning := MEANING_NAME;
 
 
+	-- Returns an image of type_placeholder_meaning
+	-- and strips the prefix:
 	function to_string (
 		text_meaning : in type_placeholder_meaning)
 		return string;

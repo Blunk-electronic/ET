@@ -989,13 +989,13 @@ package body et_cp_schematic_unit is
 			-- Set the meaning according to the active noun:
 			case noun is
 				when NOUN_NAME =>
-					meaning := NAME;
+					meaning := MEANING_NAME;
 
 				when NOUN_VALUE =>
-					meaning := VALUE;
+					meaning := MEANING_VALUE;
 
 				when NOUN_PURPOSE =>
-					meaning := PURPOSE;
+					meaning := MEANING_PURPOSE;
 
 				-- CS partcode ?
 
@@ -1085,13 +1085,13 @@ package body et_cp_schematic_unit is
 			-- Set the meaning according to the active noun:
 			case noun is
 				when NOUN_NAME =>
-					meaning := NAME;
+					meaning := MEANING_NAME;
 
 				when NOUN_VALUE =>
-					meaning := VALUE;
+					meaning := MEANING_VALUE;
 
 				when NOUN_PURPOSE =>
-					meaning := PURPOSE;
+					meaning := MEANING_PURPOSE;
 
 				-- CS partcode ?
 

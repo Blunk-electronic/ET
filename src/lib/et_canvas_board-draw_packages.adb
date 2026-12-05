@@ -180,9 +180,9 @@ procedure draw_packages is
 			use et_device_purpose;
 		begin
 			case placeholder.meaning is
-				when NAME		=> result := to_content (to_string (device_name));
-				when VALUE		=> result := to_content (to_string (device_value));
-				when PURPOSE	=> result := to_content (to_string (device_purpose));
+				when MEANING_NAME		=> result := to_content (to_string (device_name));
+				when MEANING_VALUE		=> result := to_content (to_string (device_value));
+				when MEANING_PURPOSE	=> result := to_content (to_string (device_purpose));
 			end case;
 
 			return result;

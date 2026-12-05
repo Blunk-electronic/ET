@@ -181,9 +181,9 @@ package body et_module_write_devices_electrical is
 				if element (unit_cursor).appearance = APPEARANCE_PCB then
 					section_mark (section_placeholders, HEADER);
 
-					write_placeholder (get_placeholder (element (unit_cursor), et_device_placeholders.NAME));
-					write_placeholder (get_placeholder (element (unit_cursor), et_device_placeholders.VALUE));
-					write_placeholder (get_placeholder (element (unit_cursor), et_device_placeholders.PURPOSE));
+					write_placeholder (get_placeholder (element (unit_cursor), et_device_placeholders.MEANING_NAME));
+					write_placeholder (get_placeholder (element (unit_cursor), et_device_placeholders.MEANING_VALUE));
+					write_placeholder (get_placeholder (element (unit_cursor), et_device_placeholders.MEANING_PURPOSE));
 					--write_placeholder (element (unit_cursor).partcode);
 
 					section_mark (section_placeholders, FOOTER);

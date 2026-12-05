@@ -15,7 +15,7 @@
 -- Software  Foundation;  either version 3,  or (at your  option) any later --
 -- version. This library is distributed in the hope that it will be useful, --
 -- but WITHOUT ANY WARRANTY;  without even the implied warranty of MERCHAN- --
--- TABILITY or FITNESS FOR A PARTICULAR PURPOSE.                            --
+-- TABILITY or FITNESS FOR A PARTICULAR MEANING_PURPOSE.                            --
 --                                                                          --
 -- You should have received a copy of the GNU General Public License and    --
 -- a copy of the GCC Runtime Library Exception along with this program;     --
@@ -4463,21 +4463,21 @@ package body et_schematic_ops_units is
 						log (text => to_string (unit_name), level => log_threshold + 2);
 						log_indentation_up;
 
-						if placeholder_in_catch_zone (unit, NAME, catch_zone) then
-							log (text => to_string (NAME), level => log_threshold + 3);
-							set_placeholder_status_proposed (unit, NAME);
+						if placeholder_in_catch_zone (unit, MEANING_NAME, catch_zone) then
+							log (text => to_string (MEANING_NAME), level => log_threshold + 3);
+							set_placeholder_status_proposed (unit, MEANING_NAME);
 							count := count + 1;
 						end if;
 
-						if placeholder_in_catch_zone (unit, VALUE, catch_zone) then
-							log (text => to_string (VALUE), level => log_threshold + 3);
-							set_placeholder_status_proposed (unit, VALUE);
+						if placeholder_in_catch_zone (unit, MEANING_VALUE, catch_zone) then
+							log (text => to_string (MEANING_VALUE), level => log_threshold + 3);
+							set_placeholder_status_proposed (unit, MEANING_VALUE);
 							count := count + 1;
 						end if;
 
-						if placeholder_in_catch_zone (unit, PURPOSE, catch_zone) then
-							log (text => to_string (PURPOSE), level => log_threshold + 3);
-							set_placeholder_status_proposed (unit, PURPOSE);
+						if placeholder_in_catch_zone (unit, MEANING_PURPOSE, catch_zone) then
+							log (text => to_string (MEANING_PURPOSE), level => log_threshold + 3);
+							set_placeholder_status_proposed (unit, MEANING_PURPOSE);
 							count := count + 1;
 						end if;
 
@@ -4653,35 +4653,35 @@ package body et_schematic_ops_units is
 
 					case flag is
 						when PROPOSED =>
-							if is_proposed (unit, NAME) then
-								result.meaning := NAME;
+							if is_proposed (unit, MEANING_NAME) then
+								result.meaning := MEANING_NAME;
 								set_result;
 							end if;
 
-							if is_proposed (unit, VALUE) then
-								result.meaning := VALUE;
+							if is_proposed (unit, MEANING_VALUE) then
+								result.meaning := MEANING_VALUE;
 								set_result;
 							end if;
 
-							if is_proposed (unit, PURPOSE) then
-								result.meaning := PURPOSE;
+							if is_proposed (unit, MEANING_PURPOSE) then
+								result.meaning := MEANING_PURPOSE;
 								set_result;
 							end if;
 
 
 						when SELECTED =>
-							if is_selected (unit, NAME) then
-								result.meaning := NAME;
+							if is_selected (unit, MEANING_NAME) then
+								result.meaning := MEANING_NAME;
 								set_result;
 							end if;
 
-							if is_selected (unit, VALUE) then
-								result.meaning := VALUE;
+							if is_selected (unit, MEANING_VALUE) then
+								result.meaning := MEANING_VALUE;
 								set_result;
 							end if;
 
-							if is_selected (unit, PURPOSE) then
-								result.meaning := PURPOSE;
+							if is_selected (unit, MEANING_PURPOSE) then
+								result.meaning := MEANING_PURPOSE;
 								set_result;
 							end if;
 
@@ -4974,30 +4974,30 @@ package body et_schematic_ops_units is
 
 						case flag is
 							when PROPOSED =>
-								if is_proposed (unit, et_device_placeholders.NAME) then
-									collect (et_device_placeholders.NAME);
+								if is_proposed (unit, et_device_placeholders.MEANING_NAME) then
+									collect (et_device_placeholders.MEANING_NAME);
 								end if;
 
-								if is_proposed (unit, et_device_placeholders.VALUE) then
-									collect (et_device_placeholders.VALUE);
+								if is_proposed (unit, et_device_placeholders.MEANING_VALUE) then
+									collect (et_device_placeholders.MEANING_VALUE);
 								end if;
 
-								if is_proposed (unit, et_device_placeholders.PURPOSE) then
-									collect (et_device_placeholders.PURPOSE);
+								if is_proposed (unit, et_device_placeholders.MEANING_PURPOSE) then
+									collect (et_device_placeholders.MEANING_PURPOSE);
 								end if;
 
 
 							when SELECTED =>
-								if is_selected (unit, et_device_placeholders.NAME) then
-									collect (et_device_placeholders.NAME);
+								if is_selected (unit, et_device_placeholders.MEANING_NAME) then
+									collect (et_device_placeholders.MEANING_NAME);
 								end if;
 
-								if is_selected (unit, et_device_placeholders.VALUE) then
-									collect (et_device_placeholders.VALUE);
+								if is_selected (unit, et_device_placeholders.MEANING_VALUE) then
+									collect (et_device_placeholders.MEANING_VALUE);
 								end if;
 
-								if is_selected (unit, et_device_placeholders.PURPOSE) then
-									collect (et_device_placeholders.PURPOSE);
+								if is_selected (unit, et_device_placeholders.MEANING_PURPOSE) then
+									collect (et_device_placeholders.MEANING_PURPOSE);
 								end if;
 
 
@@ -5010,7 +5010,7 @@ package body et_schematic_ops_units is
 
 				begin
 					if is_real (device) then -- Only real devices have placeholders.
-						log (text => to_string (name), level => log_threshold + 3);
+						log (text => to_string (MEANING_NAME), level => log_threshold + 3);
 						log_indentation_up;
 
 						log (text => "query units", level => log_threshold + 4);

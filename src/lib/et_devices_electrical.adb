@@ -376,9 +376,9 @@ package body et_devices_electrical is
 		use et_device_placeholders;
 	begin
 		case placeholder.meaning is
-			when NAME		=> result := to_content (to_string (key (device_cursor)));
-			when VALUE		=> result := to_content (to_string (get_value (device)));
-			when PURPOSE	=> result := to_content (to_string (get_purpose (device)));
+			when MEANING_NAME		=> result := to_content (to_string (key (device_cursor)));
+			when MEANING_VALUE		=> result := to_content (to_string (get_value (device)));
+			when MEANING_PURPOSE	=> result := to_content (to_string (get_purpose (device)));
 		end case;
 
 		return result;

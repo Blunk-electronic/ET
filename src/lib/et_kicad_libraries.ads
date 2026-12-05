@@ -76,7 +76,7 @@ with et_package_variant;		use et_package_variant;
 with et_package_variant_terminal_port_map;	use et_package_variant_terminal_port_map;
 with et_package_model_name;		use et_package_model_name;
 
-with et_device_placeholders;
+with et_device_placeholders;			use et_device_placeholders;
 with et_device_placeholders.symbols;	use et_device_placeholders.symbols;
 
 
@@ -313,8 +313,8 @@ package et_kicad_libraries is
 		-- Placeholders for component wide texts. To be filled with content when a symbol is placed in the schematic:
 		-- We use the native type for a text placeholder here.
 		-- For things like package or datasheet no placeholder is requried. They have no meaning here.
-		name	: et_device_placeholders.symbols.type_text_placeholder (meaning => et_device_placeholders.NAME);
-		value	: et_device_placeholders.symbols.type_text_placeholder (meaning => et_device_placeholders.VALUE);
+		name	: et_device_placeholders.symbols.type_text_placeholder (meaning => MEANING_NAME);
+		value	: et_device_placeholders.symbols.type_text_placeholder (meaning => MEANING_VALUE);
 	end record;
 
 

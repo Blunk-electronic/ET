@@ -4277,13 +4277,13 @@ package body et_kicad.pcb is
 						case package_text.layer is
 							when TOP_SILK =>
 								package_silk_screen.top.placeholders.append (
-									(type_text_fab (package_text) with meaning => NAME, others => <>));
+									(type_text_fab (package_text) with meaning => MEANING_NAME, others => <>));
 
 								-- CS placeholder_properties (TOP, package_silk_screen.top.placeholders.last, log_threshold + 1);
 
 							when BOT_SILK =>
 								package_silk_screen.bottom.placeholders.append (
-									(type_text_fab (package_text) with meaning => NAME, others => <>));
+									(type_text_fab (package_text) with meaning => MEANING_NAME, others => <>));
 
 								-- CS placeholder_properties (BOTTOM, package_silk_screen.bottom.placeholders.last, log_threshold + 1);
 
@@ -4301,13 +4301,13 @@ package body et_kicad.pcb is
 						case package_text.layer is
 							when TOP_ASSY =>
 								package_assy_doc.top.placeholders.append (
-									(type_text_fab (package_text) with meaning => VALUE, others => <>));
+									(type_text_fab (package_text) with meaning => MEANING_VALUE, others => <>));
 
 								-- CS placeholder_properties (TOP, package_assy_doc.top.placeholders.last, log_threshold + 1);
 
 							when BOT_ASSY =>
 								package_assy_doc.bottom.placeholders.append (
-									(type_text_fab (package_text) with meaning => VALUE, others => <>));
+									(type_text_fab (package_text) with meaning => MEANING_VALUE, others => <>));
 
 								-- CS placeholder_properties (BOTTOM, package_assy_doc.bottom.placeholders.last, log_threshold + 1);
 
@@ -5188,12 +5188,12 @@ package body et_kicad.pcb is
 						cursor := comp_package.silk_screen.top.placeholders.first;
 						while cursor /= pac_text_placeholders.no_element loop
 
-							if element (cursor).meaning = NAME then
+							if element (cursor).meaning = MEANING_NAME then
 
 								pac_text_placeholders.append (
 									container	=> placeholders.silkscreen.top,
 									new_item	=> (pac_text_board_vectorized.type_text_fab (element (cursor))
-													with meaning => NAME, others => <>));
+													with meaning => MEANING_NAME, others => <>));
 
 								-- log placeholder properties
 								placeholder_properties (TOP, placeholders.silkscreen.top.last, log_threshold + 3);
@@ -5207,12 +5207,12 @@ package body et_kicad.pcb is
 						cursor := comp_package.silk_screen.bottom.placeholders.first;
 						while cursor /= pac_text_placeholders.no_element loop
 
-							if element (cursor).meaning = NAME then
+							if element (cursor).meaning = MEANING_NAME then
 
 								pac_text_placeholders.append (
 									container	=> placeholders.silkscreen.bottom,
 									new_item	=> (pac_text_board_vectorized.type_text_fab (element (cursor))
-													with meaning => NAME, others => <>));
+													with meaning => MEANING_NAME, others => <>));
 
 								-- log placeholder properties
 								placeholder_properties (BOTTOM, placeholders.silkscreen.bottom.last, log_threshold + 3);
@@ -5226,12 +5226,12 @@ package body et_kicad.pcb is
 						cursor := comp_package.assembly_documentation.top.placeholders.first;
 						while cursor /= pac_text_placeholders.no_element loop
 
-							if element (cursor).meaning = VALUE then
+							if element (cursor).meaning = MEANING_VALUE then
 
 								pac_text_placeholders.append (
 									container	=> placeholders.assy_doc.top,
 									new_item	=> (pac_text_board_vectorized.type_text_fab (element (cursor))
-													with meaning => VALUE, others => <>));
+													with meaning => MEANING_VALUE, others => <>));
 
 								-- log placeholder properties
 								placeholder_properties (TOP, placeholders.assy_doc.top.last, log_threshold + 3);
@@ -5245,12 +5245,12 @@ package body et_kicad.pcb is
 						cursor := comp_package.assembly_documentation.bottom.placeholders.first;
 						while cursor /= pac_text_placeholders.no_element loop
 
-							if element (cursor).meaning = VALUE then
+							if element (cursor).meaning = MEANING_VALUE then
 
 								pac_text_placeholders.append (
 									container	=> placeholders.assy_doc.bottom,
 									new_item	=> (pac_text_board_vectorized.type_text_fab (element (cursor))
-													with meaning => VALUE, others => <>));
+													with meaning => MEANING_VALUE, others => <>));
 
 								-- log placeholder properties
 								placeholder_properties (BOTTOM, placeholders.assy_doc.bottom.last, log_threshold + 3);

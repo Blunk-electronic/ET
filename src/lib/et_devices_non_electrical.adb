@@ -800,7 +800,7 @@ package body et_devices_non_electrical is
 		result : type_text_content;
 	begin
 		case placeholder.meaning is
-			when NAME		=> result := to_content (to_string (key (device_cursor)));
+			when MEANING_NAME => result := to_content (to_string (key (device_cursor)));
 			-- CS
 			--when VALUE		=> result := to_content (to_string (device.value));
 			--when PURPOSE	=> result := to_content (to_string (device.purpose));

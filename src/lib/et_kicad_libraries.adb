@@ -2592,7 +2592,7 @@ package body et_kicad_libraries is
 
 					unit.symbol.name := (
 						status		=> get_default_status,
-						meaning		=> et_device_placeholders.NAME,
+						meaning		=> et_device_placeholders.MEANING_NAME,
 						place		=> field_reference.get_place,
 						--style		=> field_reference.style,
 						rotation	=> to_rotation_doc (field_reference.rotation),
@@ -2602,7 +2602,7 @@ package body et_kicad_libraries is
 
 					unit.symbol.value := (
 						status		=> get_default_status,
-						meaning		=> et_device_placeholders.VALUE,
+						meaning		=> et_device_placeholders.MEANING_VALUE,
 						place		=> field_value.get_place,
 						--style		=> field_value.style,
 						rotation	=> to_rotation_doc (field_value.rotation),

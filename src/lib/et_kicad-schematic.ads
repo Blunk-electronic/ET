@@ -75,7 +75,7 @@ with et_package_variant;		use et_package_variant;
 
 with et_schematic_text;
 
-with et_device_placeholders;
+with et_device_placeholders;	use et_device_placeholders;
 with et_device_placeholders.packages;
 with et_device_placeholders.symbols;
 
@@ -190,8 +190,8 @@ package et_kicad.schematic is
 
 		-- We use the native type for a text placeholder here.
 		-- Placeholders for datasheet and package have no meaning here.
-		reference	: et_device_placeholders.symbols.type_text_placeholder (meaning => et_device_placeholders.NAME);
-		value		: et_device_placeholders.symbols.type_text_placeholder (meaning => et_device_placeholders.value);
+		reference	: et_device_placeholders.symbols.type_text_placeholder (meaning => MEANING_NAME);
+		value		: et_device_placeholders.symbols.type_text_placeholder (meaning => MEANING_VALUE);
 
 		timestamp	: et_kicad_general.type_timestamp;
 		alt_repres	: type_de_morgan_representation;

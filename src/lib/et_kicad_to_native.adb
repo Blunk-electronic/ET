@@ -2819,7 +2819,7 @@ package body et_kicad_to_native is
 
 									-- create a placeholder for purpose because kicad
 									-- does not know such a thing:
-									purpose		=> (meaning => PURPOSE, others => <>)));
+									purpose		=> (meaning => MEANING_PURPOSE, others => <>)));
 
 							-- et_device_units.pac_units.insert (
 							-- 	container	=> component.units,
@@ -3782,8 +3782,8 @@ package body et_kicad_to_native is
 													name		=> element (unit_cursor_kicad).symbol.name,	-- placeholder
 													value		=> element (unit_cursor_kicad).symbol.value,	-- placeholder
 													purpose		=> ( -- we must invent a placeholder for purpose since kicad does not know such a thing
-																	meaning	=> PURPOSE,
-																	others	=> <>)))
+														meaning	=> MEANING_PURPOSE,
+														others	=> <>)))
 										));
 
 							when APPEARANCE_VIRTUAL => -- virtual unit

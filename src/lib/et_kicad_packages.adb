@@ -2266,7 +2266,7 @@ package body et_kicad_packages is
 					when REFERENCE =>
 						--placeholder := (et_packages.type_text (text) with meaning => NAME);
 						placeholder := (type_text_fab (text) with
-							meaning => NAME, others => <>);
+							meaning => MEANING_NAME, others => <>);
 
 						case text.layer is
 							when TOP_SILK =>
@@ -2284,7 +2284,7 @@ package body et_kicad_packages is
 					when VALUE =>
 						--placeholder := (et_packages.type_text (text) with meaning => VALUE);
 						placeholder := (type_text_fab (text) with
-							meaning => VALUE, others => <>);
+							meaning => MEANING_VALUE, others => <>);
 
 						case text.layer is
 							when TOP_ASSY =>
@@ -2398,7 +2398,7 @@ package body et_kicad_packages is
 			cursor := silk_screen.top.placeholders.first;
 			while cursor /= pac_text_placeholders.no_element loop
 				placeholder := element (cursor);
-				if placeholder.meaning = NAME then
+				if placeholder.meaning = MEANING_NAME then
 					reference_found := true;
 					exit;
 				end if;
@@ -2408,7 +2408,7 @@ package body et_kicad_packages is
 			if not reference_found then
 				log (SEVERITY_ERROR, "in " & path_and_file_name, console => true);
 				log (SEVERITY_ERROR, "no placeholder for component "
-					 & to_string (NAME)
+					 & to_string (MEANING_NAME)
 					 & " found in " & to_string (TOP) & " silk screen !", console => true);
 				raise constraint_error;
 			end if;
@@ -2417,7 +2417,7 @@ package body et_kicad_packages is
 			cursor := assy_doc.top.placeholders.first;
 			while cursor /= pac_text_placeholders.no_element loop
 				placeholder := element (cursor);
-				if placeholder.meaning = VALUE then
+				if placeholder.meaning = MEANING_VALUE then
 					value_found := true;
 					exit;
 				end if;
@@ -2427,7 +2427,7 @@ package body et_kicad_packages is
 			if not value_found then
 				log (SEVERITY_ERROR, "in " & path_and_file_name, console => true);
 				log (SEVERITY_ERROR, "no placeholder for component "
-					 & to_string (VALUE)
+					 & to_string (MEANING_VALUE)
 					 & " found in " & to_string (TOP) & " assembly documentation !", console => true);
 				raise constraint_error;
 			end if;

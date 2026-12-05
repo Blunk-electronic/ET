@@ -150,11 +150,11 @@ package body et_module_read_device_electrical is
 	-- device_unit_position	: et_schematic_coordinates.type_object_position; -- x,y,sheet,rotation
 	device_unit_position	: et_schematic_coordinates.type_schematic_object;
 
-	unit_placeholder_reference	: et_device_placeholders.symbols.type_text_placeholder (meaning => et_device_placeholders.NAME);
+	unit_placeholder_reference	: et_device_placeholders.symbols.type_text_placeholder (meaning => et_device_placeholders.MEANING_NAME);
 	-- CS: rename to unit_placeholder_name
 
-	unit_placeholder_value		: et_device_placeholders.symbols.type_text_placeholder (meaning => et_device_placeholders.VALUE);
-	unit_placeholder_purpose	: et_device_placeholders.symbols.type_text_placeholder (meaning => et_device_placeholders.PURPOSE);
+	unit_placeholder_value		: et_device_placeholders.symbols.type_text_placeholder (meaning => et_device_placeholders.MEANING_VALUE);
+	unit_placeholder_purpose	: et_device_placeholders.symbols.type_text_placeholder (meaning => et_device_placeholders.MEANING_PURPOSE);
 
 
 
@@ -811,23 +811,23 @@ package body et_module_read_device_electrical is
 		use et_schematic_geometry;
 	begin
 		case unit_placeholder_meaning is
-			when NAME =>
+			when MEANING_NAME =>
 				unit_placeholder_reference := (unit_placeholder with
-					meaning		=> NAME);
+					meaning => MEANING_NAME);
 
 				unit_placeholder_reference.set_place (unit_placeholder_position);
 
 
-			when VALUE =>
+			when MEANING_VALUE =>
 				unit_placeholder_value := (unit_placeholder with
-					meaning		=> VALUE);
+					meaning => MEANING_VALUE);
 
 				unit_placeholder_value.set_place (unit_placeholder_position);
 
 
-			when PURPOSE =>
+			when MEANING_PURPOSE =>
 				unit_placeholder_purpose := (unit_placeholder with
-					meaning		=> PURPOSE);
+					meaning => MEANING_PURPOSE);
 
 				unit_placeholder_purpose.set_place (unit_placeholder_position);
 

@@ -162,13 +162,13 @@ package body et_device_unit is
 		p : constant type_text_placeholders := get_placeholders (unit);
 	begin
 		case meaning is
-			when NAME =>
+			when MEANING_NAME =>
 				return p.name;
 
-			when PURPOSE =>
+			when MEANING_PURPOSE =>
 				return p.purpose;
 
-			when VALUE =>
+			when MEANING_VALUE =>
 				return p.value;
 		end case;
 	end get_placeholder;
@@ -184,13 +184,13 @@ package body et_device_unit is
 		p : constant type_text_placeholders := get_placeholders (unit);
 	begin
 		case meaning is
-			when NAME =>
+			when MEANING_NAME =>
 				return get_place (p.name);
 
-			when PURPOSE =>
+			when MEANING_PURPOSE =>
 				return get_place (p.purpose);
 
-			when VALUE =>
+			when MEANING_VALUE =>
 				return get_place (p.value);
 		end case;
 	end get_placeholder_place;
@@ -211,13 +211,13 @@ package body et_device_unit is
 		result : boolean := false;
 	begin
 		case meaning is
-			when NAME =>
+			when MEANING_NAME =>
 				result := in_catch_zone (ph.name, up, zone);
 
-			when PURPOSE =>
+			when MEANING_PURPOSE =>
 				result := in_catch_zone (ph.purpose, up, zone);
 
-			when VALUE =>
+			when MEANING_VALUE =>
 				result := in_catch_zone (ph.value, up, zone);
 		end case;
 
@@ -233,13 +233,13 @@ package body et_device_unit is
 		operation	: in type_status_operation)
 	is begin
 		case meaning is
-			when NAME =>
+			when MEANING_NAME =>
 				modify_status (unit.placeholders.name, operation);
 
-			when VALUE =>
+			when MEANING_VALUE =>
 				modify_status (unit.placeholders.value, operation);
 
-			when PURPOSE =>
+			when MEANING_PURPOSE =>
 				modify_status (unit.placeholders.purpose, operation);
 
 		end case;
@@ -254,13 +254,13 @@ package body et_device_unit is
 		return boolean
 	is begin
 		case meaning is
-			when NAME =>
+			when MEANING_NAME =>
 				return is_proposed (unit.placeholders.name);
 
-			when VALUE =>
+			when MEANING_VALUE =>
 				return is_proposed (unit.placeholders.value);
 
-			when PURPOSE =>
+			when MEANING_PURPOSE =>
 				return is_proposed (unit.placeholders.purpose);
 		end case;
 	end is_proposed;
@@ -274,13 +274,13 @@ package body et_device_unit is
 		return boolean
 	is begin
 		case meaning is
-			when NAME =>
+			when MEANING_NAME =>
 				return is_selected (unit.placeholders.name);
 
-			when VALUE =>
+			when MEANING_VALUE =>
 				return is_selected (unit.placeholders.value);
 
-			when PURPOSE =>
+			when MEANING_PURPOSE =>
 				return is_selected (unit.placeholders.purpose);
 		end case;
 	end is_selected;
@@ -294,13 +294,13 @@ package body et_device_unit is
 		meaning		: in type_placeholder_meaning)
 	is begin
 		case meaning is
-			when NAME =>
+			when MEANING_NAME =>
 				set_proposed (unit.placeholders.name);
 
-			when VALUE =>
+			when MEANING_VALUE =>
 				set_proposed (unit.placeholders.value);
 
-			when PURPOSE =>
+			when MEANING_PURPOSE =>
 				set_proposed (unit.placeholders.purpose);
 
 		end case;
@@ -341,7 +341,7 @@ package body et_device_unit is
 
 	begin
 		case meaning is
-			when NAME =>
+			when MEANING_NAME =>
 				case coordinates is
 					when ABSOLUTE =>
 						--log (text => "pos " & to_string (point));
@@ -352,7 +352,7 @@ package body et_device_unit is
 				end case;
 
 
-			when VALUE =>
+			when MEANING_VALUE =>
 				case coordinates is
 					when ABSOLUTE =>
 						move_to (unit.placeholders.value, pos_abs);
@@ -362,7 +362,7 @@ package body et_device_unit is
 				end case;
 
 
-			when PURPOSE =>
+			when MEANING_PURPOSE =>
 				case coordinates is
 					when ABSOLUTE =>
 						move_to (unit.placeholders.purpose, pos_abs);
@@ -388,7 +388,7 @@ package body et_device_unit is
 		rotation	: in type_rotation_documentation)
 	is begin
 		case meaning is
-			when NAME =>
+			when MEANING_NAME =>
 				if toggle then
 					toggle_rotation (unit.placeholders.name);
 				else
@@ -396,7 +396,7 @@ package body et_device_unit is
 				end if;
 
 
-			when VALUE =>
+			when MEANING_VALUE =>
 				if toggle then
 					toggle_rotation (unit.placeholders.value);
 				else
@@ -404,7 +404,7 @@ package body et_device_unit is
 				end if;
 
 
-			when PURPOSE =>
+			when MEANING_PURPOSE =>
 				if toggle then
 					toggle_rotation (unit.placeholders.purpose);
 				else

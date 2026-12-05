@@ -630,7 +630,8 @@ package body et_kicad.schematic is
 		use et_string_processing;
 		use et_kicad_libraries;
 
-		meaning : type_placeholder_meaning := placeholder_meaning_default;
+		meaning : et_kicad_libraries.type_placeholder_meaning :=
+			et_kicad_libraries.placeholder_meaning_default;
 
 		function strip_f (text : in string) return string is
 		-- removes the heading character from the given string.

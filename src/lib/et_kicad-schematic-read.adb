@@ -2652,7 +2652,7 @@ is
 							-- placeholders:
 							reference		=> (
 									status		=> status,
-									meaning		=> et_device_placeholders.NAME,
+									meaning		=> et_device_placeholders.MEANING_NAME,
 									place		=> get_place (field_reference),
 									--style		=> field_reference.style,
 									rotation	=> to_rotation_doc (field_reference.rotation),
@@ -2661,7 +2661,7 @@ is
 
 							value			=> (
 									status		=> status,
-									meaning		=> et_device_placeholders.VALUE,
+									meaning		=> et_device_placeholders.MEANING_VALUE,
 									place		=> get_place (field_value),
 									--style		=> field_value.style,
 									rotation	=> to_rotation_doc (field_value.rotation),
@@ -2691,7 +2691,7 @@ is
 
 							reference		=> (
 								status		=> status,
-								meaning		=> et_device_placeholders.NAME,
+								meaning		=> et_device_placeholders.MEANING_NAME,
 								place		=> get_place (field_reference),
 								--style		=> field_reference.style,
 								rotation	=> to_rotation_doc (field_reference.rotation),
@@ -2700,7 +2700,7 @@ is
 
 							value			=> (
 								status		=> status,
-								meaning		=> et_device_placeholders.VALUE,
+								meaning		=> et_device_placeholders.MEANING_VALUE,
 								place		=> get_place (field_value),
 								--style		=> field_value.style,
 								rotation	=> to_rotation_doc (field_value.rotation),
