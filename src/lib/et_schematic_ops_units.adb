@@ -4974,30 +4974,30 @@ package body et_schematic_ops_units is
 
 						case flag is
 							when PROPOSED =>
-								if is_proposed (unit, et_device_placeholders.MEANING_NAME) then
-									collect (et_device_placeholders.MEANING_NAME);
+								if is_proposed (unit, MEANING_NAME) then
+									collect (MEANING_NAME);
 								end if;
 
-								if is_proposed (unit, et_device_placeholders.MEANING_VALUE) then
-									collect (et_device_placeholders.MEANING_VALUE);
+								if is_proposed (unit, MEANING_VALUE) then
+									collect (MEANING_VALUE);
 								end if;
 
-								if is_proposed (unit, et_device_placeholders.MEANING_PURPOSE) then
-									collect (et_device_placeholders.MEANING_PURPOSE);
+								if is_proposed (unit, MEANING_PURPOSE) then
+									collect (MEANING_PURPOSE);
 								end if;
 
 
 							when SELECTED =>
-								if is_selected (unit, et_device_placeholders.MEANING_NAME) then
-									collect (et_device_placeholders.MEANING_NAME);
+								if is_selected (unit, MEANING_NAME) then
+									collect (MEANING_NAME);
 								end if;
 
-								if is_selected (unit, et_device_placeholders.MEANING_VALUE) then
-									collect (et_device_placeholders.MEANING_VALUE);
+								if is_selected (unit, MEANING_VALUE) then
+									collect (MEANING_VALUE);
 								end if;
 
-								if is_selected (unit, et_device_placeholders.MEANING_PURPOSE) then
-									collect (et_device_placeholders.MEANING_PURPOSE);
+								if is_selected (unit, MEANING_PURPOSE) then
+									collect (MEANING_PURPOSE);
 								end if;
 
 

@@ -76,7 +76,7 @@ with et_devices_electrical;				use et_devices_electrical;
 with et_device_electrical.packge;		use et_device_electrical.packge;
 with et_devices_electrical.packages;	use et_devices_electrical.packages;
 
-with et_device_placeholders;
+with et_device_placeholders;			use et_device_placeholders;
 with et_device_placeholders.packages;
 with et_device_placeholders.symbols;
 
@@ -181,9 +181,9 @@ package body et_module_write_devices_electrical is
 				if element (unit_cursor).appearance = APPEARANCE_PCB then
 					section_mark (section_placeholders, HEADER);
 
-					write_placeholder (get_placeholder (element (unit_cursor), et_device_placeholders.MEANING_NAME));
-					write_placeholder (get_placeholder (element (unit_cursor), et_device_placeholders.MEANING_VALUE));
-					write_placeholder (get_placeholder (element (unit_cursor), et_device_placeholders.MEANING_PURPOSE));
+					write_placeholder (get_placeholder (element (unit_cursor), MEANING_NAME));
+					write_placeholder (get_placeholder (element (unit_cursor), MEANING_VALUE));
+					write_placeholder (get_placeholder (element (unit_cursor), MEANING_PURPOSE));
 					--write_placeholder (element (unit_cursor).partcode);
 
 					section_mark (section_placeholders, FOOTER);

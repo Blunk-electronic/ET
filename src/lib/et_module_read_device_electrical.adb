@@ -87,7 +87,7 @@ with et_conventions;
 
 with et_board_ops_signal_layers;		use et_board_ops_signal_layers;
 
-with et_device_placeholders;
+with et_device_placeholders;			use et_device_placeholders;
 with et_device_placeholders.packages;
 with et_device_placeholders.symbols;
 
@@ -150,11 +150,11 @@ package body et_module_read_device_electrical is
 	-- device_unit_position	: et_schematic_coordinates.type_object_position; -- x,y,sheet,rotation
 	device_unit_position	: et_schematic_coordinates.type_schematic_object;
 
-	unit_placeholder_reference	: et_device_placeholders.symbols.type_text_placeholder (meaning => et_device_placeholders.MEANING_NAME);
+	unit_placeholder_reference	: et_device_placeholders.symbols.type_text_placeholder (meaning => MEANING_NAME);
 	-- CS: rename to unit_placeholder_name
 
-	unit_placeholder_value		: et_device_placeholders.symbols.type_text_placeholder (meaning => et_device_placeholders.MEANING_VALUE);
-	unit_placeholder_purpose	: et_device_placeholders.symbols.type_text_placeholder (meaning => et_device_placeholders.MEANING_PURPOSE);
+	unit_placeholder_value		: et_device_placeholders.symbols.type_text_placeholder (meaning => MEANING_VALUE);
+	unit_placeholder_purpose	: et_device_placeholders.symbols.type_text_placeholder (meaning => MEANING_PURPOSE);
 
 
 
@@ -162,7 +162,7 @@ package body et_module_read_device_electrical is
 	-- temporarily placeholders of unit name (IC12), value (7400) and purpose (clock buffer)
 	unit_placeholder			: et_schematic_text.type_text_basic;
 	unit_placeholder_position	: et_schematic_geometry.pac_geometry_2.type_vector_model;
-	unit_placeholder_meaning	: et_device_placeholders.type_placeholder_meaning := et_device_placeholders.placeholder_meaning_default;
+	unit_placeholder_meaning	: et_device_placeholders.type_placeholder_meaning := placeholder_meaning_default;
 
 
 
