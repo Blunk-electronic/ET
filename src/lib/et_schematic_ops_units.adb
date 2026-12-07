@@ -4027,7 +4027,7 @@ package body et_schematic_ops_units is
 				 level => log_threshold + 1);
 
 			-- A new device will be created because
-			-- device_created is still default:
+			-- device_target is still default:
 
 			log_indentation_up;
 

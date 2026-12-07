@@ -47,8 +47,6 @@ with et_modes.schematic;			use et_modes.schematic;
 with et_schematic_ops_groups;
 with et_schematic_ops_nets;			use et_schematic_ops_nets;
 
--- with et_undo_redo;
--- with et_commit;
 with et_object_status;				use et_object_status;
 with et_canvas_schematic_preliminary_object;	use et_canvas_schematic_preliminary_object;
 

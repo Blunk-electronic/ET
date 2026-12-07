@@ -40,8 +40,6 @@ with et_generic_modules;			use et_generic_modules;
 with et_logging;					use et_logging;
 with ada.text_io;					use ada.text_io;
 
-
-
 with et_board_ops_groups;
 with et_schematic_ops_groups;
 with et_schematic_ops_netchangers;		use et_schematic_ops_netchangers;
@@ -50,9 +48,6 @@ with et_modes.schematic;			use et_modes.schematic;
 
 with et_canvas_schematic;			use et_canvas_schematic;
 
-
--- with et_commit;
--- with et_undo_redo;
 with et_object_status;				use et_object_status;
 
 
