@@ -208,9 +208,9 @@ package et_modes.board is
 		VERB_FLIP		=> (NOUN_DEVICE => true,							others => false),
 		VERB_MAKE		=> (NOUN_BOM | NOUN_PNP => true,					others => false),
 
-		VERB_MOVE		=> (NOUN_FRAME | NOUN_CONDUCTORS | NOUN_CURSOR 
+		VERB_MOVE		=> (NOUN_FRAME | NOUN_CONDUCTORS | NOUN_CURSOR
 							| NOUN_DEVICE | NOUN_NAME | NOUN_VALUE | NOUN_PARTCODE
-							| NOUN_PURPOSE | NOUN_NETCHANGER | NOUN_SUBMODULE 
+							| NOUN_PURPOSE | NOUN_NETCHANGER | NOUN_SUBMODULE
 							| NOUN_VIA | NOUN_GROUP => true,
 							others => false),
 

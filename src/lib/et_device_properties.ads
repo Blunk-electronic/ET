@@ -112,7 +112,7 @@ private
 		-- with the user of a PCBA:
 		purpose		: type_device_purpose; -- brightness_control
 	end record;
-	
+
 
 end et_device_properties;
 

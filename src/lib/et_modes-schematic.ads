@@ -35,7 +35,9 @@
 --
 --   history of changes:
 --
---   ToDo:
+-- To Do:
+--
+--
 
 package et_modes.schematic is
 
@@ -216,9 +218,11 @@ package et_modes.schematic is
 		VERB_FETCH		=> (NOUN_UNIT => true,								others => false),
 		VERB_MAKE		=> (NOUN_NETLIST => true,							others => false),
 		VERB_MIRROR		=> (NOUN_UNIT => true,								others => false),
+
 		VERB_MOVE		=> (NOUN_CURSOR | NOUN_NAME | NOUN_VALUE | NOUN_PARTCODE | NOUN_PURPOSE | NOUN_PORT
 							| NOUN_NETCHANGER | NOUN_NET_LABEL | NOUN_TEXT | NOUN_SUBMODULE | NOUN_UNIT => true,
 							others => false),
+
 		VERB_MOUNT		=> (NOUN_DEVICE | NOUN_SUBMODULE => true,			others => false),
 		VERB_PASTE		=> (NOUN_GROUP => true,							others => false),
 		VERB_PLACE		=> (NOUN_NET_CONNECTOR | NOUN_NET_LABEL => true,	others => false),

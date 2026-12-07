@@ -23,7 +23,7 @@
 -- <http://www.gnu.org/licenses/>.                                          --
 ------------------------------------------------------------------------------
 
---   For correct displaying set tab width in your edtior to 4.
+--   For correct displaying set tab width in your editor to 4.
 
 --   The two letters "CS" indicate a "construction site" where things are not
 --   finished yet or intended for the future.
@@ -33,9 +33,12 @@
 --   info@blunk-electronic.de
 --   or visit <http://www.blunk-electronic.de> for more contact data
 --
---   history of changes:
+-- history of changes:
 --
-
+--
+-- To Do:
+--
+--
 
 
 -- with ada.text_io;			use ada.text_io;
@@ -50,18 +53,21 @@ package body et_drawing_frame.schematic is
 
 		lines_sch : constant type_lines (1 .. 10) := (
 			-- outer lines
-			((  0,  0),(220,  0)),
+
+			-- CS: Compiler warns here for some reason about spaces
+			-- that are not allowed. Suppress warnings via pragma ?
+			((  0,  0), (220,  0)),
 			((220,  0), (220, 40)),
 			((220, 40), (  0, 40)),
-			((  0, 40),(  0,  0)),
+			((  0, 40), (  0,  0)),
 
 			-- inner lines
-			(( 89,  0),( 89, 40)), -- vertical
+			(( 89,  0), ( 89, 40)), -- vertical
 			((119, 20), (119,  0)), -- vertical
 			((150, 20), (150,  0)), -- vertical
-			(( 89, 15),(220, 15)), -- horizontal
-			(( 89, 20),(220, 20)), -- horizontal
-			(( 89, 25),(220, 25))  -- horizontal
+			(( 89, 15), (220, 15)), -- horizontal
+			(( 89, 20), (220, 20)), -- horizontal
+			(( 89, 25), (220, 25))  -- horizontal
 			);
 
 

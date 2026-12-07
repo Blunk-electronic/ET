@@ -6,7 +6,7 @@
 --                                                                          --
 --                               B o d y                                    --
 --                                                                          --
--- Copyright (C) 2017 - 2025                                                --
+-- Copyright (C) 2017 - 2026                                                --
 -- Mario Blunk / Blunk electronic                                           --
 -- Buchfinkenweg 3 / 99097 Erfurt / Germany                                 --
 --                                                                          --
@@ -23,7 +23,7 @@
 -- <http://www.gnu.org/licenses/>.                                          --
 ------------------------------------------------------------------------------
 
---   For correct displaying set tab width in your edtior to 4.
+--   For correct displaying set tab width in your editor to 4.
 
 --   The two letters "CS" indicate a "construction site" where things are not
 --   finished yet or intended for the future.
@@ -33,7 +33,12 @@
 --   info@blunk-electronic.de
 --   or visit <http://www.blunk-electronic.de> for more contact data
 --
---   history of changes:
+-- history of changes:
+--
+--
+-- To Do:
+--
+--
 --
 
 
@@ -48,17 +53,20 @@ package body et_drawing_frame.board is
 
 
 		lines_pcb : constant type_lines (1 .. 8) := (
-			-- outer lines
-			((  0,  0),(220,  0)),
+			-- outer lines:
+
+			-- CS: Compiler warns here for some reason about spaces
+			-- that are not allowed. Suppress warnings via pragma ?
+			((  0,  0), (220,  0)),
 			((220,  0), (220, 50)),
 			((220, 50), (  0, 50)),
-			((  0, 50),(  0,  0)),
+			((  0, 50), (  0,  0)),
 
 			-- inner lines
-			(( 89,  0),( 89, 50)), -- vertical
+			(( 89,  0), ( 89, 50)), -- vertical
 			((119, 15), (119,  0)), -- vertical
 			((150, 15), (150,  0)), -- vertical
-			(( 89, 15),(220, 15)) -- horizontal
+			(( 89, 15), (220, 15)) -- horizontal
 			--(( 89, 20),(220, 20)) -- horizontal
 			);
 

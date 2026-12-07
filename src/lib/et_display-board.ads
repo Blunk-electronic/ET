@@ -102,7 +102,7 @@ package et_display.board is
 	-- CS: The follwing subprograms should be extended
 	-- so that they take a type_displayed_layers as
 	-- in/out parameter.
-	
+
 	function board_contour_enabled return boolean;
 
 	procedure enable_board_contour;
