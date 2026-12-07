@@ -682,7 +682,7 @@ package et_schematic_ops_units is
 
 
 	-- This procedure copies selected units.
-	-- 1. For units belonging to the same unit,
+	-- 1. For units belonging to the same device,
 	--    a single new device is created. Fox example, if
 	--    unit A and C of IC1 are copied, then the result is
 	--    an IC2 with units A and C.

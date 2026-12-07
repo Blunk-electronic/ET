@@ -191,7 +191,7 @@ begin
 	-- If no target_device was given then we copy
 	-- the unit and create a new device indirectly:
 	if is_default_name (target_device) then
-		log (text => "copy into new device",
+		log (text => "no target device specified -> copy into new device",
 			 level => log_threshold + 1);
 
 		log_indentation_up;

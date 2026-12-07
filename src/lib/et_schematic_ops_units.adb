@@ -3894,7 +3894,6 @@ package body et_schematic_ops_units is
 		offset			: in type_vector_model; -- x/y
 		log_threshold	: in type_log_level)
 	is
-
 		-- In the course of this procedure selected
 		-- units are searched for. Once a unit
 		-- has been found, this flag is set:
@@ -3907,11 +3906,11 @@ package body et_schematic_ops_units is
 		unit_cursor_old : pac_units.cursor;
 
 		-- On copying a unit, a new device is created
-		-- indirectly. Here we store the name of the
-		-- newly created device. It is required in case
-		-- another unit is found that belongs to the
-		-- same device:
-		device_created : type_device_name;
+		-- indirectly. Its name indicates the target
+		-- where possible further units will be copied into.
+		-- Here we store the name of the
+		-- newly created device:
+		device_target : type_device_name;
 
 		-- Here we store the name of the last device
 		-- for which a unit has been copied:
@@ -3993,6 +3992,7 @@ package body et_schematic_ops_units is
 
 
 		procedure copy_in_same_device is
+			device_created : type_device_name;
 		begin
 			log (text => "copy unit into same device",
 				 level => log_threshold + 1);
@@ -4005,20 +4005,29 @@ package body et_schematic_ops_units is
 				unit_cursor		=> unit_cursor_old,
 				sheet			=> sheet,
 				offset			=> offset,
-				target_device	=> device_created, -- CS overlap
-				device_created	=> device_created, -- CS overlap
-				log_threshold	=> log_threshold + 1);
-
+				target_device	=> device_target,
+				device_created	=> device_created,
+				log_threshold	=> log_threshold + 2);
 
 			log_indentation_down;
+
+			-- Now device_created should have the same
+			-- value as device_target. To ensure that, we
+			-- preform an equality test here. It should
+			-- always pass without error:
+			if device_target /= device_created then
+				raise constraint_error;
+			end if;
 		end copy_in_same_device;
 
 
 
-		procedure copy_in_new_device is
-		begin
+		procedure copy_in_new_device is begin
 			log (text => "copy unit in new device",
 				 level => log_threshold + 1);
+
+			-- A new device will be created because
+			-- device_created is still default:
 
 			log_indentation_up;
 
@@ -4028,8 +4037,13 @@ package body et_schematic_ops_units is
 				unit_cursor		=> unit_cursor_old,
 				sheet			=> sheet,
 				offset			=> offset,
-				device_created	=> device_created,
-				log_threshold	=> log_threshold + 1);
+				device_created	=> device_target,
+				log_threshold	=> log_threshold + 2);
+
+			-- In case further units are to be copied
+			-- into the same device, then device_target
+			-- points now to the device that has just
+			-- been created.
 
 			log_indentation_down;
 		end copy_in_new_device;
