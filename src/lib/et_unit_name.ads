@@ -2,11 +2,11 @@
 --                                                                          --
 --                             SYSTEM ET                                    --
 --                                                                          --
---                             UNIT NAMES                                   --
+--                             UNIT NAME                                    --
 --                                                                          --
 --                              S p e c                                     --
 --                                                                          --
--- Copyright (C) 2017 - 2025                                                --
+-- Copyright (C) 2017 - 2026                                                --
 -- Mario Blunk / Blunk electronic                                           --
 -- Buchfinkenweg 3 / 99097 Erfurt / Germany                                 --
 --                                                                          --
@@ -23,7 +23,7 @@
 -- <http://www.gnu.org/licenses/>.                                          --
 ------------------------------------------------------------------------------
 
---   For correct displaying set tab width in your edtior to 4.
+--   For correct displaying set tab width in your editor to 4.
 
 --   The two letters "CS" indicate a "construction site" where things are not
 --   finished yet or intended for the future.
@@ -33,7 +33,11 @@
 --   info@blunk-electronic.de
 --   or visit <http://www.blunk-electronic.de> for more contact data
 --
---   history of changes:
+-- history of changes:
+--
+-- 
+-- To Do:
+--
 --
 
 
@@ -59,7 +63,8 @@ package et_unit_name is
 		return natural;
 
 
-	unit_name_default : constant type_unit_name := type_unit_name (pac_unit_name.to_bounded_string (""));
+	unit_name_default : constant type_unit_name :=
+		type_unit_name (pac_unit_name.to_bounded_string (""));
 
 	-- function to_string    is new et_bounded_string_helpers.to_string   (pac_unit_name, from_type => type_unit_name);
 
@@ -70,6 +75,9 @@ package et_unit_name is
 		unit_name : in string)
 		return type_unit_name;
 
+
+	procedure reset_unit_name (
+		unit_name : in out type_unit_name);
 
 
 	-- Logs a message like "WARNING. Unit D not found."

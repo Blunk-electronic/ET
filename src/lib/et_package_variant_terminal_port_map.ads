@@ -23,7 +23,7 @@
 -- <http://www.gnu.org/licenses/>.                                          --
 ------------------------------------------------------------------------------
 
---   For correct displaying set tab width in your edtior to 4.
+--   For correct displaying set tab width in your editor to 4.
 
 --   The two letters "CS" indicate a "construction site" where things are not
 --   finished yet or intended for the future.
@@ -33,8 +33,13 @@
 --   info@blunk-electronic.de
 --   or visit <http://www.blunk-electronic.de> for more contact data
 --
---   history of changes:
+-- history of changes:
 --
+--
+-- To Do:
+--
+--
+
 
 
 with ada.containers;			use ada.containers;
@@ -48,7 +53,7 @@ with et_unit_name;				use et_unit_name;
 package et_package_variant_terminal_port_map is
 
 
-	type type_port_in_terminal_port_map is record
+	type type_port_in_terminal_port_map is record -- CS: should be private ?
 		name	: type_port_name; -- CLK, CE, VSS -- CS rename to port
 		unit	: type_unit_name; -- GPIO_BANK_3
 	end record;
@@ -62,8 +67,15 @@ package et_package_variant_terminal_port_map is
 		element_type	=> type_port_in_terminal_port_map); -- unit A, OE1
 
 
-
-	procedure dummy;
+	-- Adds a port to the given terminal-port-map.
+	-- The error flag is set if the port could not be
+	-- inserted:
+	procedure add_port (
+		map				: in out pac_terminal_port_map.map;
+		terminal_name	: in type_terminal_name; -- like H4, 14, 1
+		port_name		: in type_port_name; -- Y1, VCC, GND
+		unit_name		: in type_unit_name; -- IO_BANK_2
+		error			: out boolean);
 
 end et_package_variant_terminal_port_map;
 

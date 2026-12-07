@@ -23,7 +23,7 @@
 -- <http://www.gnu.org/licenses/>.                                          --
 ------------------------------------------------------------------------------
 
---   For correct displaying set tab with in your editor to 4.
+--   For correct displaying set tab width in your editor to 4.
 
 --   The two letters "CS" indicate a "construction site" where things are not
 --   finished yet or intended for the future.
@@ -184,14 +184,10 @@ package body et_device_read_package_variant is
 		use et_port_names;
 		use et_terminal_name;
 
-		use pac_terminal_port_map;
-
-		inserted	: boolean;
-		position	: pac_terminal_port_map.cursor;
-
 		terminal	: type_terminal_name; -- H5, 14
 		unit		: type_unit_name; -- PWR, IO_BANK_2
 		port		: type_port_name; -- VCC
+		error		: boolean := false;
 
 		place : type_field_count_positive := 1; -- the field being read from given line
 
@@ -223,29 +219,21 @@ package body et_device_read_package_variant is
 		end loop;
 
 
+		-- Insert the terminal-to-port assigment
+		-- in the temporarily terminal_port_map:
+		add_port (terminal_port_map, terminal, port, unit, error);
 
-		-- insert terminal to port assigment in temporarily terminal_port_map
-		insert (
-			container	=> terminal_port_map,
-			key			=> terminal, -- H5, 14
-			inserted	=> inserted,
-			position	=> position,
-			new_item	=> (
-							unit	=> unit, -- IO_BANK_2,
-							name	=> port -- VCC
-							));
+		-- Clean up for next terminal-to-port assigment:
+		reset_terminal_name (terminal);
+		reset_unit_name (unit);
+		reset_port_name (port);
 
-		-- an assigment must be unique !
-		if not inserted then
+
+		-- An assigment must be unique !
+		if error then
 			log (SEVERITY_ERROR, "terminal-to-port assigment already used !");
-
 			raise constraint_error;
 		end if;
-
-		-- clean up for next terminal to port assigment
-		terminal	:= to_terminal_name ("");
-		unit		:= to_unit_name ("");
-		port		:= to_port_name ("");
 
 	end read_terminal_port_assignment;
 

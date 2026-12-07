@@ -2,11 +2,11 @@
 --                                                                          --
 --                             SYSTEM ET                                    --
 --                                                                          --
---                            PORT NAMES                                    --
+--                             PORT NAME                                    --
 --                                                                          --
 --                              S p e c                                     --
 --                                                                          --
--- Copyright (C) 2017 - 2024                                                --
+-- Copyright (C) 2017 - 2026                                                --
 -- Mario Blunk / Blunk electronic                                           --
 -- Buchfinkenweg 3 / 99097 Erfurt / Germany                                 --
 --                                                                          --
@@ -35,6 +35,10 @@
 --
 --   history of changes:
 --
+-- To Do:
+-- 1. rename this package to et_port_name
+--
+--
 
 with ada.strings.bounded;				use ada.strings.bounded;
 
@@ -51,11 +55,19 @@ package et_port_names is
 	type type_port_name is new pac_port_name.bounded_string;
 
 
+	port_name_default : constant type_port_name :=
+		type_port_name (pac_port_name.to_bounded_string (""));
+
+
+
 	function to_string    is new et_bounded_string_helpers.to_string   (pac_port_name, from_type => type_port_name);
 
 
 	function to_port_name is new et_bounded_string_helpers.from_string (pac_port_name, to_type   => type_port_name);
 
+
+	procedure reset_port_name (
+		port_name : in out type_port_name);
 
 
 

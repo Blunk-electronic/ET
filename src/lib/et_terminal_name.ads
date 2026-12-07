@@ -23,7 +23,7 @@
 -- <http://www.gnu.org/licenses/>.                                          --
 ------------------------------------------------------------------------------
 
---   For correct displaying set tab width in your edtior to 4.
+--   For correct displaying set tab width in your editor to 4.
 
 --   The two letters "CS" indicate a "construction site" where things are not
 --   finished yet or intended for the future.
@@ -64,8 +64,17 @@ package et_terminal_name is
 	type type_terminal_name is new pac_terminal_name.bounded_string;
 
 
-	function to_string        is new et_bounded_string_helpers.to_string   (pac_terminal_name, from_type => type_terminal_name);
 
+	terminal_name_default : constant type_terminal_name :=
+		type_terminal_name (pac_terminal_name.to_bounded_string (""));
+
+
+	procedure reset_terminal_name (
+		name : in out type_terminal_name);
+
+
+
+	function to_string        is new et_bounded_string_helpers.to_string   (pac_terminal_name, from_type => type_terminal_name);
 
 	function to_terminal_name is new et_bounded_string_helpers.from_string (pac_terminal_name, to_type   => type_terminal_name);
 

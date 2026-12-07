@@ -23,7 +23,7 @@
 -- <http://www.gnu.org/licenses/>.                                          --
 ------------------------------------------------------------------------------
 
---   For correct displaying set tab width in your edtior to 4.
+--   For correct displaying set tab width in your editor to 4.
 
 --   The two letters "CS" indicate a "construction site" where things are not
 --   finished yet or intended for the future.
@@ -33,19 +33,44 @@
 --   info@blunk-electronic.de
 --   or visit <http://www.blunk-electronic.de> for more contact data
 --
---   history of changes:
+-- history of changes:
 --
-
-
-
+-- To Do:
+--
+--
 
 
 -- with ada.text_io;			use ada.text_io;
 package body et_package_variant_terminal_port_map is
 
 
-	procedure dummy is begin null; end dummy;
 
+	procedure add_port (
+		map				: in out pac_terminal_port_map.map;
+		terminal_name	: in type_terminal_name;
+		port_name		: in type_port_name;
+		unit_name		: in type_unit_name;
+		error			: out boolean)
+	is
+		port : type_port_in_terminal_port_map;
+
+		inserted : boolean;
+		position : pac_terminal_port_map.cursor;
+	begin
+		-- Assemble the port:
+		port := (port_name, unit_name);
+
+		-- Insert the port in the given terminal-port-map:
+		map.insert (
+			key			=> terminal_name, -- name like H4, 14, 1
+			inserted	=> inserted,
+			position	=> position,
+			new_item	=> port);
+
+		-- If the port has not been inserted, then
+		-- set the error flag:
+		error := not inserted;
+	end add_port;
 
 
 end et_package_variant_terminal_port_map;

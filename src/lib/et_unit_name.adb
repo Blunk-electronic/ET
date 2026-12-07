@@ -2,7 +2,7 @@
 --                                                                          --
 --                             SYSTEM ET                                    --
 --                                                                          --
---                             UNIT NAMES                                   --
+--                             UNIT NAME                                    --
 --                                                                          --
 --                              B o d y                                     --
 --                                                                          --
@@ -66,6 +66,12 @@ package body et_unit_name is
 
 
 
+
+	procedure reset_unit_name (
+		unit_name : in out type_unit_name)
+	is begin
+		unit_name := unit_name_default;
+	end reset_unit_name;
 
 
 
