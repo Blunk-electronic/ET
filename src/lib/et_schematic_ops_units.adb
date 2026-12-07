@@ -73,7 +73,7 @@ with et_device_model;						use et_device_model;
 with et_device_electrical.units;			use et_device_electrical.units;
 
 with et_device_placeholders.symbols;		-- use et_device_placeholders.symbols;
-
+with et_device_unit.placeholders;			use et_device_unit.placeholders;
 with et_device_renumbering;
 
 with et_schematic_ops_device;				use et_schematic_ops_device;
@@ -4396,7 +4396,7 @@ package body et_schematic_ops_units is
 					meaning : constant type_placeholder_meaning :=
 						get_meaning (placeholder);
 				begin
-					set_placeholder_status (unit, meaning, operation);
+					modify_status (unit, meaning, operation);
 				end query_unit;
 
 
@@ -4465,19 +4465,19 @@ package body et_schematic_ops_units is
 
 						if placeholder_in_catch_zone (unit, MEANING_NAME, catch_zone) then
 							log (text => to_string (MEANING_NAME), level => log_threshold + 3);
-							set_placeholder_status_proposed (unit, MEANING_NAME);
+							set_proposed (unit, MEANING_NAME);
 							count := count + 1;
 						end if;
 
 						if placeholder_in_catch_zone (unit, MEANING_VALUE, catch_zone) then
 							log (text => to_string (MEANING_VALUE), level => log_threshold + 3);
-							set_placeholder_status_proposed (unit, MEANING_VALUE);
+							set_proposed (unit, MEANING_VALUE);
 							count := count + 1;
 						end if;
 
 						if placeholder_in_catch_zone (unit, MEANING_PURPOSE, catch_zone) then
 							log (text => to_string (MEANING_PURPOSE), level => log_threshold + 3);
-							set_placeholder_status_proposed (unit, MEANING_PURPOSE);
+							set_proposed (unit, MEANING_PURPOSE);
 							count := count + 1;
 						end if;
 
@@ -4556,7 +4556,7 @@ package body et_schematic_ops_units is
 					unit		: in out type_device_unit)
 				is begin
 					log (text => to_string (unit_name), level => log_threshold + 2);
-					reset_placeholders_status (unit);
+					reset_status_placeholders (unit);
 				end query_unit;
 
 

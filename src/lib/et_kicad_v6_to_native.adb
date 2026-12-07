@@ -59,7 +59,9 @@ with et_device_electrical.units;		use et_device_electrical.units;
 with et_device_electrical.packge;
 with et_devices_electrical;				use et_devices_electrical;
 with et_device_unit;					use et_device_unit;
+with et_device_unit.placeholders;		use et_device_unit.placeholders;
 with et_device_units;					use et_device_units;
+
 with et_unit_name;
 with et_device_placeholders;			use et_device_placeholders;
 with et_device_placeholders.symbols;	use et_device_placeholders.symbols;

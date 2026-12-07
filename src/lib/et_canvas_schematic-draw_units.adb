@@ -54,7 +54,9 @@ with et_port_visibility;
 with et_symbol_library;					use et_symbol_library;
 with et_symbol_ports;
 with et_unit_name;						use et_unit_name;
+
 with et_device_unit;					use et_device_unit;
+with et_device_unit.placeholders;		use et_device_unit.placeholders;
 with et_device_units;					use et_device_units;
 with et_device_purpose;					use et_device_purpose;
 with et_device_model_unit_internal;		use et_device_model_unit_internal;

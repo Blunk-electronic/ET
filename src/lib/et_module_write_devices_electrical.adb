@@ -82,7 +82,9 @@ with et_device_placeholders.symbols;
 
 with et_unit_name;
 with et_device_unit;
+with et_device_unit.placeholders;		use et_device_unit.placeholders;
 with et_device_units;
+
 with et_mirroring;						use et_mirroring;
 with et_alignment;						use et_alignment;
 

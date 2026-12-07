@@ -41,28 +41,27 @@
 --  So this package is about units in the schematic and associated
 --  primitive operations.
 --
---   history of changes:
+--  history of changes:
 --
---   ToDo:
+--  To Do:
+--
+--
 
 with et_schematic_geometry;				use et_schematic_geometry;
 with et_schematic_coordinates;			use et_schematic_coordinates;
-with et_port_names;						use et_port_names;
-with et_symbol_ports;					use et_symbol_ports;
-with et_rotation_docu;					use et_rotation_docu;
+
+with et_device_appearance;				use et_device_appearance;
 with et_device_placeholders;			use et_device_placeholders;
 with et_device_placeholders.symbols;	use et_device_placeholders.symbols;
 
 with et_unit_name;						use et_unit_name;
+with et_rotation_docu;					use et_rotation_docu;
 with et_mirroring;						use et_mirroring;
-with et_device_appearance;				use et_device_appearance;
 with et_object_status;					use et_object_status;
 with et_coordinates_abs_rel;			use et_coordinates_abs_rel;
 
 
 package et_device_unit is
-
-	use pac_unit_name;
 
 	use pac_geometry_2;
 
@@ -140,117 +139,6 @@ package et_device_unit is
 
 	procedure unit_not_found (
 		name : in type_unit_name);
-
-
-
-
-
-
--- PLACEHOLDERS:
-
-	-- CS: Placeholder related stuff should be moved
-	-- to a child package ?
-
-	-- Returns the placeholders of the unit.
-	-- If the unit is virtual, then default placeholders
-	-- are returned:
-	function get_placeholders (
-		unit : in type_device_unit)
-		return type_text_placeholders;
-
-
-	function get_placeholder (
-		unit	: in type_device_unit;
-		meaning	: in type_placeholder_meaning)
-		return type_text_placeholder;
-
-
-	-- Returns the place of a placeholder:
-	function get_placeholder_place (
-		unit	: in type_device_unit;
-		meaning	: in type_placeholder_meaning)
-		return type_vector_model;
-
-
-	function placeholder_in_catch_zone (
-		unit	: in type_device_unit;
-		meaning	: in type_placeholder_meaning;
-		zone	: in type_catch_zone)
-		return boolean;
-
-
-
-	procedure set_placeholder_status ( -- CS rename to reset_status
-		unit		: in out type_device_unit;
-		meaning		: in type_placeholder_meaning;
-		operation	: in type_status_operation);
-
-
-	-- Returns true if the given placeholder is proposed:
-	function is_proposed (
-		unit	: in type_device_unit;
-		meaning	: in type_placeholder_meaning)
-		return boolean;
-
-
-	-- Returns true if the given placeholder is selected:
-	function is_selected (
-		unit	: in type_device_unit;
-		meaning	: in type_placeholder_meaning)
-		return boolean;
-
-
-
-	procedure set_placeholder_status_proposed ( -- CS rename to set_proposed
-		unit		: in out type_device_unit;
-		meaning		: in type_placeholder_meaning);
-
-
-	-- Resets the status of all placeholders:
-	procedure reset_placeholders_status ( -- CS rename to reset_status ?
-		unit		: in out type_device_unit);
-
-
-	-- Assigns the placeholders to the given unit.
-	-- The unit must be real. Otherwise exception is raised:
-	procedure set_placeholders (
-		unit			: in out type_device_unit;
-		placeholders	: in type_text_placeholders);
-
-
-	-- Moves the placeholder given by meaning.
-	-- If coordinates is absolute, then the placeholder
-	-- is moved to the given point.
-	-- If coordinates is relative, then the placeholder
-	-- is moved by the x/y-distance given by point:
-	procedure move_placeholder (
-		unit		: in out type_device_unit;
-		meaning		: in type_placeholder_meaning;
-		coordinates	: in type_coordinates; -- relative/absolute
-		point		: in type_vector_model); -- x/y
-
-
-
-	-- Rotates the placeholder given by meaning.
-	-- If toggle is true, then the rotation toggles between
-	-- horizonal and vertical. Otherwise, the rotation is
-	-- set as given by rotation:
-	procedure rotate_placeholder (
-		unit		: in out type_device_unit;
-		meaning		: in type_placeholder_meaning;
-		toggle		: in boolean;
-		rotation	: in type_rotation_documentation);
-
-
-
-	-- If a unit is rotated in the schematic, then according
-	-- to the new rotation of the unit,
-	-- the placeholders must be rotated also. This is
-	-- about the rotation of the placeholders about their own origin
-	-- and the rotation about the origin of the unit:
-	procedure rotate_placeholders (
-		unit		: in out type_device_unit;
-		rotation	: in type_rotation_model);
 
 
 

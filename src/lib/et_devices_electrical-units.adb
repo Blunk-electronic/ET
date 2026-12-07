@@ -51,6 +51,8 @@ with et_symbol_name;
 
 with et_device_model_unit_internal;			use et_device_model_unit_internal;
 with et_device_model_unit_external;			use et_device_model_unit_external;
+with et_device_unit.placeholders;			use et_device_unit.placeholders;
+
 with et_package_variant_terminal_port_map;	use et_package_variant_terminal_port_map;
 
 

@@ -52,8 +52,11 @@ with et_net_junction;
 with et_net_ports_devices;
 with et_net_segment;
 with et_net_class_name;
+
 with et_device_unit;
+with et_device_unit.placeholders;
 with et_device_units;
+
 with et_schematic_text;
 
 with et_mirroring;					use et_mirroring;
@@ -2737,6 +2740,7 @@ package body et_kicad_to_native is
 				unit_native_real	: et_device_unit.type_device_unit (APPEARANCE_PCB);
 
 				use et_device_unit;
+				use et_device_unit.placeholders;
 				use et_object_status;
 			begin
 				log_indentation_up;
@@ -2781,6 +2785,7 @@ package body et_kicad_to_native is
 								device	=> component,
 								name	=> key (unit_cursor_kicad), -- A, C
 								unit	=> unit_native_virtual);
+
 
 						when APPEARANCE_PCB => -- real device
 							-- unit_native_real := (

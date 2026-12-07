@@ -45,6 +45,8 @@
 with ada.characters.latin_1;
 with ada.strings.unbounded;
 
+with et_device_unit.placeholders;		use et_device_unit.placeholders;
+
 
 package body et_device_electrical.units is
 

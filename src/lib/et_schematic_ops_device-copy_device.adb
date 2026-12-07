@@ -47,16 +47,19 @@
 -- with ada.text_io;			use ada.text_io;
 with et_symbol_ports;					use et_symbol_ports;
 with et_symbol_library;
+
 with et_device_model_unit_internal;		use et_device_model_unit_internal;
 with et_device_model_unit_external;		use et_device_model_unit_external;
 with et_device_model;					use et_device_model;
 with et_device_placeholders.symbols;	use et_device_placeholders.symbols;
 with et_device_unit;					use et_device_unit;
+with et_device_unit.placeholders;		use et_device_unit.placeholders;
 with et_device_appearance;				use et_device_appearance;
 with et_device_library.packages;		use et_device_library.packages;
 with et_device_library.units;			use et_device_library.units;
-with et_board_ops_ratsnest;				use et_board_ops_ratsnest;
 with et_device_category;				use et_device_category;
+
+with et_board_ops_ratsnest;				use et_board_ops_ratsnest;
 with et_conventions;					use et_conventions;
 
 
