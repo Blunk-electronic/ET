@@ -37,6 +37,10 @@
 --
 -- DESCRIPTION:
 --
+--
+-- To Do:
+-- 1. move commit operations to et_board_ops_*
+--
 
 -- with ada.text_io;			use ada.text_io;
 with et_pcb_sides;						use et_pcb_sides;
