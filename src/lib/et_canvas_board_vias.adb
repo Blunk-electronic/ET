@@ -878,17 +878,11 @@ package body et_canvas_board_vias is
 		end case;
 
 
-		-- Commit the current state of the design:
-		commit (PRE, verb, noun, log_threshold + 1);
-
 		place_via (
 			module_cursor	=> active_module,
 			net_name		=> object_net_name,
 			via				=> via,
 			log_threshold	=> log_threshold + 1);
-
-		-- Commit the new state of the design:
-		commit (POST, verb, noun, log_threshold + 1);
 
 	end place_via;
 
