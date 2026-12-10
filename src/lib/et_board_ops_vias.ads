@@ -85,6 +85,7 @@ package et_board_ops_vias is
 
 
 
+
 	-- Sets the proposed-flag of all vias which are
 	-- in the given zone around the given place
 	-- Adds to count the number of vias that have been found:
@@ -260,12 +261,13 @@ package et_board_ops_vias is
 
 
 	-- Copies a via of a net by the given x/y offset:
-	procedure copy_via (
+	procedure copy_via ( -- CS: rename to copy_object ?
 		module_cursor	: in pac_generic_modules.cursor;
 		via				: in type_object_via;
 		offset			: in type_vector_model;
 		commit_design	: in type_commit_design := DO_COMMIT;
 		log_threshold	: in type_log_level);
+
 
 
 	-- Moves an object:
@@ -274,6 +276,7 @@ package et_board_ops_vias is
 		object			: in type_object_via;
 		coordinates		: in type_coordinates; -- relative/absolute
 		destination		: in type_vector_model; -- x/y
+		commit_design	: in type_commit_design := DO_COMMIT;
 		log_threshold	: in type_log_level);
 
 

@@ -126,6 +126,8 @@ package body et_board_ops_vias is
 
 
 
+
+
 	procedure propose_vias (
 		module_cursor	: in pac_generic_modules.cursor;
 		catch_zone		: in type_catch_zone;
@@ -1464,14 +1466,18 @@ package body et_board_ops_vias is
 
 
 
-
 	procedure move_object (
 		module_cursor	: in pac_generic_modules.cursor;
 		object			: in type_object_via;
 		coordinates		: in type_coordinates; -- relative/absolute
 		destination		: in type_vector_model; -- x/y
+		commit_design	: in type_commit_design := DO_COMMIT;
 		log_threshold	: in type_log_level)
 	is
+		use et_modes.board;
+		use et_undo_redo;
+		use et_commit;
+
 		new_position : type_vector_model;
 
 
@@ -1514,17 +1520,34 @@ package body et_board_ops_vias is
 
 		log (text => "module " & to_string (module_cursor)
 			& " net " & get_net_name (object.net_cursor)
-			& " moving via from" & get_position (object.via_cursor)
+			& " move via from " & get_position (object.via_cursor)
 			& " to" & to_string (new_position),
 			level => log_threshold);
+
+		log_indentation_up;
+
+		if commit_design = DO_COMMIT then
+			-- Commit the current state of the design:
+			commit (PRE, verb, noun, log_threshold);
+		end if;
+
 
 		update_element (
 			container	=> generic_modules,
 			position	=> module_cursor,
 			process		=> query_module'access);
 
+
+		if commit_design = DO_COMMIT then
+			-- Commit the new state of the design:
+			commit (POST, verb, noun, log_threshold);
+		end if;
+
 		update_ratsnest (module_cursor, log_threshold + 1);
+
+		log_indentation_down;
 	end move_object;
+
 
 
 
