@@ -74,12 +74,14 @@ package et_board_ops_vias is
 
 	-- Moves a via that is in the given catch zone.
 	-- Argument coordinates determines whether to move
-	-- absolute or relative as given by argument point:
+	-- absolute or relative as given by argument point.
+	-- Only the first via that is in the given zone will
+	-- be moved:
 	procedure move_via (
 		module_cursor	: in pac_generic_modules.cursor;
 		catch_zone		: in type_catch_zone;
 		coordinates		: in type_coordinates; -- relative/absolute
-		point			: in type_vector_model; -- x/y
+		point			: in type_vector_model; -- x/y -- CS: rename to destination
 		commit_design	: in type_commit_design := DO_COMMIT;
 		log_threshold	: in type_log_level);
 
