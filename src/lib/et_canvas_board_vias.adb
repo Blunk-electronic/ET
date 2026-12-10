@@ -81,9 +81,6 @@ with et_nets;
 with et_net_names;					use et_net_names;
 with et_canvas_board_preliminary_object;	use et_canvas_board_preliminary_object;
 with et_object_status;				use et_object_status;
-with et_undo_redo;
-with et_commit;
-
 
 with et_module_board_user_settings;
 with et_board_ops_user_settings;	use et_board_ops_user_settings;
@@ -847,10 +844,6 @@ package body et_canvas_board_vias is
 	procedure place_via (
 		point	: in type_vector_model)
 	is
-		use et_modes.board;
-		use et_undo_redo;
-		use et_commit;
-
 		via : type_via (category => preliminary_via.category);
 	begin
 		set_place (via, preliminary_via.place);
@@ -1173,6 +1166,7 @@ package body et_canvas_board_vias is
 
 
 
+
 -- DELETE:
 
 	procedure delete_via (
@@ -1182,9 +1176,6 @@ package body et_canvas_board_vias is
 		-- Deletes the selected object.
 		-- Resets variable preliminary_object:
 		procedure finalize is
-			use et_modes.board;
-			use et_undo_redo;
-			use et_commit;
 			use pac_vias;
 
 			object : constant type_object_via := get_first_object (
@@ -1199,16 +1190,10 @@ package body et_canvas_board_vias is
 
 				reset_status_vias (active_module, log_threshold + 1);
 
-				-- Commit the current state of the design:
-				commit (PRE, verb, noun, log_threshold + 1);
-
 				delete_object (
 					module_cursor	=> active_module,
 					object			=> object,
 					log_threshold	=> log_threshold + 1);
-
-				-- Commit the new state of the design:
-				commit (POST, verb, noun, log_threshold + 1);
 
 			else
 				log (text => "nothing to do", level => log_threshold);

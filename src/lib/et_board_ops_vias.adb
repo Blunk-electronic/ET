@@ -626,7 +626,8 @@ package body et_board_ops_vias is
 		-- CS: log the nunmber of deleted vias
 
 			-- If a selected via has been found, then delete it:
-			delete_object (module_cursor, object_via, log_threshold + 1);
+			delete_object (module_cursor, object_via, NO_COMMIT,
+				log_threshold + 1);
 
 			-- Restart the search for a selected via:
 			via_found := false;
@@ -1631,8 +1632,13 @@ package body et_board_ops_vias is
 	procedure delete_object (
 		module_cursor	: in pac_generic_modules.cursor;
 		object			: in type_object_via;
+		commit_design	: in type_commit_design := DO_COMMIT;
 		log_threshold	: in type_log_level)
 	is
+		use et_modes.board;
+		use et_undo_redo;
+		use et_commit;
+
 
 		procedure query_module (
 			module_name	: in type_module_name;
@@ -1658,15 +1664,31 @@ package body et_board_ops_vias is
 	begin
 		log (text => "module " & to_string (module_cursor)
 			& " net " & get_net_name (object.net_cursor)
-			& " deleting via at" & get_position (object.via_cursor),
+			& " delete via at" & get_position (object.via_cursor),
 			level => log_threshold);
+
+		log_indentation_up;
+
+		if commit_design = DO_COMMIT then
+			-- Commit the current state of the design:
+			commit (PRE, verb, noun, log_threshold);
+		end if;
+
 
 		update_element (
 			container	=> generic_modules,
 			position	=> module_cursor,
 			process		=> query_module'access);
 
+
+		if commit_design = DO_COMMIT then
+			-- Commit the new state of the design:
+			commit (POST, verb, noun, log_threshold);
+		end if;
+
 		update_ratsnest (module_cursor, log_threshold + 1);
+
+		log_indentation_down;
 	end delete_object;
 
 
