@@ -99,7 +99,10 @@ Moving Vias
 
 	This example moves a the via that is at
 	x/y location 40/11 in the catch zone of 2mmm
-	by an offset of 0/1:
+	by an offset of 0/1.
+	Only the first via that has been found in the
+	specified zone will be moved.
+
 
 	.. code-block::
 
@@ -124,3 +127,13 @@ Deleting Vias
 		delete via
 
 	|VNS| del v
+
+
+	This example deletes a via that is at
+	x/y location 40/11 in the catch zone of 2mmm.
+	Only the first via that has been found in the
+	specified zone will be deleted.
+
+	.. code-block::
+
+		delete via 40 11 2
