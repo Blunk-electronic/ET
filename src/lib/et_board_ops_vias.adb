@@ -199,6 +199,125 @@ package body et_board_ops_vias is
 
 
 
+	procedure delete_via (
+		module_cursor	: in pac_generic_modules.cursor;
+		catch_zone		: in type_catch_zone;
+		commit_design	: in type_commit_design := DO_COMMIT;
+		log_threshold	: in type_log_level)
+	is
+		use et_modes.board;
+		use et_undo_redo;
+		use et_commit;
+
+
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
+
+			-- Once a via has been found, then
+			-- all iterators must stop because we
+			-- delete only the first via that has been found:
+			proceed : boolean := true;
+
+
+			procedure query_net (
+				net_name	: in type_net_name;
+				net			: in out type_net)
+			is
+				use pac_vias;
+
+				via_cursor : pac_vias.cursor := net.route.vias.first;
+
+				-- Test if the via candidate is in the given
+				-- catch zone:
+				procedure query_via (via : in type_via) is begin
+					if in_catch_zone (via, catch_zone) then
+
+						-- Abort all iterators:
+						proceed := false;
+
+						log (text => to_string (via),
+							level => log_threshold + 2);
+					end if;
+				end query_via;
+
+
+			begin
+				log (text => "net " & to_string (net_name),
+					level => log_threshold + 1);
+
+				log_indentation_up;
+
+				-- Iterate the vias. Abort the iteration
+				-- once a via has been found:
+				while has_element (via_cursor) loop
+					query_element (via_cursor, query_via'access);
+
+					-- If no via has been found, then
+					-- advance to the next via.
+					-- Otherwise exit this loop:
+					if proceed then
+						next (via_cursor);
+					else
+						exit; -- no more probing required
+					end if;
+				end loop;
+
+				-- If the iteration through the vias has been
+				-- aborted, because a via has been found, then
+				-- delete the via:
+				if not proceed then
+					net.route.vias.delete (via_cursor);
+				end if;
+
+				log_indentation_down;
+			end query_net;
+
+
+			net_cursor : pac_nets.cursor := module.nets.first;
+		begin
+			-- Iterate the nets. Abort the iteration once
+			-- a via has been found:
+			while has_element (net_cursor) and proceed loop
+				module.nets.update_element (net_cursor, query_net'access);
+				next (net_cursor);
+			end loop;
+		end query_module;
+
+
+	begin
+		log (text => "module " & to_string (module_cursor)
+			 & " delete via",
+			level => log_threshold);
+
+		log_indentation_up;
+
+		if commit_design = DO_COMMIT then
+			-- Commit the current state of the design:
+			commit (PRE, verb, noun, log_threshold);
+		end if;
+
+
+		generic_modules.update_element (
+			module_cursor, query_module'access);
+
+
+		if commit_design = DO_COMMIT then
+			-- Commit the new state of the design:
+			commit (POST, verb, noun, log_threshold);
+		end if;
+
+		update_ratsnest (module_cursor, log_threshold + 1);
+
+		log_indentation_down;
+	end delete_via;
+
+
+
+
+
 
 
 
@@ -954,6 +1073,22 @@ package body et_board_ops_vias is
 
 
 
+	function is_empty (
+		via : in type_object_via)
+		return boolean
+	is
+		use pac_vias;
+	begin
+		if not has_element (via.via_cursor)
+		and not has_element (via.net_cursor) then
+			return true;
+		else
+			return false;
+		end if;
+	end is_empty;
+
+
+
 	function get_via (
 		via	: in type_object_via)
 		return type_via
@@ -1188,7 +1323,7 @@ package body et_board_ops_vias is
 			module_name	: in type_module_name;
 			module		: in out type_generic_module)
 		is
-  pragma unreferenced (module_name);
+			pragma unreferenced (module_name);
 
 
 			procedure query_net (
@@ -1319,7 +1454,7 @@ package body et_board_ops_vias is
 		log (text => "module "
 			& to_string (module_cursor)
 			& " place via in net " & to_string (net_name)
-			& " at" & get_position (via)
+			& " at " & get_position (via)
 			& " drill size " & to_string (get_diameter (via))
 			& " cat " & to_string (get_category (via)),
 			console => console,
@@ -1596,7 +1731,7 @@ package body et_board_ops_vias is
 		log (text => "module " & to_string (module_cursor)
 			& " net " & get_net_name (object.net_cursor)
 			& " move via from " & get_position (object.via_cursor)
-			& " to" & to_string (new_position),
+			& " to " & to_string (new_position),
 			level => log_threshold);
 
 		log_indentation_up;
@@ -1664,7 +1799,7 @@ package body et_board_ops_vias is
 	begin
 		log (text => "module " & to_string (module_cursor)
 			& " net " & get_net_name (object.net_cursor)
-			& " delete via at" & get_position (object.via_cursor),
+			& " delete via at " & get_position (object.via_cursor),
 			level => log_threshold);
 
 		log_indentation_up;

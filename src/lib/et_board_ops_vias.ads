@@ -87,6 +87,16 @@ package et_board_ops_vias is
 
 
 
+	-- Deletes a via that is in the given catch zone.
+	-- Only the first via that is in the given zone will
+	-- be deleted:
+	procedure delete_via (
+		module_cursor	: in pac_generic_modules.cursor;
+		catch_zone		: in type_catch_zone;
+		commit_design	: in type_commit_design := DO_COMMIT;
+		log_threshold	: in type_log_level);
+
+
 
 	-- Sets the proposed-flag of all vias which are
 	-- in the given zone around the given place
@@ -176,6 +186,12 @@ package et_board_ops_vias is
 		net_cursor	: pac_nets.cursor;
 	end record;
 
+
+	-- Returns true if all cursors of the given
+	-- via object point to no_element:
+	function is_empty (
+		via : in type_object_via)
+		return boolean;
 
 
 	function get_net_name (

@@ -82,6 +82,7 @@ package et_cp_board_via is
 
 
 	-- This procedure parses a command to delete a via.
+	-- Example: delete via 40 11 2
 	procedure delete_via (
 		module			: in pac_generic_modules.cursor;
 		cmd				: in out type_single_cmd;
