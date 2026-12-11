@@ -293,12 +293,13 @@ package et_board_ops_vias is
 		return type_net_name;
 
 
-	-- Copies a via of a net by the given x/y offset:
+	-- Copies a via of a net by the given x/y destination
+	-- or to the given x/y destination:
 	procedure copy_object (
 		module_cursor	: in pac_generic_modules.cursor;
-		via				: in type_object_via; -- CS rename to object
+		object			: in type_object_via;
 		coordinates		: in type_coordinates; -- relative/absolute
-		offset			: in type_vector_model; -- CS rename to destination
+		destination		: in type_vector_model;
 		commit_design	: in type_commit_design := DO_COMMIT;
 		log_threshold	: in type_log_level);
 

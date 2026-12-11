@@ -1734,9 +1734,9 @@ package body et_board_ops_vias is
 
 	procedure copy_object (
 		module_cursor	: in pac_generic_modules.cursor;
-		via				: in type_object_via;
+		object			: in type_object_via;
 		coordinates		: in type_coordinates;
-		offset			: in type_vector_model;
+		destination		: in type_vector_model;
 		commit_design	: in type_commit_design := DO_COMMIT;
 		log_threshold	: in type_log_level)
 	is
@@ -1747,10 +1747,10 @@ package body et_board_ops_vias is
 		use et_nets;
 		use et_nets.pac_nets;
 
-		net_name : constant type_net_name := get_net_name (via);
+		net_name : constant type_net_name := get_net_name (object);
 
 		-- Get the original via to be copied:
-		via_original : type_via := get_via (via);
+		via_original : type_via := get_via (object);
 
 
 		procedure query_module (
@@ -1769,11 +1769,11 @@ package body et_board_ops_vias is
 				case coordinates is
 					when RELATIVE =>
 						-- Move the original via by the given offset:
-						move_by (via_original, offset);
+						move_by (via_original, destination);
 
 					when ABSOLUTE =>
 						-- Move the original via to the given destination:
-						move_to (via_original, offset);
+						move_to (via_original, destination);
 				end case;
 
 				-- Add the via to the net:
@@ -1782,7 +1782,7 @@ package body et_board_ops_vias is
 
 
 		begin
-			module.nets.update_element (via.net_cursor, query_net'access);
+			module.nets.update_element (object.net_cursor, query_net'access);
 		end query_module;
 
 

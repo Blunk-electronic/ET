@@ -1192,9 +1192,9 @@ package body et_canvas_board_vias is
 
 				copy_object (
 					module_cursor	=> active_module,
-					via				=> object,
+					object			=> object,
 					coordinates		=> ABSOLUTE,
-					offset			=> point,
+					destination		=> point,
 					log_threshold	=> log_threshold);
 
 			else
