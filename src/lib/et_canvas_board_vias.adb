@@ -1190,12 +1190,12 @@ package body et_canvas_board_vias is
 
 				reset_status_vias (active_module, log_threshold + 1);
 
-				-- copy_via (
-				-- 	module_cursor	=> active_module,
-				-- 	via				=> object,
-				-- 	coordinates		=> ABSOLUTE,
-				-- 	offset			=> point,
-				-- 	log_threshold	=> log_threshold);
+				copy_object (
+					module_cursor	=> active_module,
+					via				=> object,
+					coordinates		=> ABSOLUTE,
+					offset			=> point,
+					log_threshold	=> log_threshold);
 
 			else
 				log (text => "nothing to do", level => log_threshold);

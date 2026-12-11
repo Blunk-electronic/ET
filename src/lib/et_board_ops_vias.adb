@@ -1181,7 +1181,7 @@ package body et_board_ops_vias is
 		-- CS: safety measure to avoid forever-loop
 		-- CS: log the number of vias copied
 
-			copy_via (module_cursor, object_via,
+			copy_object (module_cursor, object_via, RELATIVE,
 				offset, NO_COMMIT, log_threshold + 1);
 
 			-- Restart the search for a selected via:
@@ -1732,9 +1732,10 @@ package body et_board_ops_vias is
 
 
 
-	procedure copy_via (
+	procedure copy_object (
 		module_cursor	: in pac_generic_modules.cursor;
 		via				: in type_object_via;
+		coordinates		: in type_coordinates;
 		offset			: in type_vector_model;
 		commit_design	: in type_commit_design := DO_COMMIT;
 		log_threshold	: in type_log_level)
@@ -1765,10 +1766,17 @@ package body et_board_ops_vias is
 			is
 				pragma unreferenced (net_name);
 			begin
-				-- Move the original via by the given offset
-				-- and append it to the vias of the net:
-				move_by (via_original, offset);
+				case coordinates is
+					when RELATIVE =>
+						-- Move the original via by the given offset:
+						move_by (via_original, offset);
 
+					when ABSOLUTE =>
+						-- Move the original via to the given destination:
+						move_to (via_original, offset);
+				end case;
+
+				-- Add the via to the net:
 				net.route.vias.append (via_original);
 			end query_net;
 
@@ -1803,7 +1811,7 @@ package body et_board_ops_vias is
 		update_ratsnest (module_cursor, log_threshold + 1);
 
 		log_indentation_down;
-	end copy_via;
+	end copy_object;
 
 
 
