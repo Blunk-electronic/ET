@@ -163,6 +163,25 @@ package et_canvas_board_vias is
 
 
 
+
+-- COPY:
+
+	status_copy_via : constant string :=
+		status_click_left
+		& "or "
+		& status_press_space
+		& "to copy via."
+		& status_hint_for_abort;
+
+
+	procedure copy_object (
+		tool	: in type_tool;
+		point	: in type_vector_model);
+
+
+
+
+
 -- DELETE:
 
 	status_delete_via : constant string :=
@@ -180,7 +199,7 @@ package et_canvas_board_vias is
 	--   No via will be deleted.
 	--   The next call of this procedure deletes the via indicated
 	--   by the cursor selected_via:
-	procedure delete_via (
+	procedure delete_via ( -- CS rename to delete_object ?
 		tool	: in type_tool;
 		point	: in type_vector_model);
 

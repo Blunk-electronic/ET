@@ -111,6 +111,9 @@ is
 					when NOUN_DEVICE =>
 						et_canvas_board_devices.copy_object (MOUSE, snap_point);
 
+					when NOUN_VIA =>
+						et_canvas_board_vias.copy_object (MOUSE, snap_point);
+
 					when others => null;
 				end case;
 
@@ -315,6 +318,11 @@ is
 					when NOUN_DEVICE =>
 						if clarification_pending then
 							et_canvas_board_devices.clarify_object;
+						end if;
+
+					when NOUN_VIA =>
+						if clarification_pending then
+							et_canvas_board_vias.clarify_object;
 						end if;
 
 					when others => null;

@@ -63,7 +63,7 @@ begin
 
 		when VERB_COPY =>
 			case noun is
-				when NOUN_DEVICE | NOUN_GROUP =>
+				when NOUN_DEVICE | NOUN_GROUP | NOUN_VIA =>
 					if edit_process_running then
 						redraw_board;
 					end if;

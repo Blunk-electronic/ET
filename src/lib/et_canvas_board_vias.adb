@@ -1167,6 +1167,91 @@ package body et_canvas_board_vias is
 
 
 
+
+-- MOVE:
+
+	procedure copy_object (
+		tool	: in type_tool;
+		point	: in type_vector_model)
+	is
+
+		procedure finalize is
+			use pac_vias;
+
+			object : constant type_object_via := get_first_object (
+				active_module, SELECTED, log_threshold + 1);
+		begin
+			log (text => "finalize copy", level => log_threshold);
+			log_indentation_up;
+
+			-- If a selected object has been found, then
+			-- we do the actual finalizing:
+			if has_element (object.via_cursor) then
+
+				reset_status_vias (active_module, log_threshold + 1);
+
+				-- copy_via (
+				-- 	module_cursor	=> active_module,
+				-- 	via				=> object,
+				-- 	coordinates		=> ABSOLUTE,
+				-- 	offset			=> point,
+				-- 	log_threshold	=> log_threshold);
+
+			else
+				log (text => "nothing to do", level => log_threshold);
+			end if;
+
+			log_indentation_down;
+
+			set_status (status_move_via);
+			-- CS clear ?
+
+			reset_editing_process; -- prepare for a new editing process
+		end finalize;
+
+
+	begin
+		-- Initially the editing process is not running.
+		if not edit_process_running then
+
+			-- Set the tool being used:
+			object_tool := tool;
+
+			if not clarification_pending then
+				-- Locate all vias in the vicinity of the given point:
+				find_objects (point);
+
+				-- NOTE: If many vias have been found, then
+				-- clarification is now pending.
+
+				-- If find_objects has found only one via
+				-- then the flag edit_process.running is set true.
+
+			else
+				-- Here the clarification procedure ends.
+				-- A via has been selected via procedure clarify_object.
+				-- By setting the status of the selected
+				-- via as "moving", the selected via
+				-- will be drawn according to the tool position.
+				set_first_selected_object_moving;
+
+				-- Furtheron, on the next call of this procedure
+				-- the selected segment will be assigned its final position.
+
+				set_edit_process_running;
+				reset_request_clarification;
+			end if;
+
+		else
+			finalize;
+		end if;
+	end copy_object;
+
+
+
+
+
+
 -- DELETE:
 
 	procedure delete_via (

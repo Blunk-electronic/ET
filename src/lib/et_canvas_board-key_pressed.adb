@@ -263,6 +263,11 @@ is
 				set_status (et_canvas_board_devices.status_copy);
 
 
+			when key_noun_via =>
+				set_noun (NOUN_VIA);
+				set_status (et_canvas_board_vias.status_copy_via);
+
+
 			-- If space pressed then the operator wishes to
 			-- operate by keyboard:
 			when key_space =>
@@ -283,6 +288,10 @@ is
 
 					when NOUN_DEVICE =>
 						et_canvas_board_devices.copy_object (KEYBOARD, point);
+
+
+					when NOUN_VIA =>
+						et_canvas_board_vias.copy_object (KEYBOARD, point);
 
 					when others => null;
 				end case;
