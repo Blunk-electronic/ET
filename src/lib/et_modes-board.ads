@@ -187,26 +187,49 @@ package et_modes.board is
 	-- These tables are derived from the noun handling of each verb
 	-- in procedure parse of et_cp_board.adb:
 	show_nouns_for_verb : constant array (type_verb) of type_noun_array_of_boolean := (
-		VERB_NONE		=> (NOUN_NONE => true,								others => false),
-		VERB_ADD		=> (NOUN_DEVICE | NOUN_LAYER | NOUN_LIBRARY => true,	others => false),
-		VERB_CLEAR		=> (NOUN_GROUP | NOUN_ZONE => true,								others => false),
-		VERB_COPY		=> (NOUN_DEVICE | NOUN_GROUP => true,							others => false),
+		VERB_NONE		=> (NOUN_NONE => true,
+							others => false),
+
+		VERB_ADD		=> (NOUN_DEVICE | NOUN_LAYER | NOUN_LIBRARY => true,
+							others => false),
+
+		VERB_CLEAR		=> (NOUN_GROUP | NOUN_ZONE => true,
+							others => false),
+
+		VERB_COPY		=> (NOUN_DEVICE | NOUN_GROUP | NOUN_VIA => true,
+							others => false),
+
 		VERB_DELETE		=> (NOUN_DEVICE | NOUN_GROUP | NOUN_LAYER | NOUN_HOLE | NOUN_OUTLINE | NOUN_SILKSCREEN
 							| NOUN_ASSY | NOUN_KEEPOUT | NOUN_STENCIL | NOUN_STOPMASK | NOUN_VIA
 							| NOUN_ROUTE_RESTRICT | NOUN_VIA_RESTRICT | NOUN_FREETRACK | NOUN_TRACK => true,
 							others => false),
-		VERB_DEFINE		=> (NOUN_GROUP => true,							others => false),
+
+		VERB_DEFINE		=> (NOUN_GROUP => true,
+							others => false),
+
 		VERB_DISPLAY	=> (NOUN_SILKSCREEN | NOUN_ASSY | NOUN_KEEPOUT | NOUN_STOPMASK | NOUN_STENCIL
 							| NOUN_ORIGINS | NOUN_CONDUCTORS | NOUN_OUTLINE | NOUN_RATSNEST | NOUN_RESTRICT
-							| NOUN_VIAS => true,							others => false),
+							| NOUN_VIAS => true,
+							others => false),
+
 		VERB_DRAW		=> (NOUN_HOLE | NOUN_OUTLINE | NOUN_SILKSCREEN | NOUN_ASSY | NOUN_KEEPOUT
 							| NOUN_ROUTE_RESTRICT | NOUN_STENCIL | NOUN_STOPMASK | NOUN_VIA_RESTRICT => true,
 							others => false),
-		VERB_EXECUTE	=> (NOUN_SCRIPT => true,							others => false),
-		VERB_EXIT		=> (NOUN_NONE => true,								others => false),
-		VERB_FILL		=> (NOUN_ZONE => true,								others => false),
-		VERB_FLIP		=> (NOUN_DEVICE => true,							others => false),
-		VERB_MAKE		=> (NOUN_BOM | NOUN_PNP => true,					others => false),
+
+		VERB_EXECUTE	=> (NOUN_SCRIPT => true,
+							others => false),
+
+		VERB_EXIT		=> (NOUN_NONE => true,
+							others => false),
+
+		VERB_FILL		=> (NOUN_ZONE => true,
+							others => false),
+
+		VERB_FLIP		=> (NOUN_DEVICE => true,
+							others => false),
+
+		VERB_MAKE		=> (NOUN_BOM | NOUN_PNP => true,
+							others => false),
 
 		VERB_MOVE		=> (NOUN_FRAME | NOUN_CONDUCTORS | NOUN_CURSOR
 							| NOUN_DEVICE | NOUN_NAME | NOUN_VALUE | NOUN_PARTCODE
@@ -214,22 +237,47 @@ package et_modes.board is
 							| NOUN_VIA | NOUN_GROUP => true,
 							others => false),
 
-		VERB_PASTE		=> (NOUN_GROUP => true,	others => false),
-		VERB_PLACE		=> (NOUN_VIA | NOUN_TEXT | NOUN_PLACEHOLDER => true,	others => false),
-		VERB_QUIT		=> (NOUN_NONE => true,								others => false),
-		VERB_REMOVE		=> (NOUN_LIBRARY => true,							others => false),
-		VERB_RENAME		=> (NOUN_DEVICE => true,							others => false),
-		VERB_RESTORE	=> (NOUN_PLACEHOLDERS => true,						others => false),
-		VERB_ROUTE		=> (NOUN_FREETRACK | NOUN_NET => true,				others => false),
+		VERB_PASTE		=> (NOUN_GROUP => true,
+							others => false),
+
+		VERB_PLACE		=> (NOUN_VIA | NOUN_TEXT | NOUN_PLACEHOLDER => true,
+							others => false),
+
+		VERB_QUIT		=> (NOUN_NONE => true,
+							others => false),
+
+		VERB_REMOVE		=> (NOUN_LIBRARY => true,
+							others => false),
+
+		VERB_RENAME		=> (NOUN_DEVICE => true,
+							others => false),
+
+		VERB_RESTORE	=> (NOUN_PLACEHOLDERS => true,
+							others => false),
+
+		VERB_ROUTE		=> (NOUN_FREETRACK | NOUN_NET => true,
+							others => false),
+
 		VERB_ROTATE		=> (NOUN_DEVICE | NOUN_NAME | NOUN_VALUE | NOUN_PARTCODE | NOUN_PURPOSE => true,
 							others => false),
-		VERB_SAVE		=> (NOUN_MODULE => true,							others => false),
+
+		VERB_SAVE		=> (NOUN_MODULE => true,
+							others => false),
+
 		VERB_SET		=> (NOUN_GRID | NOUN_COLOR | NOUN_CURSOR | NOUN_ZOOM | NOUN_SCALE | NOUN_ZONE
-							| NOUN_VIA | NOUN_NETCHANGER => true,			others => false),
+							| NOUN_VIA | NOUN_NETCHANGER => true,
+							others => false),
+
 		VERB_SHOW		=> (NOUN_MODULE | NOUN_DEVICE | NOUN_NET | NOUN_NETCHANGER => true,
 							others => false),
-		VERB_UPDATE		=> (NOUN_RATSNEST => true,							others => false),
-		VERB_ZOOM		=> (NOUN_ZOOM => true,								others => false));
+
+		VERB_UPDATE		=> (NOUN_RATSNEST => true,
+							others => false),
+
+		VERB_ZOOM		=> (NOUN_ZOOM => true,
+							others => false)
+		);
+
 
 	-- Initialized to the first noun listed for the verb above:
 	noun_last : array (type_verb) of type_noun := (

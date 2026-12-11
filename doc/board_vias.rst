@@ -118,6 +118,41 @@ Moving Vias
 		move via 40 11 2 absolute 41 10
 
 
+
+Copying a Via
+^^^^^^^^^^^^^
+
+	If a via is copied, then another via
+	belonging to the same net is created.
+	
+	.. code-block::
+
+		copy via
+
+	|VNS| c v
+
+
+	The first via that has been found at the given
+	place in the given catch zone is copied (similar
+	to moving a via).
+	This example creates a copy of a via
+	and places the copy by 0/1 away from the
+	original via:
+
+	.. code-block::
+
+		copy via 40 11 2 relative 0 1
+
+	This example creates a copy at position
+	41/10:
+
+	.. code-block::
+
+		copy via 40 11 2 absolute 41 10
+
+
+
+
 	
 Deleting Vias
 ^^^^^^^^^^^^^

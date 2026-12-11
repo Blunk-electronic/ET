@@ -211,6 +211,9 @@ package body et_cp_board is
 						when NOUN_DEVICE =>
 							copy_device (module_cursor, cmd, log_threshold + 1);
 
+						when NOUN_VIA =>
+							copy_via (module_cursor, cmd, log_threshold + 1);
+
 						when others => invalid_noun (to_string (noun));
 					end case;
 

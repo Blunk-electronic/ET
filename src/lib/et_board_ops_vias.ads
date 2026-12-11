@@ -86,6 +86,21 @@ package et_board_ops_vias is
 		log_threshold	: in type_log_level);
 
 
+	-- Copies a via that is in the given catch zone.
+	-- The new via will be connected to the same net
+	-- as the original via.
+	-- Argument coordinates determines whether to copy to
+	-- an absolute or relative position as given by argument point.
+	-- Only the first via that is in the given zone will
+	-- be copies:
+	procedure copy_via (
+		module_cursor	: in pac_generic_modules.cursor;
+		catch_zone		: in type_catch_zone;
+		coordinates		: in type_coordinates; -- relative/absolute
+		point			: in type_vector_model; -- x/y -- CS: rename to destination
+		commit_design	: in type_commit_design := DO_COMMIT;
+		log_threshold	: in type_log_level);
+
 
 	-- Deletes a via that is in the given catch zone.
 	-- Only the first via that is in the given zone will

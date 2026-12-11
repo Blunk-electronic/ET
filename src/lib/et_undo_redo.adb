@@ -421,7 +421,7 @@ package body et_undo_redo is
 
 				when NOUN_VIA =>
 					case verb is
-						when VERB_PLACE | VERB_DELETE | VERB_MOVE =>
+						when VERB_COPY | VERB_PLACE | VERB_DELETE | VERB_MOVE =>
 							commit_nets;
 
 						when others =>

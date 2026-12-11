@@ -199,6 +199,142 @@ package body et_board_ops_vias is
 
 
 
+	procedure copy_via (
+		module_cursor	: in pac_generic_modules.cursor;
+		catch_zone		: in type_catch_zone;
+		coordinates		: in type_coordinates;
+		point			: in type_vector_model;
+		commit_design	: in type_commit_design := DO_COMMIT;
+		log_threshold	: in type_log_level)
+	is
+		use et_modes.board;
+		use et_undo_redo;
+		use et_commit;
+
+
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
+
+			-- Once a via has been found, then
+			-- all iterators must stop because we
+			-- move only the first via that has been found:
+			proceed : boolean := true;
+
+
+			procedure query_net (
+				net_name	: in type_net_name;
+				net			: in out type_net)
+			is
+				use pac_vias;
+				via_cursor : pac_vias.cursor := net.route.vias.first;
+
+				-- Queries an original via and tests if the via
+				-- is in the given catch zone:
+				procedure query_original_via (via : in type_via) is begin
+					if in_catch_zone (via, catch_zone) then
+
+						-- Abort all iterators:
+						proceed := false;
+
+						log (text => to_string (via), level => log_threshold + 2);
+					end if;
+				end query_original_via;
+
+
+				-- Creates and places a copy of the original via
+				-- as indicated by via_cursor:
+				procedure do_copy is
+					via_copy : type_via := element (via_cursor);
+				begin
+					-- Set the position of the new via:
+					case coordinates is
+						when ABSOLUTE =>
+							set_place (via_copy, point);
+
+						when RELATIVE =>
+							move_by (via_copy, point);
+					end case;
+
+					log (text => "new via: " & to_string (via_copy),
+						level => log_threshold + 2);
+
+					net.route.vias.append (via_copy);
+				end do_copy;
+
+
+			begin
+				log (text => "net " & to_string (net_name), level => log_threshold + 1);
+				log_indentation_up;
+
+				-- Iterate the vias. Abort the iteration
+				-- as soon as a via has been found:
+				while has_element (via_cursor) loop
+					query_element (via_cursor, query_original_via'access);
+
+					if proceed then
+						next (via_cursor);
+					else
+						exit;
+					end if;
+				end loop;
+
+				-- If a via has been found, then proceed is
+				-- false, then we create a copy of the original via:
+				if not proceed then
+					do_copy;
+				end if;
+
+				log_indentation_down;
+			end query_net;
+
+
+			net_cursor : pac_nets.cursor := module.nets.first;
+
+		begin
+			-- Iterate the nets:
+			while has_element (net_cursor) and proceed loop
+				module.nets.update_element (net_cursor, query_net'access);
+				next (net_cursor);
+			end loop;
+		end query_module;
+
+
+	begin
+		log (text => "module " & to_string (module_cursor)
+			 & " copy via",
+			level => log_threshold);
+
+		log_indentation_up;
+
+		if commit_design = DO_COMMIT then
+			-- Commit the current state of the design:
+			commit (PRE, verb, noun, log_threshold);
+		end if;
+
+
+		generic_modules.update_element (
+			module_cursor, query_module'access);
+
+
+		if commit_design = DO_COMMIT then
+			-- Commit the new state of the design:
+			commit (POST, verb, noun, log_threshold);
+		end if;
+
+		update_ratsnest (module_cursor, log_threshold + 1);
+
+		log_indentation_down;
+	end copy_via;
+
+
+
+
+
+
+
 	procedure delete_via (
 		module_cursor	: in pac_generic_modules.cursor;
 		catch_zone		: in type_catch_zone;
