@@ -61,7 +61,7 @@ package et_route is
 	-- A complete net may consist of these conductor objects.
 	-- Everything that is a conducting object is called a "route":
 
-	type type_net_route is record
+	type type_net_route is record -- CS: should be private
 		airwires	: et_ratsnest.type_airwires;
 
 		lines		: pac_conductor_lines.list;
@@ -94,7 +94,11 @@ package et_route is
 		arc		: in type_track_arc);
 
 
+	-- CS add_via, get_vias, iterate_vias, ...
 
+	-- CS procedure add_zone
+
+	-- CS function get_airwires, iterate_airwires
 
 	-- Iterates the track segments and vias of the
 	-- given route and converts them to polygons:
