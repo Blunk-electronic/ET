@@ -58,8 +58,10 @@ with et_track_segment.lines;
 with et_track_segment.arcs;
 with et_track_segment.circles;
 
+with et_via_category;				use et_via_category;
 with et_via;
 with et_vias;
+
 with et_thermal_relief;
 with et_fill_zones;
 with et_fill_zones.boards;

@@ -56,14 +56,6 @@ package body et_via is
 
 
 
-	function to_string (category : in type_via_category)
-		return string
-	is (type_via_category'image (category));
-
-
-	function to_via_category (category : in string)
-		return type_via_category
-	is (type_via_category'value (category));
 
 
 

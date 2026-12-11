@@ -39,6 +39,8 @@
 --
 
 with et_pcb_signal_layers;				use et_pcb_signal_layers;
+
+with et_via_category;					use et_via_category;
 with et_vias;							use et_vias;
 
 with et_fill_zones;						use et_fill_zones;

@@ -43,9 +43,9 @@
 --
 --   to do:
 
-
 with et_board_geometry;			use et_board_geometry;
 with et_drill;					use et_drill;
+with et_via_category;			use et_via_category;
 with et_pcb_signal_layers;		use et_pcb_signal_layers;
 with et_design_rules_board;		use et_design_rules_board;
 with et_fonts;					use et_fonts;
@@ -59,6 +59,9 @@ package et_via is
 	use pac_basic_objects;
 	use pac_basic_objects_circle;
 
+
+-- MICROVIA:
+
 	type type_micro_vias_allowed is (NO, YES);
 
 	function to_micro_vias_allowed (allowed : in string) return type_micro_vias_allowed;
@@ -66,6 +69,9 @@ package et_via is
 	function to_string (allowed : in type_micro_vias_allowed) return string;
 
 
+
+
+-- SIGNAL LAYERS:
 
 	-- For blind or buried vias use this type. This is about inner layers only.
 	subtype type_via_layer is type_signal_layer range
@@ -106,21 +112,6 @@ package et_via is
 	function to_string (layers : in type_buried_layers) return string;
 
 
-	-- CS: move category related stuff to separate package
-	type type_via_category is (
-		THROUGH,
-		BURIED,
-		BLIND_DRILLED_FROM_TOP,
-		BLIND_DRILLED_FROM_BOTTOM
-		);
-
-	via_category_default : constant type_via_category := THROUGH;
-
-
-
-	function to_string (category : in type_via_category) return string;
-
-	function to_via_category (category : in string) return type_via_category;
 
 
 	-- NOTE: The via type is derived from type_object_with_rotation
@@ -136,6 +127,8 @@ package et_via is
 	function to_string (
 		via : in type_via)
 	return string;
+
+
 
 
 

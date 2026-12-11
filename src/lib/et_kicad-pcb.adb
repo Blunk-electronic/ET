@@ -38,38 +38,40 @@
 --   To Do:
 --	- distinguish between through, blind and buried vias.
 
-with et_string_processing;		use et_string_processing;
+with ada.characters;					use ada.characters;
+with ada.text_io;						use ada.text_io;
+with ada.characters.latin_1;
+with ada.characters.handling;			use ada.characters.handling;
+with ada.strings.maps;					use ada.strings.maps;
+with ada.directories;
+with ada.strings;						use ada.strings;
+with ada.strings.fixed;					use ada.strings.fixed;
+with ada.exceptions;
 
-with ada.characters;			use ada.characters;
-with et_package_name;				use et_package_name;
-with et_pcb_sides;					use et_pcb_sides;
+with et_string_processing;				use et_string_processing;
+with et_package_name;					use et_package_name;
+with et_pcb_sides;						use et_pcb_sides;
 with et_device_placeholders;			use et_device_placeholders;
 with et_device_placeholders.packages;	use et_device_placeholders.packages;
 with et_conductor_text;
 with et_conductor_text.boards;
-with et_track_segment;				use et_track_segment;
-with et_track_segment.lines;		use et_track_segment.lines;
-with et_stopmask.packages;
-with ada.text_io;				use ada.text_io;
-with ada.characters.latin_1;
-with ada.characters.handling;	use ada.characters.handling;
-with ada.strings.maps;			use ada.strings.maps;
 with et_conductor_segment;
-with ada.directories;
-with ada.strings;					use ada.strings;
-with ada.strings.fixed;			use ada.strings.fixed;
-
-with ada.exceptions;
+with et_track_segment;					use et_track_segment;
+with et_track_segment.lines;			use et_track_segment.lines;
+with et_stopmask.packages;
 
 with et_import;
-with et_pcb_signal_layers;			use et_pcb_signal_layers;
-with et_net_class_description;		use et_net_class_description;
-with et_route;						use et_route;
-with et_vias;						use et_vias;
+with et_pcb_signal_layers;				use et_pcb_signal_layers;
+with et_net_class_description;			use et_net_class_description;
+with et_route;							use et_route;
+
+with et_via_category;					use et_via_category;
+with et_vias;							use et_vias;
+
 with et_device_appearance;
 with et_device_prefix;
-with et_board_holes;				use et_board_holes;
-with et_axes;						use et_axes;
+with et_board_holes;					use et_board_holes;
+with et_axes;							use et_axes;
 with et_generic_stacks;
 with et_system_info;
 with et_alignment;						use et_alignment;
