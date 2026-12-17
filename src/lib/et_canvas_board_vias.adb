@@ -1084,6 +1084,7 @@ package body et_canvas_board_vias is
 
 
 
+
 -- MOVE:
 
 	procedure move_object (
@@ -1119,8 +1120,7 @@ package body et_canvas_board_vias is
 
 			log_indentation_down;
 
-			set_status (status_move_via);
-			-- CS clear ?
+			status_clear;
 
 			reset_editing_process; -- prepare for a new editing process
 		end finalize;
@@ -1169,7 +1169,7 @@ package body et_canvas_board_vias is
 
 
 
--- MOVE:
+-- COPY:
 
 	procedure copy_object (
 		tool	: in type_tool;
@@ -1204,8 +1204,7 @@ package body et_canvas_board_vias is
 
 			log_indentation_down;
 
-			set_status (status_move_via);
-			-- CS clear ?
+			status_clear;
 
 			reset_editing_process; -- prepare for a new editing process
 		end finalize;
@@ -1250,6 +1249,7 @@ package body et_canvas_board_vias is
 
 
 
+
 -- DELETE:
 
 	procedure delete_via (
@@ -1284,8 +1284,7 @@ package body et_canvas_board_vias is
 
 			log_indentation_down;
 
-			set_status (status_delete_via);
-			-- CS clear ?
+			status_clear;
 
 			reset_editing_process; -- prepare for a new editing process
 		end finalize;
