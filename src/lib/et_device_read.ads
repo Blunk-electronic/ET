@@ -23,7 +23,7 @@
 -- <http://www.gnu.org/licenses/>.                                          --
 ------------------------------------------------------------------------------
 
---   For correct displaying set tab with in your edtior to 4.
+--   For correct displaying set tab width in your editor to 4.
 
 --   The two letters "CS" indicate a "construction site" where things are not
 --   finished yet or intended for the future.
@@ -45,8 +45,10 @@ with et_pcb_stack;
 package et_device_read is
 
 
-	-- Opens the device and stores it in container et_libraries.devices.
-	-- If check_layers.check is YES, then a check will be done that tests
+	-- Opens the device and stores it in the rig-wide
+	-- container et_device_libraries.device_library.
+	-- If check_layers.check is YES, then a check will
+	-- be done that tests
 	-- whether all conductor layers are are in
 	-- range type_signal_layer'first .. deepest conductor layer.
 	procedure read_device (

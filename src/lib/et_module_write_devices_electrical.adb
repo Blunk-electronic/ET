@@ -307,8 +307,8 @@ package body et_module_write_devices_electrical is
 			write (keyword => keyword_appearance,
 				parameters => to_string (device.appearance));
 
-			-- Write the relative path to the device model like
-			-- "model passive/capacitors/capacitor.dev"
+			-- Write the path to the device model like
+			-- "model ../../lib/passive/capacitors/capacitor.dev"
 			write (keyword => keyword_model,
 				parameters => get_device_model_name (
 					device		=> device));
