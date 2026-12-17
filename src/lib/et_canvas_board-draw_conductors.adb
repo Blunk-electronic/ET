@@ -856,7 +856,9 @@ procedure draw_conductors is
 
 
 
-		-- This procedure draws the vias of nets:
+		-- This procedure draws the vias of nets.
+		-- It also handles drawing of vias being copied
+		-- via a group or as a single via:
 		procedure draw_vias is
 			net_cursor : pac_nets.cursor;
 
@@ -886,20 +888,45 @@ procedure draw_conductors is
 						net_name		=> net_name,
 						force_highlight	=> draw_all_highlighted);
 
-					-- If a group is being copied and the via is
-					-- inside the group, then draw a copy of the original
-					-- via offset by the group offset:
-					if group_is_being_copied and then
-					is_selected (via) then
-						declare
-							via_copy : type_via := via;
-						begin
-							move_by (via_copy, get_group_offset);
+					-- If the via is selected then two cases could exist:
+					-- 1. The via is member of a group that is being copied
+					--    along with other objects.
+					-- 2. The via is not member of a group and is being
+					--    copied alone.
+					if is_selected (via) then
+						if group_is_being_copied then
+							-- Case 1:
 
-							draw_via (
-								via			=> via_copy,
-								net_name	=> net_name);
-						end;
+							-- If a group is being copied and the via is
+							-- inside the group, then draw a copy of the original
+							-- via offset by the group offset:
+							declare
+								via_copy : type_via := via;
+							begin
+								move_by (via_copy, get_group_offset);
+
+								draw_via (
+									via			=> via_copy,
+									net_name	=> net_name);
+							end;
+
+						else
+							-- Case 2:
+							if verb = VERB_COPY and then noun = NOUN_VIA then
+								-- Create a copy of the given via and move
+								-- it to the place where the primary tool
+								-- is pointing to:
+								declare
+									via_copy : type_via := via;
+								begin
+									move_to (via_copy, get_primary_tool_position);
+
+									draw_via (
+										via			=> via_copy,
+										net_name	=> net_name);
+								end;
+							end if;
+						end if;
 					end if;
 				end draw_via;
 

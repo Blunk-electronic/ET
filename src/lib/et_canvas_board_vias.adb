@@ -1231,13 +1231,10 @@ package body et_canvas_board_vias is
 			else
 				-- Here the clarification procedure ends.
 				-- A via has been selected via procedure clarify_object.
-				-- By setting the status of the selected
-				-- via as "moving", the selected via
-				-- will be drawn according to the tool position.
-				set_first_selected_object_moving;
 
 				-- Furtheron, on the next call of this procedure
-				-- the selected segment will be assigned its final position.
+				-- the selected via will be copied to
+				-- its final position as given by argument "point".
 
 				set_edit_process_running;
 				reset_request_clarification;
