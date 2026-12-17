@@ -1310,11 +1310,11 @@ package et_canvas is
 	-- if graphical mode is active. Otherwise nothing happens:
 	procedure set_status (text : in string);
 
-	procedure status_clear;
-	procedure status_enter_verb;
-	procedure status_enter_noun;
-	procedure status_verb_invalid;
-	procedure status_noun_invalid;
+	procedure status_clear; -- CS: rename to status_bar_clear ?
+	procedure status_enter_verb; -- CS: rename to status_bar_enter_verb ?
+	procedure status_enter_noun; -- CS: rename
+	procedure status_verb_invalid; -- CS: rename
+	procedure status_noun_invalid; -- CS: rename
 
 
 ---------------------------------------------------------------------

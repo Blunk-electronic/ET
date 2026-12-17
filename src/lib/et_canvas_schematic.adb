@@ -675,6 +675,7 @@ package body et_canvas_schematic is
 			reset_request_clarification;
 			reset_finalizing_granted;
 
+			-- Clear the status bar:
 			status_clear;
 
 			-- CS; It seems to be correct not to
