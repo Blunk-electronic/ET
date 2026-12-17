@@ -55,7 +55,7 @@ package et_canvas_board_vias is
 	use pac_geometry_2;
 
 
-	-- Before placing, moving, deleting or other operations we
+	-- Before placing a new via we
 	-- collect preliminary information using this type:
 
 	type type_preliminary_via is record
@@ -106,7 +106,7 @@ package et_canvas_board_vias is
 
 	-- Locates objects in the vicinity of the given point
 	-- and sets their proposed-flag.
-	-- Only displayed layers are taken into account.
+	-- Only displayed signal layers are taken into account.
 	-- Depending on how many objects have been found, the behavior is:
 	-- - If only one object found, then it is selected automatically.
 	-- - If more than one object found, then clarification is requested.
@@ -149,15 +149,12 @@ package et_canvas_board_vias is
 
 	-- Locates vias in the vicinity of the given point.
 	-- Depending on how many vias have been found, the behavior is:
-	-- - If only one via found, then it is selected and
-	--   the flag preliminary_via.ready will be set.
-	--   This causes the selected via to be drawn at the tool position.
+	-- - If only one via found, then its status is set as selected
+	--   and moving. This causes the via to be drawn highlighted
+	--   at the tool position.
 	-- - If more than one via found, then clarification is requested.
-	--   No via will be moved.
-	--   The next call of this procedure sets preliminary_via.ready
-	--   so that the selected via will be drawn at the tool position.
-	--   The next call of this procedure assigns the final position
-	--   to the selected_via:
+	-- - After clarification and the next call of this procedure,
+	--   the selected via will be drawn at the  tool position:
 	procedure move_object (
 		tool	: in type_tool;
 		point	: in type_vector_model);
@@ -197,9 +194,8 @@ package et_canvas_board_vias is
 	-- Depending on how many vias have been found, the behavior is:
 	-- - If only one via found, then it is deleted immediately.
 	-- - If more than one via found, then clarification is requested.
-	--   No via will be deleted.
-	--   The next call of this procedure deletes the via indicated
-	--   by the cursor selected_via:
+	-- - After clarification and the next call of this procedure,
+	--   the selected via will be deleted:
 	procedure delete_via ( -- CS rename to delete_object ?
 		tool	: in type_tool;
 		point	: in type_vector_model);

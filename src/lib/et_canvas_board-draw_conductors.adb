@@ -876,7 +876,7 @@ procedure draw_conductors is
 					via : in type_via)
 				is begin
 					-- Draw the original via as it is. If the
-					-- via is selected, then the following procedue
+					-- via is selected, then the following procedure
 					-- cares about highlighting the via.
 					-- If the whole net is selected, then the via
 					-- will be highlighted in any case via the

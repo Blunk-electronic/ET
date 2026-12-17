@@ -6,7 +6,7 @@
 --                                                                          --
 --                               S p e c                                    --
 --                                                                          --
--- Copyright (C) 2017 - 2025                                                --
+-- Copyright (C) 2017 - 2026                                                --
 -- Mario Blunk / Blunk electronic                                           --
 -- Buchfinkenweg 3 / 99097 Erfurt / Germany                                 --
 --                                                                          --
@@ -40,7 +40,7 @@
 --
 -- This is general stuff used for operations on the
 -- canvas of the board.
--- This related to individual objects like vias, texts, ...
+-- Things related to individual objects like vias, texts, ...
 -- are specified in their related package specifications.
 
 

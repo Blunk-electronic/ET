@@ -870,7 +870,8 @@ package body et_canvas_board_vias is
 
 		end case;
 
-
+		-- Add the via to the net preliminary specified
+		-- by object_net_name:
 		place_via (
 			module_cursor	=> active_module,
 			net_name		=> object_net_name,
@@ -1018,7 +1019,7 @@ package body et_canvas_board_vias is
 		-- object and marks it as "selected":
 		procedure select_first_proposed is
 			object : constant type_object_via := get_first_object (
-						active_module, PROPOSED, log_threshold + 1);
+				active_module, PROPOSED, log_threshold + 1);
 		begin
 			modify_status (
 				active_module, object, to_operation (SET, SELECTED), log_threshold + 1);
@@ -1045,7 +1046,7 @@ package body et_canvas_board_vias is
 
 
 	begin
-		log (text => "proposing vias ...", level => log_threshold);
+		log (text => "propose vias", level => log_threshold);
 		log_indentation_up;
 
 		propose_objects;
