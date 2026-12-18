@@ -1,0 +1,15 @@
+name = "system_et"
+description = "An ECAD System from Scratch"
+version = "0.1.0-dev"
+
+authors = ["Mario Blunk"]
+maintainers = ["Mario Blunk <mario.blunk@blunk-electronic.de>"]
+maintainers-logins = ["dummy-login"]
+licenses = "GPL-3.0-or-later"
+website = "http://www.blunk-electronic.de"
+tags = []
+
+executables = ["system_et"]
+
+[[depends-on]]
+gtkada = "^26.0.0"

@@ -3,3 +3,7 @@
 *.ali
 #et
 *.kate-swp
+/obj/
+/bin/
+/alire/
+/config/

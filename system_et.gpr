@@ -1,0 +1,55 @@
+with "config/system_et_config.gpr";
+project System_Et is
+
+   for Source_Dirs use ("src/", "config/");
+   for Object_Dir use "obj/" & System_Et_Config.Build_Profile;
+   for Create_Missing_Dirs use "True";
+   -- for Exec_Dir use "bin";
+
+   -- This places the executable in $HOME/bin
+   -- which should exist in all Linux distros:	
+   for exec_dir use external ("HOME") & "/bin";
+
+
+   for Main use ("et.adb");
+
+	Warning_Checks := ("-gnatwaRU");
+	-- R : turn off warnings for redundant construct
+	-- U : turn off warnings for unused entities
+
+	Style_Checks := ("-gnatyyd1M0-achinprs");
+	-- a : check attribute casing
+	-- b : check no blanks at end of line
+	-- c : check comment format (two spaces)
+	-- e : check end/exit label present
+	-- h : check no horizontal tabs in source
+	-- i : check if-then layout
+	-- n : check casing of package Standard identifiers
+	-- p : check pragma casing
+	-- r : check casing for identifier references
+	-- s : check separate subprogram specs present
+	-- t : check token separation rules
+
+	Switches :=
+		Warning_Checks
+		& Style_Checks
+		& "-gnatVa"
+--		& "-FPIE"		-- To link GtkAda dynamically
+		& "-g";
+
+
+
+   package Compiler is
+      -- for Default_Switches ("Ada") use System_Et_Config.Ada_Compiler_Switches;
+      for Default_Switches ("Ada") use Switches;
+   end Compiler;
+
+   package Binder is
+      for Switches ("Ada") use ("-Es"); --  Symbolic traceback
+   end Binder;
+
+   package Install is
+      for Artifacts (".") use ("share");
+   end Install;
+
+end System_Et;
