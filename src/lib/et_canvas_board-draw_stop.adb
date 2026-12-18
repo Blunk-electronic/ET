@@ -155,7 +155,7 @@ is
 	-- CS move procedure to query_items (below) and care for mirroring.
 		c : in pac_placeholders_non_conductor.cursor)
 	is
-		use pac_text_vectorized;
+		use et_board_text.pac_text_board_vectorized;
 		use pac_draw_text;
 		content : type_text_content;
 		t : type_text_fab_with_content;

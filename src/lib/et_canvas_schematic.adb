@@ -1532,7 +1532,7 @@ package body et_canvas_schematic is
 -- GROUP OFFSET:
 
 	function get_group_offset_on_paste
-		return pac_geometry.type_vector_model
+		return et_schematic_geometry.pac_geometry_2.type_vector_model
 	is
 		use et_schematic_ops_groups;
 	begin

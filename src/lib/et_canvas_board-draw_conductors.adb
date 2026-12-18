@@ -634,7 +634,7 @@ procedure draw_conductors is
 		placeholder : in type_placeholder_conductor)
 	is
 		use et_board_ops_text;
-		use pac_text_vectorized;
+		use et_board_text.pac_text_board_vectorized;
 		use pac_draw_text;
 		use et_colors.board;
 

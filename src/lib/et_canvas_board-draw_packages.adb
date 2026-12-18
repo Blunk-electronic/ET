@@ -205,7 +205,7 @@ procedure draw_packages is
 			-- anchor mode of the candidate placeholder:
 			procedure build_text is
 				use pac_draw_text;
-				use pac_text_vectorized;
+				use et_board_text.pac_text_board_vectorized;
 
 				-- A temporary text that will be drawn:
 				text : type_text_fab_with_content := (type_text_fab (ph) with others => <>);

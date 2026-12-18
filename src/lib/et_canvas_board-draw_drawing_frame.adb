@@ -70,7 +70,7 @@ procedure draw_drawing_frame is
 	-- The position of the title block.
 	-- The block has no rotation. The x/y position will be
 	-- extracted later:
-	tb_position : pac_geometry.type_position :=
+	tb_position : pac_geometry_2.type_position :=
 		(rotation => 0.0, others => <>);
 
 
@@ -83,7 +83,7 @@ procedure draw_drawing_frame is
 
 		procedure query_line (c : in pac_lines.cursor) is
 			l1 : et_drawing_frame.type_line renames element (c);
-			l2 : pac_geometry.type_line;
+			l2 : pac_geometry_2.type_line;
 		begin
 			l2 := to_line (l1);
 

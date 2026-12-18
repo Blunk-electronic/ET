@@ -369,7 +369,7 @@ procedure draw_nets is
 					-- Text rotation about its anchor point.
 					-- This is documentational text.
 					-- It is readable from the front or the right.
-					rotation	=> pac_text.to_rotation (label.rotation),
+					rotation	=> pac_text_schematic.to_rotation (label.rotation),
 					alignment	=> net_label_alignment);
 			end draw_label;
 

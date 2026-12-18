@@ -421,7 +421,7 @@ package et_canvas_schematic is
 	-- primary tool (mouse/keybord)
 	-- - (the value of group_reference_point):
 	function get_group_offset_on_paste
-		return pac_geometry.type_vector_model;
+		return et_schematic_geometry.pac_geometry_2.type_vector_model;
 
 
 

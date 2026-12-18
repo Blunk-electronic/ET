@@ -68,7 +68,7 @@ procedure draw_texts is
 				origin		=> true,
 
 				-- This is documentational text. It is readable from the front or the right.
-				rotation	=> pac_text.to_rotation (text.rotation),
+				rotation	=> pac_text_schematic.to_rotation (text.rotation),
 
 				alignment	=> text.alignment);
 

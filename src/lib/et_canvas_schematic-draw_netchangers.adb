@@ -193,7 +193,7 @@ procedure draw_netchangers is
 		-- position taking into account the rotation of
 		-- the netchanger in the schematic:
 		procedure draw_port_name is
-			use pac_text;
+			use pac_text_schematic;
 
 			-- The vertical alignment is untouched and is always BOTTOM.
 			-- The horizontal alignment depends on the total rotation
@@ -287,7 +287,7 @@ procedure draw_netchangers is
 		index		: in type_netchanger_id; -- 31
 		position	: in type_position) -- incl. x/x/rotation
 	is
-		use pac_text;
+		use pac_text_schematic;
 		use pac_draw_text;
 		use et_alignment;
 

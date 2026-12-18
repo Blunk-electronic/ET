@@ -153,7 +153,7 @@ package et_schematic_geometry is
 	-- These packages are never used in schematic but are
 	-- required for instantiation of some generic packages:
 	-- package pac_contours is new pac_geometry_2.contours;
-	package pac_polygons is new pac_geometry_1.et_polygons;
+	package pac_polygons is new pac_geometry_sch.et_polygons;
 	package pac_polygon_offsetting is new pac_polygons.offsetting;
 
 

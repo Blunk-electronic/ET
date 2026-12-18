@@ -311,7 +311,7 @@ is
 			use pac_geometry_2;
 			use et_board_geometry.pac_contours;
 			use et_board_geometry.pac_polygons;
-			use pac_offsetting;
+			use et_board_geometry.pac_polygon_offsetting;
 
 			use pac_draw_contours;
 
@@ -384,7 +384,7 @@ is
 			procedure build_contour is
 				use et_board_geometry.pac_contours;
 				use et_board_geometry.pac_polygons;
-				use pac_offsetting;
+				use et_board_geometry.pac_polygon_offsetting;
 
 				polygon_tmp : type_polygon;
 			begin
@@ -672,7 +672,7 @@ is
 			procedure build_contour is
 				use et_board_geometry.pac_contours;
 				use et_board_geometry.pac_polygons;
-				use pac_offsetting;
+				use et_board_geometry.pac_polygon_offsetting;
 
 				polygon_tmp : type_polygon;
 			begin
@@ -783,7 +783,7 @@ is
 			procedure build_contour is
 				use et_board_geometry.pac_contours;
 				use et_board_geometry.pac_polygons;
-				use pac_offsetting;
+				use et_board_geometry.pac_polygon_offsetting;
 
 				polygon_tmp : type_polygon;
 			begin

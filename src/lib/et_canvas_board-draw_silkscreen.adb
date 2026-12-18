@@ -190,7 +190,7 @@ is
 		is
 			placeholder : type_placeholder_non_conductor renames element (c);
 
-			use pac_text_vectorized;
+			use et_board_text.pac_text_board_vectorized;
 			content : type_text_content;
 			text : type_text_fab_with_content;
 
