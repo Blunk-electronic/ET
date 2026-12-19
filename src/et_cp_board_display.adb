@@ -215,7 +215,7 @@ package body et_cp_board_display is
 						when NOUN_ASSY			=> layers.assy_doc.top			:= ls;
 						when NOUN_KEEPOUT		=> layers.keepout.top			:= ls;
 						when NOUN_STENCIL		=> layers.stencil.top			:= ls;
-						when NOUN_STOPMASK		=> layers.stop_mask.top			:= ls;
+						when NOUN_STOPMASK		=> layers.stopmask.top			:= ls;
 						when NOUN_ORIGINS		=> layers.device_origins.top	:= ls;
 
 						when others =>
@@ -228,7 +228,7 @@ package body et_cp_board_display is
 						when NOUN_ASSY			=> layers.assy_doc.bottom		:= ls;
 						when NOUN_KEEPOUT		=> layers.keepout.bottom		:= ls;
 						when NOUN_STENCIL		=> layers.stencil.bottom		:= ls;
-						when NOUN_STOPMASK		=> layers.stop_mask.bottom		:= ls;
+						when NOUN_STOPMASK		=> layers.stopmask.bottom		:= ls;
 						when NOUN_ORIGINS		=> layers.device_origins.bottom	:= ls;
 
 						when others =>

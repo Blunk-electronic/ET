@@ -298,7 +298,7 @@ package body et_canvas_board_stopmask is
 			use et_display.board;
 			catch_zone : type_catch_zone;
 		begin
-			if stop_mask_enabled (face) then
+			if stopmask_enabled (face) then
 
 				catch_zone := set_catch_zone (point, get_catch_zone (catch_zone_radius_default));
 

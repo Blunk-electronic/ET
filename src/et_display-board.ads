@@ -35,7 +35,19 @@
 --
 --   history of changes:
 --
---   ToDo:
+-- DESCRIPTION:
+--
+-- This package is about displayed layers.
+-- The term "layer" stands for:
+-- 1. Objects on top or bottom side.
+-- 2. Board contours.
+-- 3. Signal layers (conducting material)
+--
+--
+--  To Do:
+--
+--
+
 
 with et_pcb_sides;				use et_pcb_sides;
 with et_pcb_signal_layers;		use et_pcb_signal_layers;
@@ -43,41 +55,46 @@ with et_pcb_signal_layers;		use et_pcb_signal_layers;
 
 package et_display.board is
 
-	type type_paired is record
+	type type_layer_status_paired is record
 		top, bottom : type_layer_status := OFF;
 	end record;
 
-	type type_conductors is array (type_signal_layer'first .. type_signal_layer'last)
+
+	type type_layer_status_conductors
+	is array (type_signal_layer'first .. type_signal_layer'last)
 		of type_layer_status;
+
 
 --	type type_vias is array (type_signal_layer'first .. type_signal_layer'last)
 --		of type_layer_status;
 
-	type type_route_restrict is array (type_signal_layer'first .. type_signal_layer'last)
+	type type_layer_status_route_restrict
+	is array (type_signal_layer'first .. type_signal_layer'last)
 		of type_layer_status;
 
-	type type_via_restrict is array (type_signal_layer'first .. type_signal_layer'last)
+	type type_layer_status_via_restrict
+	is array (type_signal_layer'first .. type_signal_layer'last)
 		of type_layer_status;
 
 
 
-	type type_layers is record
+	type type_displayed_layers is record
 		outline			: type_layer_status := ON;
 		plated_millings	: type_layer_status := ON;
 
-		silkscreen		: type_paired := (top => ON, bottom => OFF);
-		assy_doc		: type_paired := (top => ON, bottom => OFF);
-		keepout			: type_paired := (others => OFF);
-		stop_mask		: type_paired := (others => OFF); -- CS rename to stopmask
-		stencil			: type_paired := (others => OFF);
-		device_origins	: type_paired := (others => ON);
+		silkscreen		: type_layer_status_paired := (top => ON, bottom => OFF);
+		assy_doc		: type_layer_status_paired := (top => ON, bottom => OFF);
+		keepout			: type_layer_status_paired := (others => OFF);
+		stopmask		: type_layer_status_paired := (others => OFF);
+		stencil			: type_layer_status_paired := (others => OFF);
+		device_origins	: type_layer_status_paired := (others => ON);
 		-- CS text_origins (for texts and placeholders) ?
 
 		ratsnest		: type_layer_status := ON;
 
 
 		-- By default conductor layers 1..4 are displayed:
-		conductors		: type_conductors := (
+		conductors		: type_layer_status_conductors := (
 							1 => ON,
 							2 => ON,
 							3 => ON,
@@ -86,13 +103,13 @@ package et_display.board is
 
 		--vias			: type_vias := (others => OFF);
 		vias			: type_layer_status := ON; -- CS really useful ?
-		route_restrict	: type_route_restrict := (others => OFF);
-		via_restrict	: type_via_restrict := (others => OFF);
+		route_restrict	: type_layer_status_route_restrict := (others => OFF);
+		via_restrict	: type_layer_status_via_restrict := (others => OFF);
 	end record;
 
 
 
-	layers : type_layers; -- CS rename to type_displayed_layers
+	layers : type_displayed_layers;
 	-- CS: This should be an element of a generic module.
 
 
@@ -159,7 +176,7 @@ package et_display.board is
 
 -- STOPMASK:
 
-	function stop_mask_enabled (
+	function stopmask_enabled (
 		face : in type_face)
 		return boolean;
 

@@ -35,7 +35,10 @@
 --
 --   history of changes:
 --
---   ToDo:
+-- To Do:
+--
+--
+--
 
 -- with ada.text_io;			use ada.text_io;
 with ada.strings;
@@ -162,18 +165,18 @@ package body et_display.board is
 
 
 
-	function stop_mask_enabled (
+	function stopmask_enabled (
 		face : in type_face)
 		return boolean
 	is begin
 		case face is
 			when TOP =>
-				if layers.stop_mask.top = ON then return true; end if;
+				if layers.stopmask.top = ON then return true; end if;
 			when BOTTOM =>
-				if layers.stop_mask.bottom = ON then return true; end if;
+				if layers.stopmask.bottom = ON then return true; end if;
 		end case;
 		return false;
-	end stop_mask_enabled;
+	end stopmask_enabled;
 
 
 
@@ -181,8 +184,8 @@ package body et_display.board is
 		face : in type_face)
 	is begin
 		case face is
-			when TOP => layers.stop_mask.top := ON;
-			when BOTTOM => layers.stop_mask.bottom := ON;
+			when TOP => layers.stopmask.top := ON;
+			when BOTTOM => layers.stopmask.bottom := ON;
 		end case;
 	end enable_stopmask;
 
@@ -249,7 +252,7 @@ package body et_display.board is
 
 
 	function conductors_enabled return boolean is begin
-		for r in type_conductors'first .. type_conductors'last loop
+		for r in type_layer_status_conductors'first .. type_layer_status_conductors'last loop
 			if layers.conductors (r) = ON then
 				return true;
 			end if;
@@ -263,7 +266,7 @@ package body et_display.board is
 		deepest_layer : in type_signal_layer) -- the deepest conductor layer of the board
 		return boolean is
 	begin
-		for r in type_conductors'first + 1 .. deepest_layer - 1 loop
+		for r in type_layer_status_conductors'first + 1 .. deepest_layer - 1 loop
 			if layers.conductors (r) = ON then
 				return true;
 			end if;
@@ -295,7 +298,7 @@ package body et_display.board is
 	function route_restrict_enabled
 		return boolean
 	is begin
-		for r in type_route_restrict'first .. type_route_restrict'last loop
+		for r in type_layer_status_route_restrict'first .. type_layer_status_route_restrict'last loop
 			if layers.route_restrict (r) = ON then
 				return true;
 			end if;
@@ -318,7 +321,7 @@ package body et_display.board is
 	is
 		result : boolean := false;
 	begin
-		for r in type_route_restrict'first .. type_route_restrict'last loop
+		for r in type_layer_status_route_restrict'first .. type_layer_status_route_restrict'last loop
 
 			if et_display.board.layers.route_restrict (r) = ON then
 				if layers.contains (r) then
@@ -364,7 +367,7 @@ package body et_display.board is
 
 
 	function via_restrict_enabled return boolean is begin
-		for r in type_via_restrict'first .. type_via_restrict'last loop
+		for r in type_layer_status_via_restrict'first .. type_layer_status_via_restrict'last loop
 			if layers.via_restrict (r) = ON then
 				return true;
 			end if;
@@ -393,7 +396,7 @@ package body et_display.board is
 		return boolean is
 		result : boolean := false;
 	begin
-		for r in type_via_restrict'first .. type_via_restrict'last loop
+		for r in type_layer_status_via_restrict'first .. type_layer_status_via_restrict'last loop
 
 			if et_display.board.layers.via_restrict (r) = ON then
 				if layers.contains (r) then

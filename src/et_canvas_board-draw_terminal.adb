@@ -440,7 +440,7 @@ is
 		-- put_line ("draw_tht_stop_mask");
 
 		if flip then
-			if stop_mask_enabled (TOP) then
+			if stopmask_enabled (TOP) then
 				set_color_stop_mask (TOP, brightness);
 
 				draw_stopmask (
@@ -449,7 +449,7 @@ is
 					pad_position	=> (t.get_place, t.get_rotation));
 			end if;
 
-			if stop_mask_enabled (BOTTOM) then
+			if stopmask_enabled (BOTTOM) then
 				set_color_stop_mask (BOTTOM, brightness);
 
 				draw_stopmask (
@@ -459,7 +459,7 @@ is
 			end if;
 
 		else -- not flipped
-			if stop_mask_enabled (TOP) then
+			if stopmask_enabled (TOP) then
 				set_color_stop_mask (TOP, brightness);
 
 				draw_stopmask (
@@ -468,7 +468,7 @@ is
 					pad_position	=> (t.get_place, t.get_rotation));
 			end if;
 
-			if stop_mask_enabled (BOTTOM) then
+			if stopmask_enabled (BOTTOM) then
 				set_color_stop_mask (BOTTOM, brightness);
 
 				draw_stopmask (
@@ -728,7 +728,7 @@ is
 
 
 			if flip then
-				if stop_mask_enabled (TOP) then
+				if stopmask_enabled (TOP) then
 					set_color_stop_mask (TOP, brightness);
 
 					if f = BOTTOM then
@@ -737,7 +737,7 @@ is
 				end if;
 
 
-				if stop_mask_enabled (BOTTOM) then
+				if stopmask_enabled (BOTTOM) then
 					set_color_stop_mask (BOTTOM, brightness);
 
 					if f = TOP then
@@ -748,7 +748,7 @@ is
 
 			else -- not flipped
 
-				if stop_mask_enabled (TOP) then
+				if stopmask_enabled (TOP) then
 					set_color_stop_mask (TOP, brightness);
 
 					if f = TOP then
@@ -757,7 +757,7 @@ is
 				end if;
 
 
-				if stop_mask_enabled (BOTTOM) then
+				if stopmask_enabled (BOTTOM) then
 					set_color_stop_mask (BOTTOM, brightness);
 
 					if f = BOTTOM then

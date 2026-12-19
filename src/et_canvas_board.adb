@@ -795,11 +795,11 @@ package body et_canvas_board is
 
 
 		procedure draw_stop_mask is begin
-			if stop_mask_enabled (BOTTOM) then
+			if stopmask_enabled (BOTTOM) then
 				draw_stop (BOTTOM);
 			end if;
 
-			if stop_mask_enabled (TOP) then
+			if stopmask_enabled (TOP) then
 				draw_stop (TOP);
 			end if;
 		end draw_stop_mask;

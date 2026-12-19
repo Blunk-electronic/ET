@@ -394,13 +394,13 @@ procedure draw_drawing_frame is
 		end if;
 
 
-		-- stop mask
-		if stop_mask_enabled (TOP) then
+		-- stopmask
+		if stopmask_enabled (TOP) then
 			stop_mask;
 			top_enabled := true;
 		end if;
 
-		if stop_mask_enabled (BOTTOM) then
+		if stopmask_enabled (BOTTOM) then
 			stop_mask;
 			bottom_enabled := true;
 		end if;

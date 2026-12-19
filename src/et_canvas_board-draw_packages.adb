@@ -434,26 +434,26 @@ procedure draw_packages is
 			-- put_line ("draw_stopmask");
 
 			if flip then
-				if stop_mask_enabled (TOP) then
+				if stopmask_enabled (TOP) then
 					set_color_stop_mask (TOP, brightness);
 					packge.stopmask.bottom.lines.iterate (query_line'access);
 					-- CS arcs, circles, zones, texts
 
 				end if;
 
-				if stop_mask_enabled (BOTTOM) then
+				if stopmask_enabled (BOTTOM) then
 					set_color_stop_mask (BOTTOM, brightness);
 					packge.stopmask.top.lines.iterate (query_line'access);
 
 				end if;
 
 			else -- not flipped
-				if stop_mask_enabled (TOP) then
+				if stopmask_enabled (TOP) then
 					set_color_stop_mask (TOP, brightness);
 					packge.stopmask.top.lines.iterate (query_line'access);
 				end if;
 
-				if stop_mask_enabled (BOTTOM) then
+				if stopmask_enabled (BOTTOM) then
 					set_color_stop_mask (BOTTOM, brightness);
 					packge.stopmask.bottom.lines.iterate (query_line'access);
 
