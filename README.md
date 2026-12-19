@@ -8,7 +8,7 @@
 - Design checks provided by common ECAD tools are way too superficial and trivial.
 - Style guides must be checked against.
 - The tool must be highly scripting capable (Everything that can be done via the GUI must also be possible via commandline or script.).
-- We want to do agile hardware develpment which requires the features mentioned above.
+- We want to do agile hardware development which requires the features mentioned above.
 - The tool must be open sourced.
 - Currently the GUI is under construction.
 - Your feedback and collaboration is highly welcome !
@@ -18,7 +18,7 @@
 - ASCII / text based design and device model files - optimized for version control with GIT
 - human readable and editable design and model files
 - multi-schematic/board/layout support
-- true hierarchic and modular design with interfaces at the module boundaries
+- true hierarchic and modular design with interfaces (so called Netchangers) at the module boundaries
 - submodules instantiated in parent module by reference
 - extensive design rule checking (device prefixes, purpose of user-interactive devices, partcodes, pinout of board-to-board connections ...)
 - interfacing with system modeling tools
@@ -123,7 +123,7 @@ at <http://www.blunk-electronic.de/en/index.html>.
 Since there is Alire <https://alire.ada.dev/> - provided by AdaCore -
 the installation has become a lot easier:
 
-- Install Alire as described at <https://alire.ada.dev/docs/>
+- Install Alire as described at <https://alire.ada.dev/docs/>.
   It is really a simple procedure (download, unzip and copy the binary file alr to
   a directory where your operating system searches for executable files).
 - Clone System ET.
