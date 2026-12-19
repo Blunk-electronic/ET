@@ -1,5 +1,5 @@
 # SYSTEM ET
-## An ECAD-Tool for complex schematics and layouts
+## An ECAD-Tool for Complex Schematics and PCB-Layouts
 
 ### The Idea behind
 - Most ECAD tools do not allow opening, checking and editing of multiple designs simultaneously.
@@ -120,26 +120,24 @@ at <http://www.blunk-electronic.de/en/index.html>.
 
 
 ### Installation
-- Currently there is no proper install script.
-- Install the following packages: 
-    - the GNAT Ada compiler (version 9 or later). It should come along with major linux distros.
-    - make
-    - gprbuild
-    - gtkada 
+Since there is Alire <https://alire.ada.dev/> - provided by AdaCore -
+the installation has become a lot easier:
 
-- Find a installation howto for gtkada and gprbuild here <https://github.com/Blunk-electronic/ada_training>
-
-- Change into src/et and follow the instructions in readme.txt.
-
-<!--- Run the install script install.sh as non-root user.
+- Install Alire as described at <https://alire.ada.dev/docs/>
+  It is really a simple procedure (download, unzip and copy the binary file alr to
+  a directory where your operating system searches for executable files).
+- Clone System ET.
+- Change into the root directory ET.
+- Run this command:
 
 ```sh
-$ sh install.sh
+$ alr build
 ```
 
-- The script installs the executable binary et in $HOME/bin and further-on creates a hidden directory .ET in $HOME where other configuration files live.
-- Currently there is nothing to do in the configuration directory -> leave it as it is.
-- For help contact info@blunk-electronic.de . You are highly welcome :-)-->
+- The build process cares for everything required (GtkAda, GprBuild, ...).
+- The outcome is the binary executable file ET in $HOME/bin (where other executables usually live).
+- Please let me know if anything fails so that I can improve the install process.
+
 
 #### Why Ada ??
 - The only programming language that provides a robust and strong typing system is Ada.
