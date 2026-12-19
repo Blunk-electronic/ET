@@ -138,6 +138,31 @@ $ alr build
 - The outcome is the binary executable file ET in $HOME/bin (where other executables usually live).
 - Please let me know if anything fails so that I can improve the install process.
 
+#### Known Issues
+- Currently the build process aborts with the error message:
+
+```sh
+gtkada-canvas_view.ads:592:32: error: implicit conversion of anonymous access parameter not allowed
+gtkada-canvas_view.ads:2030:32: error: implicit conversion of anonymous access parameter not allowed 
+```
+
+Fix:
+
+- With a text editor open the file
+$HOME/.local/share/alire/builds/gtkada_xxx/xxxxxxxxx/src/gtkada-canvas_view.ads
+
+- Go to line 592 and change the line from 
+
+`
+return Abstract_Item is (Self); 
+`
+to
+`
+return Abstract_Item is (Abstract_Item (Self));
+`
+- Save and start the build process anew.
+
+
 
 #### Why Ada ??
 - The only programming language that provides a robust and strong typing system is Ada.
