@@ -151,16 +151,19 @@ Fix:
 - With a text editor open the file
 $HOME/.local/share/alire/builds/gtkada_xxx/xxxxxxxxx/src/gtkada-canvas_view.ads
 
-- Go to line 592 and change the line from 
+- Go to lines 592 and 2030 and change the lines from 
 
 `
 return Abstract_Item is (Self); 
 `
+
 to
+
 `
 return Abstract_Item is (Abstract_Item (Self));
 `
-- Save and start the build process anew.
+
+- Save the file and start the build process anew.
 
 
 
