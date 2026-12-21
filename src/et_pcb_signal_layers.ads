@@ -6,7 +6,7 @@
 --                                                                          --
 --                               S p e c                                    --
 --                                                                          --
--- Copyright (C) 2017 - 2025                                                --
+-- Copyright (C) 2017 - 2026                                                --
 -- Mario Blunk / Blunk electronic                                           --
 -- Buchfinkenweg 3 / 99097 Erfurt / Germany                                 --
 --                                                                          --
@@ -23,7 +23,7 @@
 -- <http://www.gnu.org/licenses/>.                                          --
 ------------------------------------------------------------------------------
 
---   For correct displaying set tab width in your edtior to 4.
+--   For correct displaying set tab width in your editor to 4.
 
 --   The two letters "CS" indicate a "construction site" where things are not
 --   finished yet or intended for the future.
@@ -35,7 +35,9 @@
 --
 --   history of changes:
 --
---   to do:
+-- To Do:
+-- 1. rename this package to et_signal_layers
+--
 
 
 
@@ -45,7 +47,7 @@ with ada.containers.ordered_sets;
 
 with et_string_processing;		use et_string_processing;
 with et_mirroring;				use et_mirroring;
-
+with et_logging;				use et_logging;
 
 
 package et_pcb_signal_layers is
@@ -83,19 +85,57 @@ package et_pcb_signal_layers is
 	use pac_signal_layers;
 
 
+
+	-- Returns the number of signal layers
+	-- of the given layer set:
+	function get_length (
+		layers	: in pac_signal_layers.set)
+		return natural;
+
+
+
+	procedure add_signal_layer (
+		layers	: in out pac_signal_layers.set;
+		layer	: in type_signal_layer);
+
+
+	procedure add_signal_layer (
+		layers	: in out pac_signal_layers.set;
+		layer	: in string);
+
+
+
+	-- CS: incomplete. exact behavior must be defined:
+	procedure delete_signal_layer (
+		layers	: in out pac_signal_layers.set;
+		layer	: in type_signal_layer);
+
+	-- CS: incomplete. exact behavior must be defined:
+	procedure delete_signal_layer (
+		layers	: in out pac_signal_layers.set;
+		layer	: in string);
+
+
+
 	layer_term_start : constant character := '[';
 	layer_term_end   : constant character := ']';
 	layer_term_separator : constant character := ',';
 	layer_term_range : constant character := '-';
 
-	-- Returns a string like "[1,3,5-9]"
-	function to_string (layers : in pac_signal_layers.set) return string;
+	-- Returns a string like "2" or "[1,3,5-9]"
+	function to_string (
+		layers : in pac_signal_layers.set)
+		return string;
 
 
 
-	-- Converts a string like [1,3,5-9] to a set
+	-- Converts a string like "[1,3,5-9]" or "3" to a set
 	-- of signal layers.
-	function to_layers (layers : in string)
+	-- If something goes wrong, then the error flag is set:
+	function to_signal_layers (
+		layers			: in string;
+		log_threshold	: in type_log_level;
+		error			: out boolean)
 		return pac_signal_layers.set;
 
 
@@ -112,8 +152,9 @@ package et_pcb_signal_layers is
 	-- Issues warning if a layer number occurs more than once.
 	-- If layer check requested, issues warning if a layer id is greater than the
 	-- deepest layer used (given in argument check_layer).
-	function to_layers (
-		line : in type_fields_of_line)
+	function to_signal_layers (
+		line			: in type_fields_of_line;
+		log_threshold	: in type_log_level)
 		return pac_signal_layers.set;
 
 

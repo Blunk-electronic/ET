@@ -39,7 +39,7 @@
 -- with ada.text_io;			use ada.text_io;
 with ada.characters.handling;	use ada.characters.handling;
 with ada.strings.bounded;		use ada.strings.bounded;
-with et_logging;				use et_logging;
+
 with ada.strings;				use ada.strings;
 with ada.strings.fixed;		use ada.strings.fixed;
 
@@ -85,11 +85,62 @@ package body et_pcb_signal_layers is
 
 
 
+	function get_length (
+		layers	: in pac_signal_layers.set)
+		return natural
+	is (natural (layers.length));
 
-	function to_string (layers : in pac_signal_layers.set) return string is
-	-- Returns a string like '[1,3,5-9]'.
-	-- CS: Currently the range notation like 5-9 is not supported. The return is 5,6,7,8,9 instead.
 
+
+
+
+	procedure add_signal_layer (
+		layers	: in out pac_signal_layers.set;
+		layer	: in type_signal_layer)
+	is begin
+		layers.insert (layer);
+	end add_signal_layer;
+
+
+
+	procedure add_signal_layer (
+		layers	: in out pac_signal_layers.set;
+		layer	: in string)
+	is
+		l : type_signal_layer;
+	begin
+		l := to_signal_layer (layer);
+		layers.insert (l);
+	end add_signal_layer;
+
+
+
+
+	procedure delete_signal_layer (
+		layers	: in out pac_signal_layers.set;
+		layer	: in type_signal_layer)
+	is begin
+		null; -- CS
+	end delete_signal_layer;
+
+
+	procedure delete_signal_layer (
+		layers	: in out pac_signal_layers.set;
+		layer	: in string)
+	is begin
+		null; -- CS
+	end delete_signal_layer;
+
+
+
+
+
+	function to_string (
+		layers : in pac_signal_layers.set)
+		return string
+	is
+		-- CS: Currently the range notation like 5-9 is not supported.
+		-- The return is 5,6,7,8,9 instead.
 
 		-- The layer numbers will be stored here:
 		package pac_layer_string is new generic_bounded_length (100); -- CS increase if necessary.
@@ -136,15 +187,22 @@ package body et_pcb_signal_layers is
 
 
 
-	function to_layers (layers : in string)
+	function to_signal_layers (
+		layers			: in string; -- 2 or [1,3,5-9]
+		log_threshold	: in type_log_level;
+		error			: out boolean)
 		return pac_signal_layers.set
 	is
+		-- CS: clean up, rework
+
 		layer_set : pac_signal_layers.set; -- to be returned
 		char : character;
 
 		package number_string is new generic_bounded_length (3);
 		use number_string;
 		number : number_string.bounded_string;
+
+
 
 
 		procedure reset_number is begin
@@ -156,8 +214,10 @@ package body et_pcb_signal_layers is
 
 
 		procedure warning (layer : in type_signal_layer) is begin
-			log (SEVERITY_WARNING, "Multiple occurence of layer " & to_string (layer) & " !");
+			log (SEVERITY_WARNING, "Multiple occurence of layer "
+				& to_string (layer) & " !");
 		end warning;
+
 
 
 		procedure insert_layer is
@@ -191,63 +251,98 @@ package body et_pcb_signal_layers is
 		end insert_range;
 
 
-	begin -- to_layers
-		if layers'length = 0 then
-			log (SEVERITY_ERROR, "Layer term must not be empty !", console => true);
-			raise constraint_error;
-		end if;
 
-		for place in layers'first .. layers'last loop
-			char := layers (place);
+		-- Iterates the characters of the given layer term:
+		procedure do_parse is
 
-			if place = layers'first and char /= layer_term_start then
-				log (SEVERITY_ERROR, "Layer term must start with '" & layer_term_start & "' !", console => true);
-				raise constraint_error;
+		begin
+			for place in layers'first .. layers'last loop
+				char := layers (place);
 
-			elsif place = layers'last and char /= layer_term_end then
-				log (SEVERITY_ERROR, "Layer term must end with '" & layer_term_end & "' !", console => true);
-				raise constraint_error;
+				if place = layers'first and char /= layer_term_start then
+					log (SEVERITY_ERROR, "Layer term must start with '" & layer_term_start & "' !", console => true);
+					raise constraint_error;
 
-			elsif char = layer_term_start then null;
+				elsif place = layers'last and char /= layer_term_end then
+					log (SEVERITY_ERROR, "Layer term must end with '" & layer_term_end & "' !", console => true);
+					raise constraint_error;
 
-			elsif is_digit (char) then
-				number := number & char;
+				elsif char = layer_term_start then null;
 
-			elsif char = layer_term_separator then
+				elsif is_digit (char) then
+					number := number & char;
 
-				if range_started then
-					range_end := to_signal_layer (to_string (number));
-					range_started := false;
-					insert_range;
+				elsif char = layer_term_separator then
+
+					if range_started then
+						range_end := to_signal_layer (to_string (number));
+						range_started := false;
+						insert_range;
+					else
+						insert_layer;
+					end if;
+
+					reset_number;
+
+				elsif char = layer_term_end then
+
+					if range_started then
+						range_end := to_signal_layer (to_string (number));
+						range_started := false;
+						insert_range;
+					else
+						insert_layer;
+					end if;
+
+				elsif char = layer_term_range then
+					range_started := true;
+					range_start := to_signal_layer (to_string (number));
+					reset_number;
+
 				else
-					insert_layer;
+					log (SEVERITY_ERROR, "Invalid character in layer term !", console => true);
+					raise constraint_error;
 				end if;
+			end loop;
+		end do_parse;
 
-				reset_number;
 
-			elsif char = layer_term_end then
 
-				if range_started then
-					range_end := to_signal_layer (to_string (number));
-					range_started := false;
-					insert_range;
-				else
-					insert_layer;
-				end if;
+		procedure do_length_check is begin
+			case layers'length is
+				when 0 =>
+					log (SEVERITY_ERROR, "Layer term must not be empty !",
+						log_threshold + 1);
 
-			elsif char = layer_term_range then
-				range_started := true;
-				range_start := to_signal_layer (to_string (number));
-				reset_number;
+					error := true;
 
-			else
-				log (SEVERITY_ERROR, "Invalid character in layer term !", console => true);
-				raise constraint_error;
-			end if;
-		end loop;
+				when 1 =>
+					add_signal_layer (layer_set, layers);
+					-- CS: works for one digit only !
+
+				when others =>
+					-- Parse the characters in "layers":
+					do_parse;
+			end case;
+		end do_length_check;
+
+
+	begin
+		log (text => "build signal layer set from string: "
+			& enclose_in_quotes (layers), level => log_threshold);
+
+		log_indentation_up;
+
+		error := false;
+
+		-- Check the number of characters
+		-- given in argument "layers":
+		do_length_check;
+
+		log_indentation_down;
 
 		return layer_set;
-	end to_layers;
+	end to_signal_layers;
 
 
 
@@ -269,8 +364,9 @@ package body et_pcb_signal_layers is
 
 
 
-	function to_layers (
-		line : in type_fields_of_line)
+	function to_signal_layers (
+		line			: in type_fields_of_line;
+		log_threshold	: in type_log_level)
 		return pac_signal_layers.set
 	is
 
@@ -283,6 +379,8 @@ package body et_pcb_signal_layers is
 		-- we start reading the layer numbers with field 2
 		place		: type_field_count_positive := 2;
 
+		error		: boolean;
+
 
 		function f (
 			line		: in type_fields_of_line;
@@ -294,15 +392,14 @@ package body et_pcb_signal_layers is
 		unused_field_2_last	: constant positive := field_2'last;
 
 
-	begin -- to_layers
-
+	begin
 		-- Test the first character of the 2nd field.
 		-- If it is the start mark of a layer term like [1, 3, 6-11]
 		-- then it must be converted to a set of layers.
 		-- Otherwise we assume the layer numbers are given in a
 		-- row of discrete layer ids like "1 4 10"
 		if field_2 (field_2_first) = layer_term_start then
-			layers := to_layers (field_2);
+			layers := to_signal_layers (field_2, log_threshold, error);
 
 		else -- discrete layer ids like "1 4 10"
 			while place <= get_field_count (line) loop
@@ -336,7 +433,7 @@ package body et_pcb_signal_layers is
 		end if;
 
 		return layers;
-	end to_layers;
+	end to_signal_layers;
 
 
 

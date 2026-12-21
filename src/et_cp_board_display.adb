@@ -276,13 +276,14 @@ package body et_cp_board_display is
 
 
 		procedure display (
-			layer	: in string;
-			status	: in string := "")
+			layers_string	: in string;
+			status			: in string := "")
 		is
 			use et_board_ops_signal_layers;
 			ls : type_layer_status;
-			ly : type_signal_layer;
+
 			layers_tmp : pac_signal_layers.set;
+			error : boolean := false;
 		begin
 			-- Convert the given status to type_layer_status.
 			-- If no status given, assume status ON:
@@ -292,21 +293,30 @@ package body et_cp_board_display is
 				ls := to_layer_status (status);
 			end if;
 
-			-- Convert the given layer to type_signal_layer:
-			ly := to_signal_layer (layer);
+			-- Convert the given layer string to
+			-- a real set of signal layers;
+			layers_tmp := to_signal_layers (
+				layers_string, log_threshold + 1, error);
 
-			log (text => "display conductor layer " & to_string (ly) & space & to_string (ls),
-					level => log_threshold + 1);
+			-- CS: evaluate the error flag
 
-			layers.conductors (ly) := ls;
+			log (text => "display conductor layers "
+				& to_string (layers_tmp) & space & to_string (ls),
+				level => log_threshold + 1);
 
-			display_layers (module, layers_tmp, ON, log_threshold + 2);
-			-- CS exception handler if status is invalid
+			log_indentation_up;
+
+			display_layers (module, layers_tmp, ls, log_threshold + 2);
+
+			-- CS exception handler if status is invalid ?
+
+			log_indentation_down;
 		end display;
 
 
 	begin
-		-- CS log message
+		log (text => "display conductor/signal layers", level => log_threshold);
+		log_indentation_up;
 
 		case cmd_field_count is
 			when 5 => display (get_field (cmd, 5)); -- if status is omitted
@@ -318,6 +328,8 @@ package body et_cp_board_display is
 
 			when others => command_incomplete (cmd);
 		end case;
+
+		log_indentation_down;
 	end display_conductor;
 
 

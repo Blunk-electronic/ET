@@ -46,6 +46,7 @@ with et_module_names;				use et_module_names;
 with et_generic_modules;			use et_generic_modules;
 
 with et_display;					use et_display;
+
 with et_pcb_signal_layers;			use et_pcb_signal_layers;
 with et_pcb_stack;					use et_pcb_stack;
 

@@ -24,7 +24,7 @@
 --                                                                          --
 ------------------------------------------------------------------------------
 
---   For correct displaying set tab with in your edtior to 4.
+--   For correct displaying set tab width in your editor to 4.
 
 --   The two letters "CS" indicate a "construction site" where things are not
 --   finished yet or intended for the future.
@@ -36,7 +36,7 @@
 --
 --   history of changes:
 --
--- ToDo:
+-- To Do:
 -- - clean up
 --
 --
@@ -295,6 +295,7 @@ package body et_module_read_board_zones is
 	procedure read_fill_zone_restrict (
 		line	: in type_fields_of_line)
 	is
+		log_threshold : constant type_log_level := 1; -- CS must be an argument
 		kw : constant string := f (line, 1);
 	begin
 		-- CS: In the following: set a corresponding parameter-found-flag
@@ -306,7 +307,7 @@ package body et_module_read_board_zones is
 
 			-- there must be at least two fields:
 			expect_field_count (line => line, count_expected => 2, warn => false);
-			signal_layers := to_layers (line);
+			signal_layers := to_signal_layers (line, log_threshold);
 
 		else
 			invalid_keyword (kw);
@@ -649,6 +650,7 @@ package body et_module_read_board_zones is
 	procedure read_cutout_restrict (
 		line	: in type_fields_of_line)
 	is
+		log_threshold : constant type_log_level := 1; -- CS must be argument
 		kw : constant string := f (line, 1);
 	begin
 		-- CS: In the following: set a corresponding parameter-found-flag
@@ -656,7 +658,7 @@ package body et_module_read_board_zones is
 
 			-- there must be at least two fields:
 			expect_field_count (line => line, count_expected => 2, warn => false);
-			signal_layers := to_layers (line);
+			signal_layers := to_signal_layers (line, log_threshold);
 
 		else
 			invalid_keyword (kw);

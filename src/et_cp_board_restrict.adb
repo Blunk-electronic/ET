@@ -89,8 +89,13 @@ package body et_cp_board_restrict is
 			c : constant type_contour := type_contour (to_contour (arguments));
 
 			l : pac_signal_layers.set;
+
+			error : boolean := false;
 		begin
-			l := to_layers (get_field (cmd, 5));
+			l := to_signal_layers (
+				layers			=> get_field (cmd, 5),
+				log_threshold	=> log_threshold + 2,
+				error			=> error);
 
 			draw_zone (
 				module_cursor	=> module,
@@ -111,7 +116,7 @@ package body et_cp_board_restrict is
 		circle_tmp	: type_circle;
 		layers_tmp	: pac_signal_layers.set;
 
-
+		error : boolean := false;
 	begin
 		log (text => "draw route restrict", level => log_threshold);
 		log_indentation_up;
@@ -141,7 +146,10 @@ package body et_cp_board_restrict is
 								A => to_vector_model (get_field (cmd, 7), get_field (cmd, 8)),
 								B => to_vector_model (get_field (cmd, 9), get_field (cmd, 10))));
 
-							layers_tmp := to_layers (get_field (cmd, 5)); -- [1,3,5-9]
+							layers_tmp := to_signal_layers (
+								layers			=> get_field (cmd, 5), -- [1,3,5-9]
+								log_threshold	=> log_threshold + 1,
+								error			=> error);
 
 							draw_route_restrict_line (
 								module_name	=> key (module),
@@ -164,7 +172,10 @@ package body et_cp_board_restrict is
 						when 13 =>
 							-- board led_driver draw route_restrict [1,3,5-9] arc 50 50 0 50 100 0 cw
 
-							layers_tmp := to_layers (get_field (cmd, 5)); -- [1,3,5-9]
+							layers_tmp := to_signal_layers (
+								layers			=> get_field (cmd, 5), -- [1,3,5-9]
+								log_threshold	=> log_threshold + 1,
+								error			=> error);
 
 							arc_tmp := type_arc (to_arc (
 								center		=> to_vector_model (get_field (cmd, 7), get_field (cmd, 8)),
@@ -194,7 +205,10 @@ package body et_cp_board_restrict is
 							-- board led_driver draw route_restrict [1,3,5-9] circle 20 50 40
 							-- if is_number (get_field (cmd, 7)) then -- 20
 
-							layers_tmp := to_layers (get_field (cmd, 5)); -- [1,3,5-9]
+							layers_tmp := to_signal_layers (
+								layers			=> get_field (cmd, 5), -- [1,3,5-9]
+								log_threshold	=> log_threshold + 1,
+								error			=> error);
 
 							circle_tmp := type_circle (to_circle (
 								center	=> to_vector_model (get_field (cmd, 7), get_field (cmd, 8)),
@@ -277,8 +291,14 @@ package body et_cp_board_restrict is
 			c : constant type_contour := type_contour (to_contour (arguments));
 
 			l : pac_signal_layers.set;
+
+			error : boolean := false;
 		begin
-			l := to_layers (get_field (cmd, 5));
+			l := to_signal_layers (
+				layers			=> get_field (cmd, 5), -- [1,3,5-9]
+				log_threshold	=> log_threshold + 1,
+				error			=> error);
+
 
 			draw_zone (
 				module_cursor	=> module,

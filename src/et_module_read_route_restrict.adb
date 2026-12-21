@@ -71,6 +71,7 @@ package body et_module_read_route_restrict is
 	procedure read_restrict_line (
 		line	: in type_fields_of_line)
 	is
+		log_threshold : constant type_log_level := 1; -- CS must be argument
 		kw : constant string := f (line, 1);
 		p : type_vector_model;
 	begin
@@ -95,7 +96,7 @@ package body et_module_read_route_restrict is
 
 			-- there must be at least two fields:
 			expect_field_count (line => line, count_expected => 2, warn => false);
-			restrict_line.layers := to_layers (line);
+			restrict_line.layers := to_signal_layers (line, log_threshold);
 
 		else
 			invalid_keyword (kw);
@@ -112,6 +113,7 @@ package body et_module_read_route_restrict is
 	procedure read_restrict_arc (
 		line	: in type_fields_of_line)
 	is
+		log_threshold : constant type_log_level := 1; -- CS must be argument
 		kw : constant string := f (line, 1);
 		p : type_vector_model;
 	begin
@@ -149,7 +151,7 @@ package body et_module_read_route_restrict is
 
 			-- there must be at least two fields:
 			expect_field_count (line => line, count_expected => 2, warn => false);
-			restrict_arc.layers := to_layers (line);
+			restrict_arc.layers := to_signal_layers (line, log_threshold);
 
 
 		else
@@ -167,6 +169,7 @@ package body et_module_read_route_restrict is
 	procedure read_restrict_circle (
 		line	: in type_fields_of_line)
 	is
+		log_threshold : constant type_log_level := 1; -- CS must be argument
 		kw : constant string := f (line, 1);
 	begin
 		if kw = keyword_center then -- center x 22.3 y 23.3
@@ -186,7 +189,7 @@ package body et_module_read_route_restrict is
 
 			-- there must be at least two fields:
 			expect_field_count (line => line, count_expected => 2, warn => false);
-			restrict_circle.layers := to_layers (line);
+			restrict_circle.layers := to_signal_layers (line, log_threshold);
 
 
 		else

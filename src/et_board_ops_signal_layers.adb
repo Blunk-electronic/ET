@@ -50,6 +50,7 @@ with et_modes.board;
 with et_undo_redo;
 with et_commit;
 
+with et_display.board;				use et_display.board;
 
 
 package body et_board_ops_signal_layers is
@@ -297,13 +298,33 @@ package body et_board_ops_signal_layers is
 		log_threshold	: in type_log_level)
 	is
 
+		-- Iterates through the given layer set
+		-- and enables them one by one:
+		procedure enable_layers is
+
+			procedure query_layer (c : in pac_signal_layers.cursor) is
+				use pac_signal_layers;
+				ly : type_signal_layer renames element (c);
+			begin
+				log (text => "layer " & to_string (ly),
+					 level => log_threshold + 1);
+
+				et_display.board.layers.conductors (ly) := status;
+			end query_layer;
+
+		begin
+			layers.iterate (query_layer'access);
+		end enable_layers;
+
 	begin
 		log (text => "module " & to_string (module_cursor)
-			& " display signal layers " & to_string (layers),
+			 & " display signal layers " & to_string (layers)
+			 & " status " & to_string (status),
 			level => log_threshold);
 
 		log_indentation_up;
 
+		enable_layers;
 
 		log_indentation_down;
 	end display_layers;
