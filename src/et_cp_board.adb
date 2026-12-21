@@ -283,22 +283,22 @@ package body et_cp_board is
 					case noun is
 						when NOUN_SILKSCREEN
 							| NOUN_ASSY | NOUN_KEEPOUT | NOUN_STOPMASK | NOUN_STENCIL | NOUN_ORIGINS =>
-							display_non_conductor (cmd, log_threshold + 1);
+							display_non_conductor (module_cursor, cmd, log_threshold + 1);
 
 						when NOUN_CONDUCTORS =>
-							display_conductor (cmd, log_threshold + 1);
+							display_conductor (module_cursor, cmd, log_threshold + 1);
 
 						when NOUN_OUTLINE =>
-							display_outline (cmd, log_threshold + 1);
+							display_outline (module_cursor, cmd, log_threshold + 1);
 
 						when NOUN_RATSNEST =>
-							display_ratsnest (cmd, log_threshold + 1);
+							display_ratsnest (module_cursor, cmd, log_threshold + 1);
 
 						when NOUN_RESTRICT =>
-							display_restrict (cmd, log_threshold + 1);
+							display_restrict (module_cursor, cmd, log_threshold + 1);
 
 						when NOUN_VIAS =>
-							display_vias (cmd, log_threshold + 1);
+							display_vias (module_cursor, cmd, log_threshold + 1);
 
 						when others => invalid_noun (to_string (noun));
 					end case;

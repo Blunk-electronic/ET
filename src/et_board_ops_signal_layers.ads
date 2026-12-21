@@ -45,6 +45,7 @@
 with et_module_names;				use et_module_names;
 with et_generic_modules;			use et_generic_modules;
 
+with et_display;					use et_display;
 with et_pcb_signal_layers;			use et_pcb_signal_layers;
 with et_pcb_stack;					use et_pcb_stack;
 
@@ -109,6 +110,14 @@ package et_board_ops_signal_layers is
 		module	: in pac_generic_modules.cursor)
 		return type_signal_layer;
 
+
+	-- Enables the given signal layers so that they
+	-- are displayed:
+	procedure display_layers (
+		module_cursor	: in pac_generic_modules.cursor;
+		layers			: in pac_signal_layers.set;
+		status			: in type_layer_status;
+		log_threshold	: in type_log_level);
 
 
 end et_board_ops_signal_layers;

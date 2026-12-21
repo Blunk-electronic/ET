@@ -289,6 +289,27 @@ package body et_board_ops_signal_layers is
 
 
 
+
+	procedure display_layers (
+		module_cursor	: in pac_generic_modules.cursor;
+		layers			: in pac_signal_layers.set;
+		status			: in type_layer_status;
+		log_threshold	: in type_log_level)
+	is
+
+	begin
+		log (text => "module " & to_string (module_cursor)
+			& " display signal layers " & to_string (layers),
+			level => log_threshold);
+
+		log_indentation_up;
+
+
+		log_indentation_down;
+	end display_layers;
+
+
+
 end et_board_ops_signal_layers;
 
 -- Soli Deo Gloria

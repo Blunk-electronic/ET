@@ -47,7 +47,7 @@ with ada.strings;						use ada.strings;
 
 with et_pcb_sides;						use et_pcb_sides;
 with et_pcb_signal_layers;
-
+with et_board_ops_signal_layers;
 with et_display;						use et_display;
 with et_display.board;					use et_display.board;
 
@@ -61,8 +61,8 @@ package body et_cp_board_display is
 
 
 	procedure display_outline (
-		-- CS: module : in pac_generic_module.cursor
-		cmd			: in out type_single_cmd;
+		module			: in pac_generic_modules.cursor;
+		cmd				: in out type_single_cmd;
 		log_threshold	: in type_log_level)
 	is
 
@@ -123,7 +123,8 @@ package body et_cp_board_display is
 
 
 	procedure display_ratsnest (
-		cmd			: in out type_single_cmd;
+		module			: in pac_generic_modules.cursor;
+		cmd				: in out type_single_cmd;
 		log_threshold	: in type_log_level)
 	is
 
@@ -176,7 +177,8 @@ package body et_cp_board_display is
 
 
 	procedure display_non_conductor (
-		cmd			: in out type_single_cmd;
+		module			: in pac_generic_modules.cursor;
+		cmd				: in out type_single_cmd;
 		log_threshold	: in type_log_level)
 	is
 		-- Contains the number of fields given by the caller of this procedure:
@@ -263,7 +265,8 @@ package body et_cp_board_display is
 
 
 	procedure display_conductor (
-		cmd			: in out type_single_cmd;
+		module			: in pac_generic_modules.cursor;
+		cmd				: in out type_single_cmd;
 		log_threshold	: in type_log_level)
 	is
 		use et_pcb_signal_layers;
@@ -276,8 +279,10 @@ package body et_cp_board_display is
 			layer	: in string;
 			status	: in string := "")
 		is
+			use et_board_ops_signal_layers;
 			ls : type_layer_status;
 			ly : type_signal_layer;
+			layers_tmp : pac_signal_layers.set;
 		begin
 			-- Convert the given status to type_layer_status.
 			-- If no status given, assume status ON:
@@ -295,6 +300,7 @@ package body et_cp_board_display is
 
 			layers.conductors (ly) := ls;
 
+			display_layers (module, layers_tmp, ON, log_threshold + 2);
 			-- CS exception handler if status is invalid
 		end display;
 
@@ -321,7 +327,8 @@ package body et_cp_board_display is
 
 
 	procedure display_vias (
-		cmd			: in out type_single_cmd;
+		module			: in pac_generic_modules.cursor;
+		cmd				: in out type_single_cmd;
 		log_threshold	: in type_log_level)
 	is
 		-- Contains the number of fields given by the caller of this procedure:
@@ -383,7 +390,8 @@ package body et_cp_board_display is
 
 
 	procedure display_restrict (
-		cmd			: in out type_single_cmd;
+		module			: in pac_generic_modules.cursor;
+		cmd				: in out type_single_cmd;
 		log_threshold	: in type_log_level)
 	is
 		use et_pcb_signal_layers;
