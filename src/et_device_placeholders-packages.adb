@@ -43,9 +43,6 @@
 with ada.characters.handling;	use ada.characters.handling;
 with ada.strings.unbounded;
 
-with et_display.board;
-
-
 
 package body et_device_placeholders.packages is
 
@@ -693,11 +690,10 @@ package body et_device_placeholders.packages is
 		placeholders		: in out type_text_placeholders;
 		package_position	: in type_board_object;
 		catch_zone			: in type_catch_zone;
+		layers				: in type_displayed_layers;
 		count				: in out natural;
 		log_threshold		: in type_log_level)
 	is
-		use et_display.board;
-
 		-- This flag indicates that the package is on
 		-- the back side of the board.
 		-- Depening on this flag, either the placeholders

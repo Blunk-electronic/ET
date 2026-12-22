@@ -362,6 +362,7 @@ package body et_canvas_board_conductors is
 		-- This procedure proposes all objects in the vicinity of the given point.
 		-- Only objects in enabled signal layers are adressed:
 		procedure propose_objects is
+			use et_canvas_board;
 			catch_zone : type_catch_zone;
 		begin
 			for layer in 1 .. get_deepest_conductor_layer (active_module) loop

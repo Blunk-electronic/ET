@@ -67,6 +67,9 @@ with et_pcb_sides;						use et_pcb_sides;
 with et_device_placeholders;			use et_device_placeholders;
 with et_device_placeholders.packages;	use et_device_placeholders.packages;
 
+with et_display.board;					use et_display.board;
+
+
 
 
 package et_device_electrical.packge is
@@ -352,6 +355,7 @@ package et_device_electrical.packge is
 		device				: in out type_device_electrical;
 		package_position	: in type_board_object; -- CS: no need. already provided in device
 		catch_zone			: in type_catch_zone;
+		layers				: in type_displayed_layers;
 		count				: in out natural;
 		log_threshold		: in type_log_level);
 

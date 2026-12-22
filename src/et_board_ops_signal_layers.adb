@@ -300,21 +300,29 @@ package body et_board_ops_signal_layers is
 
 		-- Iterates through the given layer set
 		-- and enables them one by one:
-		procedure enable_layers is
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
 
-			procedure query_layer (c : in pac_signal_layers.cursor) is
+
+			procedure query_layer (
+				c : in pac_signal_layers.cursor)
+			is
 				use pac_signal_layers;
 				ly : type_signal_layer renames element (c);
 			begin
 				log (text => "layer " & to_string (ly),
 					 level => log_threshold + 1);
 
-				et_display.board.layers.conductors (ly) := status;
+				module.board.displayed_layers.conductors (ly) := status;
 			end query_layer;
 
 		begin
 			layers.iterate (query_layer'access);
-		end enable_layers;
+		end query_module;
+
 
 	begin
 		log (text => "module " & to_string (module_cursor)
@@ -324,7 +332,10 @@ package body et_board_ops_signal_layers is
 
 		log_indentation_up;
 
-		enable_layers;
+		update_element (
+			container	=> generic_modules,
+			position	=> module_cursor,
+			process		=> query_module'access);
 
 		log_indentation_down;
 	end display_layers;

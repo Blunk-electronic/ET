@@ -65,7 +65,6 @@ with et_module_names;				use et_module_names;
 
 with et_canvas_schematic;
 with et_canvas_tool;
-with et_display.board;
 with et_colors.board;
 with et_board_ops_grid;
 
@@ -99,6 +98,7 @@ with et_ripup;
 
 with et_board_ops_signal_layers;
 with et_pcb_signal_layers;
+with et_board_ops_layer_display;
 
 with et_terminal_name;
 with et_terminal;
@@ -823,10 +823,15 @@ package body et_canvas_board is
 		end draw_board_contour;
 
 
+		use et_board_ops_layer_display;
+		use et_board_ops_signal_layers;
 	begin
+		et_board_ops_layer_display.set_layers_status (
+			active_module, layers);
+
 		-- Set the bottom layer:
-		bottom_layer :=
-			et_board_ops_signal_layers.get_deepest_conductor_layer (active_module);
+		bottom_layer := get_deepest_conductor_layer (active_module);
+		-- CS: should be set_deepest_conductor_layer ?
 
 		draw_conductor_layers;
 		draw_packages;

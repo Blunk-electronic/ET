@@ -78,7 +78,8 @@ package et_display.board is
 
 
 
-	type type_displayed_layers is record
+	type type_displayed_layers is record -- CS: must be private
+	-- CS: rename to type_layer_display_status ?
 		outline			: type_layer_status := ON;
 		plated_millings	: type_layer_status := ON;
 
@@ -109,7 +110,7 @@ package et_display.board is
 
 
 
-	layers : type_displayed_layers;
+	-- layers : type_displayed_layers;
 	-- CS: This should be an element of a generic module.
 
 

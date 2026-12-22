@@ -66,6 +66,7 @@ with et_mirroring;						use et_mirroring;
 with et_coordinates_abs_rel;			use et_coordinates_abs_rel;
 with et_logging;						use et_logging;
 with et_object_status;					use et_object_status;
+with et_display.board;					use et_display.board;
 
 
 package et_device_non_electrical is
@@ -317,6 +318,7 @@ package et_device_non_electrical is
 		device				: in out type_device_non_electrical;
 		package_position	: in type_board_object; -- CS: no need. already provided in device
 		catch_zone			: in type_catch_zone;
+		layers				: in type_displayed_layers;
 		count				: in out natural;
 		log_threshold		: in type_log_level);
 

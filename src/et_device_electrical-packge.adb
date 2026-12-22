@@ -361,11 +361,12 @@ package body et_device_electrical.packge is
 		device				: in out type_device_electrical;
 		package_position	: in type_board_object; -- CS: no need. already provided in device
 		catch_zone			: in type_catch_zone;
+		layers				: in type_displayed_layers;
 		count				: in out natural;
 		log_threshold		: in type_log_level)
 	is begin
 		propose_placeholders (device.placeholders,
-			package_position, catch_zone, count, log_threshold);
+			package_position, catch_zone, layers, count, log_threshold);
 
 	end propose_placeholders;
 

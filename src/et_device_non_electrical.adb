@@ -350,11 +350,12 @@ package body et_device_non_electrical is
 		device				: in out type_device_non_electrical;
 		package_position	: in type_board_object;
 		catch_zone			: in type_catch_zone;
+		layers				: in type_displayed_layers;
 		count				: in out natural;
 		log_threshold		: in type_log_level)
 	is begin
 		propose_placeholders (device.placeholders,
-			get_position (device), catch_zone, count, log_threshold);
+			get_position (device), catch_zone, layers, count, log_threshold);
 	end propose_placeholders;
 
 

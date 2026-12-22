@@ -249,6 +249,7 @@ package body et_canvas_board_outline is
 		-- This procedure proposes objects on the given
 		-- face of the board:
 		procedure propose_objects is
+			use et_canvas_board;
 			use et_display.board;
 			catch_zone : type_catch_zone;
 		begin

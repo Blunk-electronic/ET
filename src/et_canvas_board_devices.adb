@@ -335,6 +335,7 @@ package body et_canvas_board_devices is
 							propose_placeholders (
 								module_cursor	=> active_module,
 								catch_zone		=> set_catch_zone (point, get_catch_zone (catch_zone_radius_default)),
+								layers			=> layers,
 								count			=> count_total,
 								log_threshold	=> log_threshold + 1);
 

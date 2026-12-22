@@ -23,7 +23,7 @@
 -- <http://www.gnu.org/licenses/>.                                          --
 ------------------------------------------------------------------------------
 
---   For correct displaying set tab width in your edtior to 4.
+--   For correct displaying set tab width in your editor to 4.
 
 --   The two letters "CS" indicate a "construction site" where things are not
 --   finished yet or intended for the future.
@@ -63,7 +63,7 @@ with et_board_outline;					use et_board_outline;
 with et_conductors_floating_board;		use et_conductors_floating_board;
 with et_module_board_user_settings;		use et_module_board_user_settings;
 
--- CS with et_display.board;
+with et_display.board;					use et_display.board;
 
 with et_commit;
 
@@ -97,7 +97,8 @@ package et_module_board is
 
 		user_settings	: type_user_settings;
 
-		-- CS displayed_layers	: et_display.board.type_layers;
+		displayed_layers	: type_displayed_layers;
+		-- CS: rename to layer_status
 	end record;
 
 

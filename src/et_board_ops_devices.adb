@@ -2990,11 +2990,13 @@ package body et_board_ops_devices is
 	procedure propose_placeholders (
 		module_cursor	: in pac_generic_modules.cursor;
 		catch_zone		: in type_catch_zone;
+		layers			: in type_displayed_layers;
 		count			: in out natural;
 		log_threshold	: in type_log_level)
 	is
 		use pac_devices_electrical;
 		use pac_devices_non_electrical;
+
 
 		procedure query_module (
 			module_name	: in type_module_name;
@@ -3016,7 +3018,7 @@ package body et_board_ops_devices is
 					log (text => to_string (device_name), level => log_threshold + 2);
 
 					propose_placeholders (device,
-						get_position (device), catch_zone, count, log_threshold + 3);
+						get_position (device), catch_zone, layers, count, log_threshold + 3);
 				end query_device;
 
 
@@ -3052,7 +3054,7 @@ package body et_board_ops_devices is
 					log (text => to_string (device_name), level => log_threshold + 2);
 
 					propose_placeholders (device,
-						get_position (device), catch_zone, count, log_threshold + 3);
+						get_position (device), catch_zone, layers, count, log_threshold + 3);
 				end query_device;
 
 

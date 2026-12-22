@@ -265,6 +265,7 @@ package body et_canvas_board_stencil is
 		-- This procedure proposes objects on the given
 		-- face of the board:
 		procedure propose_objects (face : in type_face) is
+			use et_canvas_board;
 			use et_display.board;
 			catch_zone : type_catch_zone;
 		begin

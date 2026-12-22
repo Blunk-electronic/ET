@@ -58,6 +58,8 @@ with et_devices_electrical;				use et_devices_electrical;
 with et_device_non_electrical;			use et_device_non_electrical;
 with et_devices_non_electrical;			use et_devices_non_electrical;
 
+with et_display.board;					use et_display.board;
+
 with et_nets;							-- use et_nets;
 
 with et_terminal;						use et_terminal;
@@ -601,6 +603,7 @@ package et_board_ops_devices is
 	procedure propose_placeholders (
 		module_cursor	: in pac_generic_modules.cursor;
 		catch_zone		: in type_catch_zone;
+		layers			: in type_displayed_layers;
 		count			: in out natural; -- the number of affected placeholders
 		log_threshold	: in type_log_level);
 

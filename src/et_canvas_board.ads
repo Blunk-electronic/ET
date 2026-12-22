@@ -63,7 +63,8 @@ with et_board_geometry;				use et_board_geometry;
 use et_board_geometry.pac_basic_objects_circle;
 
 with et_board_text;
-with et_board_layer_category;			use et_board_layer_category;
+with et_board_layer_category;		use et_board_layer_category;
+with et_display.board;
 -- with et_vias;						use et_vias;
 -- with et_terminals;					use et_terminals;
 -- with et_conductor_segment;
@@ -396,6 +397,13 @@ package et_canvas_board is
 	-- - (the value of group_reference_point):
 	function get_group_offset_on_paste
 		return et_board_geometry.pac_geometry_2.type_vector_model;
+
+
+
+
+-- DISPLAYED LAYERS / LAYER STATUS:
+
+	layers : et_display.board.type_displayed_layers;
 
 
 end et_canvas_board;

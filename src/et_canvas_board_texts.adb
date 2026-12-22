@@ -154,6 +154,8 @@ package body et_canvas_board_texts is
 		iter : constant gtk_tree_iter := combo.get_active_iter;
 
 		item_text : glib.values.gvalue;
+
+		use et_canvas_board;
 	begin
 		-- Get the actual text of the entry (column is 0):
 		gtk.tree_model.get_value (model, iter, 0, item_text);
@@ -197,6 +199,7 @@ package body et_canvas_board_texts is
 
 		item_text : glib.values.gvalue;
 
+		use et_canvas_board;
 	begin
 		-- Get the actual text of the entry (column is 0):
 		gtk.tree_model.get_value (model, iter, 0, item_text);
