@@ -762,62 +762,62 @@ package body et_canvas_board is
 
 
 		procedure draw_silkscreen is begin
-			if silkscreen_enabled (BOTTOM) then
+			if is_silkscreen_displayed (layers, BOTTOM) then
 				draw_silkscreen (BOTTOM);
 			end if;
 
-			if silkscreen_enabled (TOP) then
+			if is_silkscreen_displayed (layers, TOP) then
 				draw_silkscreen (TOP);
 			end if;
 		end draw_silkscreen;
 
 
 		procedure draw_assy_doc is begin
-			if assy_doc_enabled (BOTTOM) then
+			if is_assy_doc_displayed (layers, BOTTOM) then
 				draw_assy (BOTTOM);
 			end if;
 
-			if assy_doc_enabled (TOP) then
+			if is_assy_doc_displayed (layers, TOP) then
 				draw_assy (TOP);
 			end if;
 		end draw_assy_doc;
 
 
 		procedure draw_keepout is begin
-			if keepout_enabled (BOTTOM) then
+			if is_keepout_displayed (layers, BOTTOM) then
 				draw_keepout (BOTTOM);
 			end if;
 
-			if keepout_enabled (TOP) then
+			if is_keepout_displayed (layers, TOP) then
 				draw_keepout (TOP);
 			end if;
 		end draw_keepout;
 
 
 		procedure draw_stop_mask is begin
-			if stopmask_enabled (BOTTOM) then
+			if is_stopmask_displayed (layers, BOTTOM) then
 				draw_stop (BOTTOM);
 			end if;
 
-			if stopmask_enabled (TOP) then
+			if is_stopmask_displayed (layers, TOP) then
 				draw_stop (TOP);
 			end if;
 		end draw_stop_mask;
 
 
 		procedure draw_stencil is begin
-			if stencil_enabled (BOTTOM) then
+			if is_stencil_displayed (layers, BOTTOM) then
 				draw_stencil (BOTTOM);
 			end if;
 
-			if stencil_enabled (TOP) then
+			if is_stencil_displayed (layers, TOP) then
 				draw_stencil (TOP);
 			end if;
 		end draw_stencil;
 
 
 		procedure draw_board_contour is begin
-			if board_contour_enabled then
+			if is_outline_displayed (layers) then
 				draw_outline;
 			end if;
 		end draw_board_contour;

@@ -143,7 +143,9 @@ package body et_canvas_board_texts is
 
 
 
-	procedure face_changed (combo : access gtk_combo_box_record'class) is
+	procedure face_changed (
+		combo : access gtk_combo_box_record'class)
+	is
 		use glib;
 		use gtk.tree_model;
 
@@ -163,13 +165,13 @@ package body et_canvas_board_texts is
 		-- Auto-enable the selected layer category:
 		case object_layer_category is
 			when LAYER_CAT_ASSY =>
-				enable_assy_doc (object_face);
+				display_assy_doc (layers, object_face);
 
 			when LAYER_CAT_SILKSCREEN =>
-				enable_silkscreen (object_face);
+				display_silkscreen (layers, object_face);
 
 			when LAYER_CAT_STOPMASK =>
-				enable_stopmask (object_face);
+				display_stopmask (layers, object_face);
 
 			when others => null;
 		end case;
@@ -183,7 +185,9 @@ package body et_canvas_board_texts is
 
 
 
-	procedure signal_layer_changed (combo : access gtk_combo_box_record'class) is
+	procedure signal_layer_changed (
+		combo : access gtk_combo_box_record'class)
+	is
 		use glib;
 		use gtk.tree_model;
 
@@ -201,7 +205,7 @@ package body et_canvas_board_texts is
 		--put_line ("signal layer " & to_string (object_signal_layer));
 
 		-- Auto-enable the selected conductor layer:
-		enable_conductor (object_signal_layer);
+		display_conductor (layers, object_signal_layer);
 
 		et_canvas_board.redraw_board;
 	end signal_layer_changed;

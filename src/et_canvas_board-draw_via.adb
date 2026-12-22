@@ -406,14 +406,14 @@ is
 	-- the components of the via in each layer.
 	-- If displaying vias is disabled, then nothing happens here:
 	procedure iterate_layers is begin
-		if vias_enabled then
+		if vias_displayed (layers) then
 
 			-- Iterate all conductor layers starting at the bottom layer and ending
 			-- with the top layer:
 			for ly in reverse top_layer .. bottom_layer loop
 
 				-- Draw the layer only if it is enabled. Otherwise skip the layer:
-				if conductor_enabled (ly) then
+				if conductor_displayed (layers, ly) then
 
 					-- Set the layer being drawn:
 					current_layer := ly;

@@ -154,11 +154,11 @@ procedure draw_packages is
 
 		begin
 			if flip then
-				if device_origins_enabled (BOTTOM) then
+				if is_device_origins_displayed (layers, BOTTOM) then
 					draw;
 				end if;
 			else
-				if device_origins_enabled (TOP) then
+				if is_device_origins_displayed (layers, TOP) then
 					draw;
 				end if;
 			end if;
@@ -301,7 +301,7 @@ procedure draw_packages is
 
 		begin
 			if flip then
-				if assy_doc_enabled (TOP) then
+				if is_assy_doc_displayed (layers, TOP) then
 					set_color_assy_doc (TOP, brightness);
 					packge.assy_doc.bottom.lines.iterate (query_line'access);
 					-- CS arcs, circles, zones
@@ -309,7 +309,7 @@ procedure draw_packages is
 					device_placeholders.assy_doc.bottom.iterate (query_placeholder'access);
 				end if;
 
-				if assy_doc_enabled (BOTTOM) then
+				if is_assy_doc_displayed (layers, BOTTOM) then
 					set_color_assy_doc (BOTTOM, brightness);
 					packge.assy_doc.top.lines.iterate (query_line'access);
 
@@ -317,14 +317,14 @@ procedure draw_packages is
 				end if;
 
 			else -- not flipped
-				if assy_doc_enabled (TOP) then
+				if is_assy_doc_displayed (layers, TOP) then
 					set_color_assy_doc (TOP, brightness);
 					packge.assy_doc.top.lines.iterate (query_line'access);
 
 					device_placeholders.assy_doc.top.iterate (query_placeholder'access);
 				end if;
 
-				if assy_doc_enabled (BOTTOM) then
+				if is_assy_doc_displayed (layers, BOTTOM) then
 					set_color_assy_doc (BOTTOM, brightness);
 					packge.assy_doc.bottom.lines.iterate (query_line'access);
 
@@ -373,7 +373,7 @@ procedure draw_packages is
 			-- put_line ("draw_silkscreen");
 
 			if flip then
-				if silkscreen_enabled (TOP) then
+				if is_silkscreen_displayed (layers, TOP) then
 					set_color_silkscreen (TOP, brightness);
 					packge.silkscreen.bottom.lines.iterate (query_line'access);
 					packge.silkscreen.bottom.arcs.iterate (query_arc'access);
@@ -382,7 +382,7 @@ procedure draw_packages is
 					device_placeholders.silkscreen.bottom.iterate (query_placeholder'access);
 				end if;
 
-				if silkscreen_enabled (BOTTOM) then
+				if is_silkscreen_displayed (layers, BOTTOM) then
 					set_color_silkscreen (BOTTOM, brightness);
 					packge.silkscreen.top.lines.iterate (query_line'access);
 					packge.silkscreen.top.arcs.iterate (query_arc'access);
@@ -391,7 +391,7 @@ procedure draw_packages is
 				end if;
 
 			else -- not flipped
-				if silkscreen_enabled (TOP) then
+				if is_silkscreen_displayed (layers, TOP) then
 					set_color_silkscreen (TOP, brightness);
 					packge.silkscreen.top.lines.iterate (query_line'access);
 					packge.silkscreen.top.arcs.iterate (query_arc'access);
@@ -399,7 +399,7 @@ procedure draw_packages is
 					device_placeholders.silkscreen.top.iterate (query_placeholder'access);
 				end if;
 
-				if silkscreen_enabled (BOTTOM) then
+				if is_silkscreen_displayed (layers, BOTTOM) then
 					set_color_silkscreen (BOTTOM, brightness);
 					packge.silkscreen.bottom.lines.iterate (query_line'access);
 					packge.silkscreen.bottom.arcs.iterate (query_arc'access);
@@ -434,26 +434,26 @@ procedure draw_packages is
 			-- put_line ("draw_stopmask");
 
 			if flip then
-				if stopmask_enabled (TOP) then
+				if is_stopmask_displayed (layers, TOP) then
 					set_color_stop_mask (TOP, brightness);
 					packge.stopmask.bottom.lines.iterate (query_line'access);
 					-- CS arcs, circles, zones, texts
 
 				end if;
 
-				if stopmask_enabled (BOTTOM) then
+				if is_stopmask_displayed (layers, BOTTOM) then
 					set_color_stop_mask (BOTTOM, brightness);
 					packge.stopmask.top.lines.iterate (query_line'access);
 
 				end if;
 
 			else -- not flipped
-				if stopmask_enabled (TOP) then
+				if is_stopmask_displayed (layers, TOP) then
 					set_color_stop_mask (TOP, brightness);
 					packge.stopmask.top.lines.iterate (query_line'access);
 				end if;
 
-				if stopmask_enabled (BOTTOM) then
+				if is_stopmask_displayed (layers, BOTTOM) then
 					set_color_stop_mask (BOTTOM, brightness);
 					packge.stopmask.bottom.lines.iterate (query_line'access);
 
@@ -486,26 +486,26 @@ procedure draw_packages is
 			-- put_line ("draw_stencil");
 
 			if flip then
-				if stencil_enabled (TOP) then
+				if is_stencil_displayed (layers, TOP) then
 					set_color_stencil (TOP, brightness);
 					packge.stencil.bottom.lines.iterate (query_line'access);
 					-- CS arcs, circles, zones
 
 				end if;
 
-				if stencil_enabled (BOTTOM) then
+				if is_stencil_displayed (layers, BOTTOM) then
 					set_color_stencil (BOTTOM, brightness);
 					packge.stencil.top.lines.iterate (query_line'access);
 
 				end if;
 
 			else -- not flipped
-				if stencil_enabled (TOP) then
+				if is_stencil_displayed (layers, TOP) then
 					set_color_stencil (TOP, brightness);
 					packge.stencil.top.lines.iterate (query_line'access);
 				end if;
 
-				if stencil_enabled (BOTTOM) then
+				if is_stencil_displayed (layers, BOTTOM) then
 					set_color_stencil (BOTTOM, brightness);
 					packge.stencil.bottom.lines.iterate (query_line'access);
 
@@ -541,26 +541,26 @@ procedure draw_packages is
 			-- put_line ("draw_keepout");
 
 			if flip then
-				if keepout_enabled (TOP) then
+				if is_keepout_displayed (layers, TOP) then
 					set_color_keepout (TOP, brightness);
 					packge.keepout.bottom.zones.iterate (query_zone'access);
 					-- CS cutouts
 
 				end if;
 
-				if keepout_enabled (BOTTOM) then
+				if is_keepout_displayed (layers, BOTTOM) then
 					set_color_keepout (BOTTOM, brightness);
 					packge.keepout.top.zones.iterate (query_zone'access);
 
 				end if;
 
 			else -- not flipped
-				if keepout_enabled (TOP) then
+				if is_keepout_displayed (layers, TOP) then
 					set_color_keepout (TOP, brightness);
 					packge.keepout.top.zones.iterate (query_zone'access);
 				end if;
 
-				if keepout_enabled (BOTTOM) then
+				if is_keepout_displayed (layers, BOTTOM) then
 					set_color_keepout (BOTTOM, brightness);
 					packge.keepout.bottom.zones.iterate (query_zone'access);
 
@@ -617,26 +617,26 @@ procedure draw_packages is
 			set_color_route_restrict (brightness);
 
 			if flip then
-				if route_restrict_layer_enabled (face_to_layer (TOP)) then
+				if route_restrict_displayed (layers, face_to_layer (TOP)) then
 					packge.route_restrict.bottom.lines.iterate (query_line'access);
 					packge.route_restrict.bottom.circles.iterate (query_circle'access);
 					-- CS arcs, zones, cutout
 				end if;
 
-				if route_restrict_layer_enabled (face_to_layer (BOTTOM)) then
+				if route_restrict_displayed (layers, face_to_layer (BOTTOM)) then
 					packge.route_restrict.top.lines.iterate (query_line'access);
 					packge.route_restrict.top.circles.iterate (query_circle'access);
 					-- CS arcs, zones
 				end if;
 
 			else -- not flipped
-				if route_restrict_layer_enabled (face_to_layer (TOP)) then
+				if route_restrict_displayed (layers, face_to_layer (TOP)) then
 					packge.route_restrict.top.lines.iterate (query_line'access);
 					packge.route_restrict.top.circles.iterate (query_circle'access);
 					-- CS arcs, zones
 				end if;
 
-				if route_restrict_layer_enabled (face_to_layer (BOTTOM)) then
+				if route_restrict_displayed (layers, face_to_layer (BOTTOM)) then
 					packge.route_restrict.bottom.lines.iterate (query_line'access);
 					packge.route_restrict.bottom.circles.iterate (query_circle'access);
 					-- CS arcs, zones
@@ -677,21 +677,21 @@ procedure draw_packages is
 			set_color_via_restrict (brightness);
 
 			if flip then
-				if via_restrict_layer_enabled (face_to_layer (TOP)) then
+				if via_restrict_displayed (layers, face_to_layer (TOP)) then
 					packge.via_restrict.bottom.zones.iterate (query_zone'access);
 					-- CS zones, cutout
 				end if;
 
-				if via_restrict_layer_enabled (face_to_layer (BOTTOM)) then
+				if via_restrict_displayed (layers, face_to_layer (BOTTOM)) then
 					packge.via_restrict.top.zones.iterate (query_zone'access);
 				end if;
 
 			else -- not flipped
-				if via_restrict_layer_enabled (face_to_layer (TOP)) then
+				if via_restrict_displayed (layers, face_to_layer (TOP)) then
 					packge.via_restrict.top.zones.iterate (query_zone'access);
 				end if;
 
-				if via_restrict_layer_enabled (face_to_layer (BOTTOM)) then
+				if via_restrict_displayed (layers, face_to_layer (BOTTOM)) then
 					packge.via_restrict.bottom.zones.iterate (query_zone'access);
 				end if;
 
@@ -722,7 +722,7 @@ procedure draw_packages is
 
 
 		begin
-			if board_contour_enabled then
+			if is_outline_displayed (layers) then
 				set_color_outline; -- CS brightness ?
 
 				packge.holes.iterate (query_hole'access);
@@ -769,7 +769,7 @@ procedure draw_packages is
 			-- put_line ("draw_conductors");
 
 			if flip then
-				if conductor_enabled (face_to_layer (TOP)) then
+				if conductor_displayed (layers, face_to_layer (TOP)) then
 					set_color_conductor (face_to_layer (TOP), brightness);
 
 					packge.conductors.bottom.lines.iterate (query_line'access);
@@ -778,7 +778,7 @@ procedure draw_packages is
 					packge.conductors.bottom.texts.iterate (query_text'access);
 				end if;
 
-				if conductor_enabled (face_to_layer (BOTTOM)) then
+				if conductor_displayed (layers, face_to_layer (BOTTOM)) then
 					set_color_conductor (face_to_layer (BOTTOM), brightness);
 
 					packge.conductors.top.lines.iterate (query_line'access);
@@ -788,7 +788,7 @@ procedure draw_packages is
 				end if;
 
 			else -- not flipped
-				if conductor_enabled (face_to_layer (TOP)) then
+				if conductor_displayed (layers, face_to_layer (TOP)) then
 					set_color_conductor (face_to_layer (TOP), brightness);
 
 					packge.conductors.top.lines.iterate (query_line'access);
@@ -797,7 +797,7 @@ procedure draw_packages is
 					packge.conductors.top.texts.iterate (query_text'access);
 				end if;
 
-				if conductor_enabled (face_to_layer (BOTTOM)) then
+				if conductor_displayed (layers, face_to_layer (BOTTOM)) then
 					set_color_conductor (face_to_layer (BOTTOM), brightness);
 
 					packge.conductors.bottom.lines.iterate (query_line'access);

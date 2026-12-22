@@ -98,7 +98,9 @@ package body et_canvas_board_tracks is
 
 
 
-	procedure net_name_changed (combo : access gtk_combo_box_record'class) is
+	procedure net_name_changed (
+		combo : access gtk_combo_box_record'class)
+	is
 		use gtk.tree_model;
 
 		-- Get the model and active iter from the combo box:
@@ -118,7 +120,9 @@ package body et_canvas_board_tracks is
 
 
 
-	procedure signal_layer_changed (combo : access gtk_combo_box_record'class) is
+	procedure signal_layer_changed (
+		combo : access gtk_combo_box_record'class)
+	is
 		use gtk.tree_model;
 
 		-- Get the model and active iter from the combo box:
@@ -134,7 +138,7 @@ package body et_canvas_board_tracks is
 		--put_line ("signal layer " & to_string (object_signal_layer));
 
 		-- display the affected conductor layer:
-		enable_conductor (object_signal_layer);
+		display_conductor (layers, object_signal_layer);
 
 		et_canvas_board.redraw_board;
 	end signal_layer_changed;

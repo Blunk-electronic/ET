@@ -297,7 +297,7 @@ package body et_canvas_board_silkscreen is
 			use et_display.board;
 			catch_zone : type_catch_zone;
 		begin
-			if silkscreen_enabled (face) then
+			if is_silkscreen_displayed (layers, face) then
 
 				catch_zone := set_catch_zone (point, get_catch_zone (catch_zone_radius_default));
 

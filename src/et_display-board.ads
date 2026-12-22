@@ -116,22 +116,24 @@ package et_display.board is
 
 -- BOARD OUTLINE:
 
-	-- CS: The follwing subprograms should be extended
-	-- so that they take a type_displayed_layers as
-	-- in/out parameter.
+	function is_outline_displayed (
+		layers	: in type_displayed_layers)
+		return boolean;
 
-	function board_contour_enabled return boolean;
 
-	procedure enable_board_contour;
+	procedure display_outline (
+		layers	: in out type_displayed_layers;
+		status	: in type_layer_status := ON);
 
-	procedure disable_board_contour;
 
 
 
 
 -- PLATED MILLINGS:
 
-	function plated_millings_enabled return boolean;
+	function is_plated_millings_displayed (
+		layers	: in type_displayed_layers)
+		return boolean;
 
 
 
@@ -139,50 +141,65 @@ package et_display.board is
 
 -- SILKSCREEN:
 
-	function silkscreen_enabled (
-		face : in type_face)
+	function is_silkscreen_displayed (
+		layers	: in type_displayed_layers;
+		face	: in type_face)
 		return boolean;
 
-	procedure enable_silkscreen (
-		face : in type_face);
+
+	procedure display_silkscreen (
+		layers	: in out type_displayed_layers;
+		face	: in type_face;
+		status	: in type_layer_status := ON);
 
 
 
 
 -- ASSEMBLY DOCUMENTATION:
 
-	function assy_doc_enabled (
-		face : in type_face)
+	function is_assy_doc_displayed (
+		layers	: in type_displayed_layers;
+		face	: in type_face)
 		return boolean;
 
 
-	procedure enable_assy_doc (
-		face : in type_face);
+	procedure display_assy_doc (
+		layers	: in out type_displayed_layers;
+		face	: in type_face;
+		status	: in type_layer_status := ON);
+
 
 
 
 -- KEEPOUT:
 
-	function keepout_enabled (
-		face : in type_face)
+	function is_keepout_displayed (
+		layers	: in type_displayed_layers;
+		face	: in type_face)
 		return boolean;
 
 
-	procedure enable_keepout (
-		face : in type_face);
+	procedure display_keepout (
+		layers	: in out type_displayed_layers;
+		face	: in type_face;
+		status	: in type_layer_status := ON);
+
 
 
 
 
 -- STOPMASK:
 
-	function stopmask_enabled (
-		face : in type_face)
+	function is_stopmask_displayed (
+		layers	: in type_displayed_layers;
+		face	: in type_face)
 		return boolean;
 
 
-	procedure enable_stopmask (
-		face : in type_face);
+	procedure display_stopmask (
+		layers	: in out type_displayed_layers;
+		face	: in type_face;
+		status	: in type_layer_status := ON);
 
 
 
@@ -190,124 +207,171 @@ package et_display.board is
 
 -- STENCIL:
 
-	function stencil_enabled (
-		face : in type_face)
+	function is_stencil_displayed (
+		layers	: in type_displayed_layers;
+		face	: in type_face)
 		return boolean;
 
 
-	procedure enable_stencil (
-		face : in type_face);
+	procedure display_stencil (
+		layers	: in out type_displayed_layers;
+		face	: in type_face;
+		status	: in type_layer_status := ON);
+
+
+
+
+-- ORIGINS:
+
+	function is_device_origins_displayed (
+		layers	: in type_displayed_layers;
+		face	: in type_face)
+		return boolean;
+
+
+
+
+-- RATSNEST:
+
+	function is_ratsnest_displayed (
+		layers	: in type_displayed_layers)
+		return boolean;
 
 
 
 
 
-	function device_origins_enabled (face : in type_face) return boolean;
-
-	function ratsnest_enabled return boolean;
-
-
-
-
-
--- CONDUCTOR LAYERS
+-- CONDUCTOR LAYERS:
 
 	-- Returns true if any conductor layer is enabled:
-	function conductors_enabled return boolean;
+	function conductors_displayed (
+		layers	: in type_displayed_layers)
+		return boolean;
 
 
-	-- Returns true if any inner conductor layer is enabled:
-	function inner_conductors_enabled (
-		deepest_layer : in type_signal_layer) -- the deepest conductor layer of the board
+	-- Returns true if any inner conductor layer is enabled.
+	-- The deepest conductor layer of the board must be provided:
+	function inner_conductors_displayed (
+		layers			: in type_displayed_layers;
+		deepest_layer	: in type_signal_layer)
 		return boolean;
 
 
 	-- Returns true if the given conductor layer is enabled:
-	function conductor_enabled (
-		layer : in type_signal_layer) return boolean;
-
-
-	-- Enables the given conductor layer:
-	procedure enable_conductor (
-		layer : in type_signal_layer);
-
-
-	-- Returns true if via layer is enabled:
-	function vias_enabled return boolean;
-
-
-
-
-
-
-
--- ROUTE RESTRICT
-
-	-- Returns true if any route restrict layer is enabled:
-	function route_restrict_enabled return boolean;
-
-
-	-- Returns true if the given route restrict layer is enabled:
-	function route_restrict_layer_enabled (
-		layer : in type_signal_layer)
+	function conductor_displayed (
+		layers	: in type_displayed_layers;
+		layer	: in type_signal_layer)
 		return boolean;
 
 
-	-- Returns true if at least one of the given route restrict layers is enabled.
-	function route_restrict_layer_enabled (
-		layers : in pac_signal_layers.set)
+	-- Enables the given conductor layer:
+	procedure display_conductor (
+		layers	: in out type_displayed_layers;
+		layer	: in type_signal_layer);
+
+
+
+	-- Returns all enabled conductor layers
+	-- as a string like "1..4,7,10..32"
+	function get_displayed_conductors (
+		layers	: in type_displayed_layers)
+		return string;
+
+
+
+
+-- VIAS:
+
+	-- Returns true if via layer is enabled:
+	function vias_displayed (
+		layers	: in type_displayed_layers)
+		return boolean;
+	-- CS: currently not used and probably
+	-- not required.
+
+
+
+
+
+-- ROUTE RESTRICT:
+
+	-- Returns true if any route restrict layer is enabled:
+	function route_restrict_displayed (
+		layers	: in type_displayed_layers)
+		return boolean;
+
+
+	-- Returns true if the given route restrict layer is enabled:
+	function route_restrict_displayed (
+		layers	: in type_displayed_layers;
+		layer	: in type_signal_layer)
+		return boolean;
+
+
+	-- Returns true if at least one of the
+	-- given route restrict layers is enabled.
+	function route_restrict_displayed (
+		layers		: in type_displayed_layers;
+		layers_set	: in pac_signal_layers.set)
 		return boolean;
 
 
 	-- Returns true if the route restrict layer
 	-- on TOP/BOTTOM is enabled:
-	function route_restrict_enabled (
+	-- The deepest conductor layer of the board must be provided:
+	function route_restrict_displayed (
+		layers			: in type_displayed_layers;
 		face			: in type_face;
-		deepest_layer	: in type_signal_layer) -- the deepest conductor layer of the board
+		deepest_layer	: in type_signal_layer)
 		return boolean;
 
 
 	-- Enables the given route restrict layer:
-	procedure enable_route_restrict (
-		layer : in type_signal_layer);
+	procedure display_route_restrict (
+		layers	: in out type_displayed_layers;
+		layer	: in type_signal_layer);
 
 
 
 
--- VIA RESTRICT
+-- VIA RESTRICT:
 
 	-- Returns true if any via restrict layer is enabled:
-	function via_restrict_enabled return boolean;
-
-
-	-- Returns true if the given via restrict layer is enabled:
-	function via_restrict_layer_enabled (
-		layer : in type_signal_layer)
+	function via_restrict_displayed (
+		layers	: in type_displayed_layers)
 		return boolean;
 
 
-	-- Returns true if at least one of the given via restrict layers is enabled.
-	function via_restrict_layer_enabled (
-		layers : in pac_signal_layers.set)
+	-- Returns true if the given via restrict layer is enabled:
+	function via_restrict_displayed (
+		layers	: in type_displayed_layers;
+		layer	: in type_signal_layer)
+		return boolean;
+
+
+	-- Returns true if at least one of the
+	-- given via restrict layers is enabled.
+	function via_restrict_displayed (
+		layers		: in type_displayed_layers;
+		layers_set	: in pac_signal_layers.set)
 		return boolean;
 
 
 	-- Returns true if the via restrict layer
-	-- on TOP/BOTTOM is enabled:
-	function via_restrict_enabled (
+	-- on TOP/BOTTOM is enabled.
+	-- The deepest conductor layer of the board must be provided:
+	function via_restrict_displayed (
+		layers			: in type_displayed_layers;
 		face			: in type_face;
-		deepest_layer	: in type_signal_layer) -- the deepest conductor layer of the board
+		deepest_layer	: in type_signal_layer)
 		return boolean;
 
 
 	-- Enables the given via restrict layer:
-	procedure enable_via_restrict (
-		layer : in type_signal_layer);
+	procedure display_via_restrict (
+		layers	: in out type_displayed_layers;
+		layer 	: in type_signal_layer);
 
-
-
-	-- Returns all enabled conductor layers in a string like "1..4,7,10..32"
-	function enabled_conductor_layers return string;
 
 end et_display.board;
 

@@ -298,7 +298,7 @@ package body et_canvas_board_assy_doc is
 			use et_display.board;
 			catch_zone : type_catch_zone;
 		begin
-			if assy_doc_enabled (face) then
+			if is_assy_doc_displayed (layers, face) then
 
 				catch_zone := set_catch_zone (point, get_catch_zone (catch_zone_radius_default));
 

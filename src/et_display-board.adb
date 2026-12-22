@@ -47,35 +47,41 @@ with ada.strings.unbounded;
 package body et_display.board is
 
 
-	function board_contour_enabled
+-- OUTLINE:
+
+	function is_outline_displayed (
+		layers	: in type_displayed_layers)
 		return boolean
 	is (layers.outline = ON);
 
 
 
-	procedure enable_board_contour is begin
-		layers.outline := ON;
-	end enable_board_contour;
-
-
-
-	procedure disable_board_contour is begin
-		layers.outline := OFF;
-	end disable_board_contour;
+	procedure display_outline (
+		layers	: in out type_displayed_layers;
+		status	: in type_layer_status := ON)
+	is begin
+		layers.outline := status;
+	end display_outline;
 
 
 
 
-	function plated_millings_enabled
+
+-- PLATED MILLINGS:
+
+	function is_plated_millings_displayed (
+		layers	: in type_displayed_layers)
 		return boolean
 	is (layers.plated_millings = ON);
 
 
 
 
+-- SILKSCREEN:
 
-	function silkscreen_enabled (
-		face : in type_face)
+	function is_silkscreen_displayed (
+		layers	: in type_displayed_layers;
+		face	: in type_face)
 		return boolean
 	is begin
 		case face is
@@ -85,27 +91,30 @@ package body et_display.board is
 				if layers.silkscreen.bottom = ON then return true; end if;
 		end case;
 		return false;
-	end silkscreen_enabled;
+	end is_silkscreen_displayed;
 
 
 
-	procedure enable_silkscreen (
-		face : in type_face)
+	procedure display_silkscreen (
+		layers	: in out type_displayed_layers;
+		face	: in type_face;
+		status	: in type_layer_status := ON)
 	is begin
 		case face is
-			when TOP => layers.silkscreen.top := ON;
-			when BOTTOM => layers.silkscreen.bottom := ON;
+			when TOP => layers.silkscreen.top := status;
+			when BOTTOM => layers.silkscreen.bottom := status;
 		end case;
-	end enable_silkscreen;
+	end display_silkscreen;
 
 
 
 
 
+-- ASSEMBLY DOCUMENTATION:
 
-
-	function assy_doc_enabled (
-		face : in type_face)
+	function is_assy_doc_displayed (
+		layers	: in type_displayed_layers;
+		face	: in type_face)
 		return boolean
 	is begin
 		case face is
@@ -115,26 +124,30 @@ package body et_display.board is
 				if layers.assy_doc.bottom = ON then return true; end if;
 		end case;
 		return false;
-	end assy_doc_enabled;
+	end is_assy_doc_displayed;
 
 
 
-	procedure enable_assy_doc (
-		face : in type_face)
+	procedure display_assy_doc (
+		layers	: in out type_displayed_layers;
+		face	: in type_face;
+		status	: in type_layer_status := ON)
 	is begin
 		case face is
-			when TOP => layers.assy_doc.top := ON;
-			when BOTTOM => layers.assy_doc.bottom := ON;
+			when TOP => layers.assy_doc.top := status;
+			when BOTTOM => layers.assy_doc.bottom := status;
 		end case;
-	end enable_assy_doc;
+	end display_assy_doc;
 
 
 
 
 
+-- KEEPOUT:
 
-	function keepout_enabled (
-		face : in type_face)
+	function is_keepout_displayed (
+		layers	: in type_displayed_layers;
+		face	: in type_face)
 		return boolean
 	is begin
 		case face is
@@ -144,18 +157,20 @@ package body et_display.board is
 				if layers.keepout.bottom = ON then return true; end if;
 		end case;
 		return false;
-	end keepout_enabled;
+	end is_keepout_displayed;
 
 
 
-	procedure enable_keepout (
-		face : in type_face)
+	procedure display_keepout (
+		layers	: in out type_displayed_layers;
+		face	: in type_face;
+		status	: in type_layer_status := ON)
 	is begin
 		case face is
-			when TOP => layers.keepout.top := ON;
-			when BOTTOM => layers.keepout.bottom := ON;
+			when TOP => layers.keepout.top := status;
+			when BOTTOM => layers.keepout.bottom := status;
 		end case;
-	end enable_keepout;
+	end display_keepout;
 
 
 
@@ -163,10 +178,11 @@ package body et_display.board is
 
 
 
+-- STOPMASK:
 
-
-	function stopmask_enabled (
-		face : in type_face)
+	function is_stopmask_displayed (
+		layers	: in type_displayed_layers;
+		face	: in type_face)
 		return boolean
 	is begin
 		case face is
@@ -176,27 +192,30 @@ package body et_display.board is
 				if layers.stopmask.bottom = ON then return true; end if;
 		end case;
 		return false;
-	end stopmask_enabled;
+	end is_stopmask_displayed;
 
 
 
-	procedure enable_stopmask (
-		face : in type_face)
+	procedure display_stopmask (
+		layers	: in out type_displayed_layers;
+		face	: in type_face;
+		status	: in type_layer_status := ON)
 	is begin
 		case face is
-			when TOP => layers.stopmask.top := ON;
-			when BOTTOM => layers.stopmask.bottom := ON;
+			when TOP => layers.stopmask.top := status;
+			when BOTTOM => layers.stopmask.bottom := status;
 		end case;
-	end enable_stopmask;
+	end display_stopmask;
 
 
 
 
 
+-- STENCIL:
 
-
-	function stencil_enabled (
-		face : in type_face)
+	function is_stencil_displayed (
+		layers	: in type_displayed_layers;
+		face	: in type_face)
 		return boolean
 	is begin
 		case face is
@@ -206,26 +225,33 @@ package body et_display.board is
 				if layers.stencil.bottom = ON then return true; end if;
 		end case;
 		return false;
-	end stencil_enabled;
+	end is_stencil_displayed;
 
 
 
-	procedure enable_stencil (
-		face : in type_face)
+	procedure display_stencil (
+		layers	: in out type_displayed_layers;
+		face	: in type_face;
+		status	: in type_layer_status := ON)
 	is begin
 		case face is
-			when TOP => layers.stencil.top := ON;
-			when BOTTOM => layers.stencil.bottom := ON;
+			when TOP => layers.stencil.top := status;
+			when BOTTOM => layers.stencil.bottom := status;
 		end case;
-	end enable_stencil;
+	end display_stencil;
 
 
 
 
 
 
+-- ORIGINS:
 
-	function device_origins_enabled (face : in type_face) return boolean is begin
+	function is_device_origins_displayed (
+		layers	: in type_displayed_layers;
+		face	: in type_face)
+		return boolean
+	is begin
 		case face is
 			when TOP =>
 				if layers.device_origins.top = ON then return true; end if;
@@ -233,202 +259,79 @@ package body et_display.board is
 				if layers.device_origins.bottom = ON then return true; end if;
 		end case;
 		return false;
-	end device_origins_enabled;
+	end is_device_origins_displayed;
 
 
-	function ratsnest_enabled
+
+
+
+-- RATSNEST:
+
+	function is_ratsnest_displayed (
+		layers	: in type_displayed_layers)
 		return boolean
 	is (layers.ratsnest = ON);
 
 
-	function vias_enabled
+
+
+
+-- CONDUCTOR LAYERS:
+
+	function conductors_displayed (
+		layers	: in type_displayed_layers)
 		return boolean
-	is (layers.vias = ON);
-
-
-
-
-
-
-
-	function conductors_enabled return boolean is begin
-		for r in type_layer_status_conductors'first .. type_layer_status_conductors'last loop
+	is begin
+		for r in type_layer_status_conductors'first
+			.. type_layer_status_conductors'last loop
 			if layers.conductors (r) = ON then
 				return true;
 			end if;
 		end loop;
 
 		return false;
-	end conductors_enabled;
+	end conductors_displayed;
 
 
-	function inner_conductors_enabled (
-		deepest_layer : in type_signal_layer) -- the deepest conductor layer of the board
+
+	function inner_conductors_displayed (
+		layers			: in type_displayed_layers;
+		deepest_layer	: in type_signal_layer)
 		return boolean is
 	begin
-		for r in type_layer_status_conductors'first + 1 .. deepest_layer - 1 loop
+		for r in type_layer_status_conductors'first + 1
+			.. deepest_layer - 1 loop
 			if layers.conductors (r) = ON then
 				return true;
 			end if;
 		end loop;
 
 		return false;
-	end inner_conductors_enabled;
+	end inner_conductors_displayed;
 
 
 
-	function conductor_enabled (
-		layer : in type_signal_layer)
+	function conductor_displayed (
+		layers	: in type_displayed_layers;
+		layer	: in type_signal_layer)
 		return boolean
 	is (layers.conductors (layer) = ON);
 
 
-	procedure enable_conductor (
-		layer : in type_signal_layer)
+
+	procedure display_conductor (
+		layers	: in out type_displayed_layers;
+		layer	: in type_signal_layer)
 	is begin
 		layers.conductors (layer) := ON;
-	end enable_conductor;
+	end display_conductor;
 
 
 
-
-
-
-
-	function route_restrict_enabled
-		return boolean
-	is begin
-		for r in type_layer_status_route_restrict'first .. type_layer_status_route_restrict'last loop
-			if layers.route_restrict (r) = ON then
-				return true;
-			end if;
-		end loop;
-
-		return false;
-	end route_restrict_enabled;
-
-
-	function route_restrict_layer_enabled (
-		layer : in type_signal_layer)
-		return boolean
-	is (layers.route_restrict (layer) = ON);
-
-
-
-	function route_restrict_layer_enabled (
-		layers : in pac_signal_layers.set)
-		return boolean
+	function get_displayed_conductors (
+		layers	: in type_displayed_layers)
+		return string
 	is
-		result : boolean := false;
-	begin
-		for r in type_layer_status_route_restrict'first .. type_layer_status_route_restrict'last loop
-
-			if et_display.board.layers.route_restrict (r) = ON then
-				if layers.contains (r) then
-					result := true;
-					exit; -- no need to probe remaining layers
-				end if;
-			end if;
-
-		end loop;
-
-		return result;
-	end route_restrict_layer_enabled;
-
-
-
-	function route_restrict_enabled (
-		face			: in type_face;
-		deepest_layer	: in type_signal_layer)
-		return boolean
-	is begin
-		case face is
-			when TOP =>
-				if layers.route_restrict (1) = ON then return true; end if;
-			when BOTTOM =>
-				if layers.route_restrict (deepest_layer) = ON then return true; end if;
-		end case;
-		return false;
-	end route_restrict_enabled;
-
-
-
-	procedure enable_route_restrict (
-		layer : in type_signal_layer)
-	is begin
-		layers.route_restrict (layer) := ON;
-	end enable_route_restrict;
-
-
-
-
-
-
-
-
-	function via_restrict_enabled return boolean is begin
-		for r in type_layer_status_via_restrict'first .. type_layer_status_via_restrict'last loop
-			if layers.via_restrict (r) = ON then
-				return true;
-			end if;
-		end loop;
-
-		return false;
-	end via_restrict_enabled;
-
-
-	function via_restrict_layer_enabled (
-		layer : in type_signal_layer)
-		return boolean
-	is (layers.via_restrict (layer) = ON);
-
-
-
-	procedure enable_via_restrict (
-		layer : in type_signal_layer)
-	is begin
-		layers.via_restrict (layer) := ON;
-	end enable_via_restrict;
-
-
-
-	function via_restrict_layer_enabled (layers : in pac_signal_layers.set)
-		return boolean is
-		result : boolean := false;
-	begin
-		for r in type_layer_status_via_restrict'first .. type_layer_status_via_restrict'last loop
-
-			if et_display.board.layers.via_restrict (r) = ON then
-				if layers.contains (r) then
-					result := true;
-					exit; -- no need to probe remaining layers
-				end if;
-			end if;
-
-		end loop;
-
-		return result;
-	end via_restrict_layer_enabled;
-
-
-	function via_restrict_enabled (
-		face			: in type_face;
-		deepest_layer	: in type_signal_layer)
-		return boolean
-	is begin
-		case face is
-			when TOP =>
-				if layers.via_restrict (1) = ON then return true; end if;
-			when BOTTOM =>
-				if layers.via_restrict (deepest_layer) = ON then return true; end if;
-		end case;
-		return false;
-	end via_restrict_enabled;
-
-
-
-
-	function enabled_conductor_layers return string is
 		use ada.strings;
 		use ada.strings.unbounded;
 
@@ -466,7 +369,181 @@ package body et_display.board is
 
 		-- Remove the trailing separator_1:
 		return slice (ly, 1, length (ly) - 1);
-	end enabled_conductor_layers;
+	end get_displayed_conductors;
+
+
+
+
+
+
+-- VIAS:
+
+	function vias_displayed (
+		layers	: in type_displayed_layers)
+		return boolean
+	is (layers.vias = ON);
+
+
+
+
+
+-- ROUTE RESTRICT:
+
+	function route_restrict_displayed (
+		layers	: in type_displayed_layers)
+		return boolean
+	is begin
+		for r in type_layer_status_route_restrict'first
+			.. type_layer_status_route_restrict'last loop
+			if layers.route_restrict (r) = ON then
+				return true;
+			end if;
+		end loop;
+
+		return false;
+	end route_restrict_displayed;
+
+
+
+	function route_restrict_displayed (
+		layers	: in type_displayed_layers;
+		layer	: in type_signal_layer)
+		return boolean
+	is (layers.route_restrict (layer) = ON);
+
+
+
+	function route_restrict_displayed (
+		layers		: in type_displayed_layers;
+		layers_set	: in pac_signal_layers.set)
+		return boolean
+	is
+		result : boolean := false;
+	begin
+		for r in type_layer_status_route_restrict'first
+			.. type_layer_status_route_restrict'last loop
+
+			if layers.route_restrict (r) = ON then
+				if layers_set.contains (r) then
+					result := true;
+					exit; -- no need to probe remaining layers
+				end if;
+			end if;
+
+		end loop;
+
+		return result;
+	end route_restrict_displayed;
+
+
+
+	function route_restrict_displayed (
+		layers			: in type_displayed_layers;
+		face			: in type_face;
+		deepest_layer	: in type_signal_layer)
+		return boolean
+	is begin
+		case face is
+			when TOP =>
+				if layers.route_restrict (1) = ON then return true; end if;
+			when BOTTOM =>
+				if layers.route_restrict (deepest_layer) = ON then return true; end if;
+		end case;
+		return false;
+	end route_restrict_displayed;
+
+
+
+	procedure display_route_restrict (
+		layers	: in out type_displayed_layers;
+		layer	: in type_signal_layer)
+	is begin
+		layers.route_restrict (layer) := ON;
+	end display_route_restrict;
+
+
+
+
+
+
+
+-- VIA RESTRICT:
+
+	function via_restrict_displayed (
+		layers	: in type_displayed_layers)
+		return boolean
+	is begin
+		for r in type_layer_status_via_restrict'first
+		.. type_layer_status_via_restrict'last loop
+			if layers.via_restrict (r) = ON then
+				return true;
+			end if;
+		end loop;
+
+		return false;
+	end via_restrict_displayed;
+
+
+
+	function via_restrict_displayed (
+		layers	: in type_displayed_layers;
+		layer	: in type_signal_layer)
+		return boolean
+	is (layers.via_restrict (layer) = ON);
+
+
+
+	function via_restrict_displayed (
+		layers		: in type_displayed_layers;
+		layers_set	: in pac_signal_layers.set)
+		return boolean
+	is
+		result : boolean := false;
+	begin
+		for r in type_layer_status_via_restrict'first
+		.. type_layer_status_via_restrict'last loop
+
+			if layers.via_restrict (r) = ON then
+				if layers_set.contains (r) then
+					result := true;
+					exit; -- no need to probe remaining layers
+				end if;
+			end if;
+
+		end loop;
+
+		return result;
+	end via_restrict_displayed;
+
+
+
+	function via_restrict_displayed (
+		layers			: in type_displayed_layers;
+		face			: in type_face;
+		deepest_layer	: in type_signal_layer)
+		return boolean
+	is begin
+		case face is
+			when TOP =>
+				if layers.via_restrict (1) = ON then return true; end if;
+			when BOTTOM =>
+				if layers.via_restrict (deepest_layer) = ON then return true; end if;
+		end case;
+		return false;
+	end via_restrict_displayed;
+
+
+
+
+
+	procedure display_via_restrict (
+		layers	: in out type_displayed_layers;
+		layer 	: in type_signal_layer)
+	is begin
+		layers.via_restrict (layer) := ON;
+	end display_via_restrict;
+
+
 
 
 end et_display.board;

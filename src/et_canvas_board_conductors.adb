@@ -365,7 +365,7 @@ package body et_canvas_board_conductors is
 			catch_zone : type_catch_zone;
 		begin
 			for layer in 1 .. get_deepest_conductor_layer (active_module) loop
-				if conductor_enabled (layer) then
+				if conductor_displayed (layers, layer) then
 
 					catch_zone := set_catch_zone (point, get_catch_zone (catch_zone_radius_default));
 

@@ -838,7 +838,7 @@ procedure draw_conductors is
 
 
 		begin
-			if ratsnest_enabled then
+			if is_ratsnest_displayed (layers) then
 
 				-- All airwires of all nets are drawn with the same color:
 				set_color_ratsnest;
@@ -1144,7 +1144,7 @@ procedure draw_conductors is
 		for ly in reverse top_layer .. bottom_layer loop
 
 			-- Draw the layer only if it is enabled. Otherwise skip the layer:
-			if conductor_enabled (ly) then
+			if conductor_displayed (layers, ly) then
 
 				-- Set the layer being drawn:
 				current_layer := ly;
@@ -1526,7 +1526,7 @@ procedure draw_conductors is
 			for ly in reverse top_layer .. bottom_layer loop
 
 				-- Draw the layer only if it is enabled. Otherwise skip the layer:
-				if conductor_enabled (ly) then
+				if conductor_displayed (layers, ly) then
 
 					-- Set the layer being drawn:
 					current_layer := ly;

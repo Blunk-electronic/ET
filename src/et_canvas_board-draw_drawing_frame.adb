@@ -332,7 +332,7 @@ procedure draw_drawing_frame is
 			pos := to_vector (aps.signal_layer.position);
 
 			draw_text (
-				content		=> to_content (enabled_conductor_layers),
+				content		=> to_content (get_displayed_conductors (layers)),
 				size		=> to_distance (aps.signal_layer.size),
 				font		=> font_placeholders,
 				anchor		=> pos + tb_position.place,
@@ -347,91 +347,91 @@ procedure draw_drawing_frame is
 
 
 		-- silkscreen
-		if silkscreen_enabled (TOP) then
+		if is_silkscreen_displayed (layers, TOP) then
 			silkscreen;
 			top_enabled := true;
 		end if;
 
-		if silkscreen_enabled (BOTTOM) then
+		if is_silkscreen_displayed (layers, BOTTOM) then
 			silkscreen;
 			bottom_enabled := true;
 		end if;
 
 
 		-- assy doc
-		if assy_doc_enabled (TOP) then
+		if is_assy_doc_displayed (layers, TOP) then
 			assy_doc;
 			top_enabled := true;
 		end if;
 
-		if assy_doc_enabled (BOTTOM) then
+		if is_assy_doc_displayed (layers, BOTTOM) then
 			assy_doc;
 			bottom_enabled := true;
 		end if;
 
 
 		-- keepout
-		if keepout_enabled (TOP) then
+		if is_keepout_displayed (layers, TOP) then
 			keepout;
 			top_enabled := true;
 		end if;
 
-		if keepout_enabled (BOTTOM) then
+		if is_keepout_displayed (layers, BOTTOM) then
 			keepout;
 			bottom_enabled := true;
 		end if;
 
 
 		-- plated millings
-		if plated_millings_enabled then
+		if is_plated_millings_displayed (layers) then
 			plated_millings;
 		end if;
 
 
 		-- outline
-		if board_contour_enabled then
+		if is_outline_displayed (layers) then
 			outline;
 		end if;
 
 
 		-- stopmask
-		if stopmask_enabled (TOP) then
+		if is_stopmask_displayed (layers, TOP) then
 			stop_mask;
 			top_enabled := true;
 		end if;
 
-		if stopmask_enabled (BOTTOM) then
+		if is_stopmask_displayed (layers, BOTTOM) then
 			stop_mask;
 			bottom_enabled := true;
 		end if;
 
 
 		-- stencil
-		if stencil_enabled (TOP) then
+		if is_stencil_displayed (layers, TOP) then
 			stencil;
 			top_enabled := true;
 		end if;
 
-		if stencil_enabled (BOTTOM) then
+		if is_stencil_displayed (layers, BOTTOM) then
 			stencil;
 			bottom_enabled := true;
 		end if;
 
 
 		-- route restrict
-		if route_restrict_enabled then
+		if route_restrict_displayed (layers) then
 			route_restrict;
 		end if;
 
 
 		-- via restrict
-		if via_restrict_enabled then
+		if via_restrict_displayed (layers) then
 			via_restrict;
 		end if;
 
 
 		-- conductor layers
-		if conductors_enabled then
+		if conductors_displayed (layers) then
 			conductor_layers;
 		end if;
 

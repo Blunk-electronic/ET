@@ -252,7 +252,7 @@ package body et_canvas_board_outline is
 			use et_display.board;
 			catch_zone : type_catch_zone;
 		begin
-			if board_contour_enabled then
+			if is_outline_displayed (layers) then
 
 				catch_zone := set_catch_zone (point, get_catch_zone (catch_zone_radius_default));
 

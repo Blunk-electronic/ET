@@ -741,7 +741,8 @@ package body et_device_placeholders.packages is
 		procedure do_silkscreen_top is begin
 			log (text => "do_silkscreen_top", level => log_threshold + 1);
 
-			if silkscreen_enabled (top) then
+			if is_silkscreen_displayed (layers, top) then
+			-- CS: pass layers as argument
 				if not flip then
 					-- Search among the placeholders of the TOP side
 					-- of the package:
@@ -770,7 +771,8 @@ package body et_device_placeholders.packages is
 		procedure do_silkscreen_bottom is begin
 			log (text => "do_silkscreen_bottom", level => log_threshold + 1);
 
-			if silkscreen_enabled (bottom) then
+			if is_silkscreen_displayed (layers, bottom) then
+			-- CS: pass layers as argument
 				if not flip then
 					-- Search among the placeholders of the BOTTOM side
 					-- of the package:
@@ -800,7 +802,7 @@ package body et_device_placeholders.packages is
 		procedure do_assy_doc_top is begin
 			log (text => "do_assy_doc_top", level => log_threshold + 1);
 
-			if assy_doc_enabled (top) then
+			if is_assy_doc_displayed (layers, top) then
 				if not flip then
 					-- Search among the placeholders of the TOP side
 					-- of the package:
@@ -829,7 +831,7 @@ package body et_device_placeholders.packages is
 		procedure do_assy_doc_bottom is begin
 			log (text => "do_assy_doc_bottom", level => log_threshold + 1);
 
-			if assy_doc_enabled (bottom) then
+			if is_assy_doc_displayed (layers, bottom) then
 				if not flip then
 					-- Search among the placeholders of the BOTTOM side
 					-- of the package:

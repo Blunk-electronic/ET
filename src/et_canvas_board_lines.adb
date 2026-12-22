@@ -117,7 +117,9 @@ package body et_canvas_board_lines is
 
 
 
-	procedure layer_category_changed (combo : access gtk_combo_box_record'class) is
+	procedure layer_category_changed (
+		combo : access gtk_combo_box_record'class)
+	is
 		use glib;
 		use gtk.tree_model;
 
@@ -136,28 +138,28 @@ package body et_canvas_board_lines is
 		-- Auto-enable the selected layer category:
 		case object_layer_category is
 			when LAYER_CAT_OUTLINE | LAYER_CAT_HOLE =>
-				enable_board_contour;
+				display_outline (layers);
 
 			when LAYER_CAT_ASSY =>
-				enable_assy_doc (object_face);
+				display_assy_doc (layers, object_face);
 
 			when LAYER_CAT_CONDUCTOR =>
-				enable_conductor (object_signal_layer);
+				display_conductor (layers, object_signal_layer);
 
 			when LAYER_CAT_SILKSCREEN =>
-				enable_silkscreen (object_face);
+				display_silkscreen (layers, object_face);
 
 			when LAYER_CAT_ROUTE_RESTRICT =>
-				enable_route_restrict (object_signal_layer);
+				display_route_restrict (layers, object_signal_layer);
 
 			when LAYER_CAT_VIA_RESTRICT =>
-				enable_via_restrict (object_signal_layer);
+				display_via_restrict (layers, object_signal_layer);
 
 			when LAYER_CAT_STENCIL =>
-				enable_stencil (object_face);
+				display_stencil (layers, object_face);
 
 			when LAYER_CAT_STOPMASK =>
-				enable_stopmask (object_face);
+				display_stopmask (layers, object_face);
 
 			when others => null;
 		end case;
@@ -187,16 +189,16 @@ package body et_canvas_board_lines is
 		-- Auto-enable the selected layer category:
 		case object_layer_category is
 			when LAYER_CAT_ASSY =>
-				enable_assy_doc (object_face);
+				display_assy_doc (layers, object_face);
 
 			when LAYER_CAT_SILKSCREEN =>
-				enable_silkscreen (object_face);
+				display_silkscreen (layers, object_face);
 
 			when LAYER_CAT_STENCIL =>
-				enable_stencil (object_face);
+				display_stencil (layers, object_face);
 
 			when LAYER_CAT_STOPMASK =>
-				enable_stopmask (object_face);
+				display_stopmask (layers, object_face);
 
 			when others => null;
 		end case;
@@ -207,7 +209,9 @@ package body et_canvas_board_lines is
 
 
 
-	procedure signal_layer_changed (combo : access gtk_combo_box_record'class) is
+	procedure signal_layer_changed (
+		combo : access gtk_combo_box_record'class)
+	is
 		use glib;
 		use gtk.tree_model;
 
@@ -224,8 +228,8 @@ package body et_canvas_board_lines is
 		--put_line ("signal layer " & to_string (object_signal_layer));
 
 		-- Auto-enable the affected conductor and restrict layers:
-		enable_conductor (object_signal_layer);
-		enable_via_restrict (object_signal_layer);
+		display_conductor (layers, object_signal_layer);
+		display_via_restrict (layers, object_signal_layer);
 
 		et_canvas_board.redraw_board;
 	end signal_layer_changed;

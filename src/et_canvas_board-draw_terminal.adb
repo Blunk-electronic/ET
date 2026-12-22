@@ -148,7 +148,7 @@ is
 	procedure draw_tht_outer_layers_drilled is begin
 		-- Draw the conductor shape of outer layers:
 		if flip then
-			if conductor_enabled (face_to_layer (TOP)) then
+			if conductor_displayed (layers, face_to_layer (TOP)) then
 				tht_outer_layer (
 					pad_contours	=> t.get_pad_shape_tht.bottom,
 					pad_position	=> (t.get_place, t.get_rotation),
@@ -156,7 +156,7 @@ is
 					drill_size		=> t.get_drill_size);
 			end if;
 
-			if conductor_enabled (face_to_layer (BOTTOM)) then
+			if conductor_displayed (layers, face_to_layer (BOTTOM)) then
 				tht_outer_layer (
 					pad_contours	=> t.get_pad_shape_tht.top,
 					pad_position	=> (t.get_place, t.get_rotation),
@@ -165,7 +165,7 @@ is
 			end if;
 
 		else -- no flip
-			if conductor_enabled (face_to_layer (TOP)) then
+			if conductor_displayed (layers, face_to_layer (TOP)) then
 				tht_outer_layer (
 					pad_contours	=> t.get_pad_shape_tht.top,
 					pad_position	=> (t.get_place, t.get_rotation),
@@ -173,7 +173,7 @@ is
 					drill_size		=> t.get_drill_size);
 			end if;
 
-			if conductor_enabled (face_to_layer (BOTTOM)) then
+			if conductor_displayed (layers, face_to_layer (BOTTOM)) then
 				tht_outer_layer (
 					pad_contours	=> t.get_pad_shape_tht.bottom,
 					pad_position	=> (t.get_place, t.get_rotation),
@@ -189,7 +189,7 @@ is
 	-- Draws the conductor shape of outer layers:
 	procedure draw_tht_outer_layers_milled is begin
 		if flip then
-			if conductor_enabled (face_to_layer (TOP)) then
+			if conductor_displayed (layers, face_to_layer (TOP)) then
 				tht_outer_layer (
 					pad_contours	=> t.get_pad_shape_tht.bottom,
 					pad_position	=> (t.get_place, t.get_rotation),
@@ -197,7 +197,7 @@ is
 					hole_contours	=> t.get_millings);
 			end if;
 
-			if conductor_enabled (face_to_layer (BOTTOM)) then
+			if conductor_displayed (layers, face_to_layer (BOTTOM)) then
 				tht_outer_layer (
 					pad_contours	=> t.get_pad_shape_tht.top,
 					pad_position	=> (t.get_place, t.get_rotation),
@@ -207,7 +207,7 @@ is
 			end if;
 
 		else
-			if conductor_enabled (face_to_layer (TOP)) then
+			if conductor_displayed (layers, face_to_layer (TOP)) then
 				tht_outer_layer (
 					pad_contours	=> t.get_pad_shape_tht.top,
 					pad_position	=> (t.get_place, t.get_rotation),
@@ -215,7 +215,7 @@ is
 					hole_contours	=> t.get_millings);
 			end if;
 
-			if conductor_enabled (face_to_layer (BOTTOM)) then
+			if conductor_displayed (layers, face_to_layer (BOTTOM)) then
 				tht_outer_layer (
 					pad_contours	=> t.get_pad_shape_tht.bottom,
 					pad_position	=> (t.get_place, t.get_rotation),
@@ -242,7 +242,7 @@ is
 			unused_mirror_style : type_mirror := MIRROR_NO;
 
 		begin
-			if inner_conductors_enabled (bottom_layer) then
+			if inner_conductors_displayed (layers, bottom_layer) then
 
 				-- Build a circle that represents
 				-- the restring of inner layers:
@@ -318,7 +318,7 @@ is
 			polygon_tmp : type_polygon;
 			pad_contours : type_contour;
 		begin
-			if inner_conductors_enabled (bottom_layer) then
+			if inner_conductors_displayed (layers, bottom_layer) then
 
 				-- Make a temporary polygon from the hole contours:
 				polygon_tmp := to_polygon (hole_contours, fill_tolerance, EXPAND);
@@ -440,7 +440,7 @@ is
 		-- put_line ("draw_tht_stop_mask");
 
 		if flip then
-			if stopmask_enabled (TOP) then
+			if is_stopmask_displayed (layers, TOP) then
 				set_color_stop_mask (TOP, brightness);
 
 				draw_stopmask (
@@ -449,7 +449,7 @@ is
 					pad_position	=> (t.get_place, t.get_rotation));
 			end if;
 
-			if stopmask_enabled (BOTTOM) then
+			if is_stopmask_displayed (layers, BOTTOM) then
 				set_color_stop_mask (BOTTOM, brightness);
 
 				draw_stopmask (
@@ -459,7 +459,7 @@ is
 			end if;
 
 		else -- not flipped
-			if stopmask_enabled (TOP) then
+			if is_stopmask_displayed (layers, TOP) then
 				set_color_stop_mask (TOP, brightness);
 
 				draw_stopmask (
@@ -468,7 +468,7 @@ is
 					pad_position	=> (t.get_place, t.get_rotation));
 			end if;
 
-			if stopmask_enabled (BOTTOM) then
+			if is_stopmask_displayed (layers, BOTTOM) then
 				set_color_stop_mask (BOTTOM, brightness);
 
 				draw_stopmask (
@@ -494,7 +494,7 @@ is
 
 		use pac_draw_text;
 	begin
-		if conductors_enabled then
+		if conductors_displayed (layers) then
 
 			set_color_terminal_name (brightness);
 
@@ -606,7 +606,7 @@ is
 
 		begin
 			if flip then
-				if conductor_enabled (face_to_layer (TOP)) then
+				if conductor_displayed (layers, face_to_layer (TOP)) then
 					set_color_conductor (face_to_layer (TOP), brightness);
 
 					if f = BOTTOM then
@@ -618,7 +618,7 @@ is
 				end if;
 
 
-				if conductor_enabled (face_to_layer (BOTTOM)) then
+				if conductor_displayed (layers, face_to_layer (BOTTOM)) then
 					set_color_conductor (face_to_layer (BOTTOM), brightness);
 
 					if f = TOP then
@@ -632,7 +632,7 @@ is
 
 			else -- not flipped
 
-				if conductor_enabled (face_to_layer (TOP)) then
+				if conductor_displayed (layers, face_to_layer (TOP)) then
 					set_color_conductor (face_to_layer (TOP), brightness);
 
 					if f = TOP then
@@ -644,7 +644,7 @@ is
 				end if;
 
 
-				if conductor_enabled (face_to_layer (BOTTOM)) then
+				if conductor_displayed (layers, face_to_layer (BOTTOM)) then
 					set_color_conductor (face_to_layer (BOTTOM), brightness);
 
 					if f = BOTTOM then
@@ -728,7 +728,7 @@ is
 
 
 			if flip then
-				if stopmask_enabled (TOP) then
+				if is_stopmask_displayed (layers, TOP) then
 					set_color_stop_mask (TOP, brightness);
 
 					if f = BOTTOM then
@@ -737,7 +737,7 @@ is
 				end if;
 
 
-				if stopmask_enabled (BOTTOM) then
+				if is_stopmask_displayed (layers, BOTTOM) then
 					set_color_stop_mask (BOTTOM, brightness);
 
 					if f = TOP then
@@ -748,7 +748,7 @@ is
 
 			else -- not flipped
 
-				if stopmask_enabled (TOP) then
+				if is_stopmask_displayed (layers, TOP) then
 					set_color_stop_mask (TOP, brightness);
 
 					if f = TOP then
@@ -757,7 +757,7 @@ is
 				end if;
 
 
-				if stopmask_enabled (BOTTOM) then
+				if is_stopmask_displayed (layers, BOTTOM) then
 					set_color_stop_mask (BOTTOM, brightness);
 
 					if f = BOTTOM then
@@ -845,7 +845,7 @@ is
 
 
 			if flip then
-				if stencil_enabled (TOP) then
+				if is_stencil_displayed (layers, TOP) then
 					set_color_stencil (TOP, brightness);
 
 					if f = BOTTOM then
@@ -854,7 +854,7 @@ is
 				end if;
 
 
-				if stencil_enabled (BOTTOM) then
+				if is_stencil_displayed (layers, BOTTOM) then
 					set_color_stencil (BOTTOM, brightness);
 
 					if f = TOP then
@@ -865,7 +865,7 @@ is
 
 			else -- not flipped
 
-				if stencil_enabled (TOP) then
+				if is_stencil_displayed (layers, TOP) then
 					set_color_stencil (TOP, brightness);
 
 					if f = TOP then
@@ -874,7 +874,7 @@ is
 				end if;
 
 
-				if stencil_enabled (BOTTOM) then
+				if is_stencil_displayed (layers, BOTTOM) then
 					set_color_stencil (BOTTOM, brightness);
 
 					if f = BOTTOM then

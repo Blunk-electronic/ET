@@ -230,7 +230,7 @@ package body et_canvas_board_keepout is
 		procedure propose_objects (face : in type_face) is
 			use et_display.board;
 		begin
-			if keepout_enabled (face) then
+			if is_keepout_displayed (layers, face) then
 
 				propose_segments (
 					module_cursor	=> active_module,

@@ -68,7 +68,7 @@ procedure draw_via_restrict is
 		use pac_draw_contours;
 	begin
 		-- Draw the polygon if restrict layer is enabled:
-		if via_restrict_layer_enabled (element (c).layers) then
+		if via_restrict_displayed (layers, element (c).layers) then
 
 			draw_contour (
 				contour	=> element (c),
@@ -85,7 +85,7 @@ procedure draw_via_restrict is
 		use et_colors.board;
 	begin
 		-- Draw the zone if restrict layer is enabled:
-		if via_restrict_layer_enabled (element (c).layers) then
+		if via_restrict_displayed (layers, element (c).layers) then
 
 			set_color_background;
 

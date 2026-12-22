@@ -67,7 +67,7 @@ procedure draw_route_restrict is
 		line : type_route_restrict_line renames element (c);
 	begin
 		-- Draw the line if restrict layer is enabled:
-		if route_restrict_layer_enabled (line.layers) then
+		if route_restrict_displayed (layers, line.layers) then
 
 			draw_line (line => line, width => zero,
 					   stroke => DO_STROKE);
@@ -79,7 +79,7 @@ procedure draw_route_restrict is
 		arc : type_route_restrict_arc renames element (c);
 	begin
 		-- Draw the arc if restrict layer is enabled:
-		if route_restrict_layer_enabled (arc.layers) then
+		if route_restrict_displayed (layers, arc.layers) then
 
 			draw_arc (
 				arc		=> arc,
@@ -94,7 +94,7 @@ procedure draw_route_restrict is
 		circle : type_route_restrict_circle renames element (c);
 	begin
 		-- Draw the circle if restrict layer is enabled:
-		if route_restrict_layer_enabled (circle.layers) then
+		if route_restrict_displayed (layers, circle.layers) then
 
 			draw_circle (
 				circle	=> circle,
@@ -111,7 +111,7 @@ procedure draw_route_restrict is
 		use pac_draw_contours;
 	begin
 		-- Draw the polygon if restrict layer is enabled:
-		if route_restrict_layer_enabled (element (c).layers) then
+		if route_restrict_displayed (layers, element (c).layers) then
 
 			draw_contour (
 				contour	=> element (c),
@@ -128,7 +128,7 @@ procedure draw_route_restrict is
 		use et_colors.board;
 	begin
 		-- Draw the zone if restrict layer is enabled:
-		if route_restrict_layer_enabled (element (c).layers) then
+		if route_restrict_displayed (layers, element (c).layers) then
 
 			set_color_background;
 

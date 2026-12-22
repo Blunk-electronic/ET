@@ -100,7 +100,9 @@ package body et_canvas_board_vias is
 
 -- CATEGORY
 
-	procedure category_changed (combo : access gtk_combo_box_record'class) is
+	procedure category_changed (
+		combo : access gtk_combo_box_record'class)
+	is
 		-- Get the model and active iter from the combo box:
 		model : constant gtk_tree_model := combo.get_model;
 		iter : constant gtk_tree_iter := combo.get_active_iter;
@@ -123,7 +125,9 @@ package body et_canvas_board_vias is
 
 -- DESTINATION LAYER (FOR BLIND VIAS ONLY)
 
-	procedure destination_changed (combo : access gtk_combo_box_record'class) is
+	procedure destination_changed (
+		combo : access gtk_combo_box_record'class)
+	is
 		-- Get the model and active iter from the combo box:
 		model : constant gtk_tree_model := combo.get_model;
 		iter : constant gtk_tree_iter := combo.get_active_iter;
@@ -137,7 +141,7 @@ package body et_canvas_board_vias is
 		--put_line ("signal layer " & to_string (preliminary_via.destination_blind));
 
 		-- Auto-enable the affected conductor layer:
-		enable_conductor (preliminary_via.destination_blind);
+		display_conductor (layers, preliminary_via.destination_blind);
 
 		et_canvas_board.redraw_board;
 	end destination_changed;
