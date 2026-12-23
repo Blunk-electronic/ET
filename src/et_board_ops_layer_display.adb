@@ -398,10 +398,10 @@ package body et_board_ops_layer_display is
 
 
 
-	procedure display_layers (
+	procedure display_conductor (
 		module_cursor	: in pac_generic_modules.cursor;
 		layers			: in pac_signal_layers.set;
-		status			: in type_layer_status;
+		status			: in type_layer_status := ON;
 		log_threshold	: in type_log_level)
 	is
 
@@ -445,7 +445,7 @@ package body et_board_ops_layer_display is
 			process		=> query_module'access);
 
 		log_indentation_down;
-	end display_layers;
+	end display_conductor;
 
 
 

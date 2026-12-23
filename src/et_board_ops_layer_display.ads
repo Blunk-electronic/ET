@@ -123,12 +123,10 @@ package et_board_ops_layer_display is
 		log_threshold	: in type_log_level);
 
 
-	-- Enables the given signal layers so that they
-	-- are displayed:
-	procedure display_layers (
+	procedure display_conductor (
 		module_cursor	: in pac_generic_modules.cursor;
 		layers			: in pac_signal_layers.set;
-		status			: in type_layer_status; -- CS: default ON ?
+		status			: in type_layer_status := ON;
 		log_threshold	: in type_log_level);
 
 

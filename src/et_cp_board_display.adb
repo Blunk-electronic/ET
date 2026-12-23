@@ -313,7 +313,7 @@ package body et_cp_board_display is
 
 			log_indentation_up;
 
-			display_layers (module, layers_tmp, ls, log_threshold + 2);
+			display_conductor (module, layers_tmp, ls, log_threshold + 2);
 
 			-- CS exception handler if status is invalid ?
 
