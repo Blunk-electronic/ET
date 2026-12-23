@@ -44,6 +44,8 @@
 
 
 -- with ada.text_io;			use ada.text_io;
+with ada.strings;					use ada.strings;
+
 with et_module;						use et_module;
 -- with et_modes.board;
 -- with et_undo_redo;
@@ -70,6 +72,408 @@ package body et_board_ops_layer_display is
 	begin
 		query_element (module_cursor, query_module'access);
 	end set_layers_status;
+
+
+
+
+
+
+	procedure display_outline (
+		module_cursor	: in pac_generic_modules.cursor;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level)
+	is
+
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
+		begin
+			display_outline (module.board.displayed_layers, status);
+		end query_module;
+
+	begin
+
+		log (text => "module " & to_string (module_cursor)
+			& " display board outline " & to_string (status),
+			level => log_threshold);
+
+		log_indentation_up;
+
+		generic_modules.update_element (
+			position	=> module_cursor,
+			process		=> query_module'access);
+
+		log_indentation_down;
+	end display_outline;
+
+
+
+
+
+	procedure display_ratsnest (
+		module_cursor	: in pac_generic_modules.cursor;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level)
+	is
+
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
+		begin
+			display_ratsnest (module.board.displayed_layers, status);
+		end query_module;
+
+	begin
+
+		log (text => "module " & to_string (module_cursor)
+			& " display ratsnest/airwires " & to_string (status),
+			level => log_threshold);
+
+		log_indentation_up;
+
+		generic_modules.update_element (
+			position	=> module_cursor,
+			process		=> query_module'access);
+
+		log_indentation_down;
+	end display_ratsnest;
+
+
+
+
+
+	procedure display_silkscreen (
+		module_cursor	: in pac_generic_modules.cursor;
+		face			: in type_face;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level)
+	is
+
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
+		begin
+			display_silkscreen (module.board.displayed_layers, face, status);
+		end query_module;
+
+	begin
+
+		log (text => "module " & to_string (module_cursor)
+			& " display silkscreen "
+			& to_string (face) & space & to_string (status),
+			level => log_threshold);
+
+		log_indentation_up;
+
+		generic_modules.update_element (
+			position	=> module_cursor,
+			process		=> query_module'access);
+
+		log_indentation_down;
+	end display_silkscreen;
+
+
+
+
+
+
+	procedure display_assy_doc (
+		module_cursor	: in pac_generic_modules.cursor;
+		face			: in type_face;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level)
+	is
+
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
+		begin
+			display_assy_doc (module.board.displayed_layers, face, status);
+		end query_module;
+
+	begin
+
+		log (text => "module " & to_string (module_cursor)
+			& " display assembly documenation "
+			& to_string (face) & space & to_string (status),
+			level => log_threshold);
+
+		log_indentation_up;
+
+		generic_modules.update_element (
+			position	=> module_cursor,
+			process		=> query_module'access);
+
+		log_indentation_down;
+	end display_assy_doc;
+
+
+
+
+
+	procedure display_keepout (
+		module_cursor	: in pac_generic_modules.cursor;
+		face			: in type_face;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level)
+	is
+
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
+		begin
+			display_keepout (module.board.displayed_layers, face, status);
+		end query_module;
+
+	begin
+
+		log (text => "module " & to_string (module_cursor)
+			& " display keepout "
+			& to_string (face) & space & to_string (status),
+			level => log_threshold);
+
+		log_indentation_up;
+
+		generic_modules.update_element (
+			position	=> module_cursor,
+			process		=> query_module'access);
+
+		log_indentation_down;
+	end display_keepout;
+
+
+
+
+
+	procedure display_stencil (
+		module_cursor	: in pac_generic_modules.cursor;
+		face			: in type_face;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level)
+	is
+
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
+		begin
+			display_stencil (module.board.displayed_layers, face, status);
+		end query_module;
+
+	begin
+		log (text => "module " & to_string (module_cursor)
+			& " display stencil "
+			& to_string (face) & space & to_string (status),
+			level => log_threshold);
+
+		log_indentation_up;
+
+		generic_modules.update_element (
+			position	=> module_cursor,
+			process		=> query_module'access);
+
+		log_indentation_down;
+	end display_stencil;
+
+
+
+
+
+
+	procedure display_stopmask (
+		module_cursor	: in pac_generic_modules.cursor;
+		face			: in type_face;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level)
+	is
+
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
+		begin
+			display_stopmask (module.board.displayed_layers, face, status);
+		end query_module;
+
+	begin
+
+		log (text => "module " & to_string (module_cursor)
+			& " display stopmask "
+			& to_string (face) & space & to_string (status),
+			level => log_threshold);
+
+		log_indentation_up;
+
+		generic_modules.update_element (
+			position	=> module_cursor,
+			process		=> query_module'access);
+
+		log_indentation_down;
+	end display_stopmask;
+
+
+
+
+
+
+
+	procedure display_origins (
+		module_cursor	: in pac_generic_modules.cursor;
+		face			: in type_face;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level)
+	is
+
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
+		begin
+			display_device_origins (module.board.displayed_layers, face, status);
+		end query_module;
+
+	begin
+
+		log (text => "module " & to_string (module_cursor)
+			& " display origins "
+			& to_string (face) & space & to_string (status),
+			level => log_threshold);
+
+		log_indentation_up;
+
+		generic_modules.update_element (
+			position	=> module_cursor,
+			process		=> query_module'access);
+
+		log_indentation_down;
+	end display_origins;
+
+
+
+
+
+	procedure display_vias (
+		module_cursor	: in pac_generic_modules.cursor;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level)
+	is
+
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
+		begin
+			display_vias (module.board.displayed_layers, status);
+		end query_module;
+
+	begin
+		log (text => "module " & to_string (module_cursor)
+			& " display vias " & to_string (status),
+			level => log_threshold);
+
+		log_indentation_up;
+
+		generic_modules.update_element (
+			position	=> module_cursor,
+			process		=> query_module'access);
+
+		log_indentation_down;
+	end display_vias;
+
+
+
+
+
+
+
+	procedure display_route_restrict (
+		module_cursor	: in pac_generic_modules.cursor;
+		layers			: in pac_signal_layers.set;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level)
+	is
+
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
+		begin
+			null;
+			--display_route_restrict (module.board.displayed_layers, layers, status);
+		end query_module;
+
+
+	begin
+		log (text => "module " & to_string (module_cursor)
+			& " display route restrict layer(s) "
+			& to_string (layers) & space
+			& to_string (status),
+			level => log_threshold);
+
+		log_indentation_up;
+
+		generic_modules.update_element (
+			position	=> module_cursor,
+			process		=> query_module'access);
+
+		log_indentation_down;
+	end display_route_restrict;
+
+
+
+
+
+
+
+	procedure display_via_restrict (
+		module_cursor	: in pac_generic_modules.cursor;
+		layers			: in pac_signal_layers.set;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level)
+	is
+
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
+		begin
+			null;
+			-- display_via_restrict (module.board.displayed_layers, layers, status);
+		end query_module;
+
+
+	begin
+		log (text => "module " & to_string (module_cursor)
+			& " display via restrict layer(s) "
+			& to_string (layers) & space
+			& to_string (status),
+			level => log_threshold);
+
+		log_indentation_up;
+
+		generic_modules.update_element (
+			position	=> module_cursor,
+			process		=> query_module'access);
+
+		log_indentation_down;
+	end display_via_restrict;
+
 
 
 

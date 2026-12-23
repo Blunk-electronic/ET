@@ -230,6 +230,12 @@ package et_display.board is
 		return boolean;
 
 
+	procedure display_device_origins (
+		layers	: in out type_displayed_layers;
+		face	: in type_face;
+		status	: in type_layer_status := ON);
+
+
 
 
 -- RATSNEST:
@@ -237,6 +243,11 @@ package et_display.board is
 	function is_ratsnest_displayed (
 		layers	: in type_displayed_layers)
 		return boolean;
+
+
+	procedure display_ratsnest (
+		layers	: in out type_displayed_layers;
+		status	: in type_layer_status := ON);
 
 
 
@@ -290,6 +301,10 @@ package et_display.board is
 	-- CS: currently not used and probably
 	-- not required.
 
+	-- Enables the via layer layer:
+	procedure display_vias (
+		layers	: in out type_displayed_layers;
+		status	: in type_layer_status := ON);
 
 
 

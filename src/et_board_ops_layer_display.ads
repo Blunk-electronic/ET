@@ -38,6 +38,8 @@
 -- To Do:
 --
 
+with et_pcb_sides;					use et_pcb_sides;
+with et_pcb_signal_layers;			use et_pcb_signal_layers;
 
 with et_module_names;				use et_module_names;
 with et_generic_modules;			use et_generic_modules;
@@ -61,6 +63,78 @@ package et_board_ops_layer_display is
 		layers			: out type_displayed_layers);
 
 
+	procedure display_outline (
+		module_cursor	: in pac_generic_modules.cursor;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level);
+
+
+	procedure display_ratsnest (
+		module_cursor	: in pac_generic_modules.cursor;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level);
+
+
+	procedure display_silkscreen (
+		module_cursor	: in pac_generic_modules.cursor;
+		face			: in type_face;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level);
+
+
+	procedure display_assy_doc (
+		module_cursor	: in pac_generic_modules.cursor;
+		face			: in type_face;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level);
+
+
+	procedure display_keepout (
+		module_cursor	: in pac_generic_modules.cursor;
+		face			: in type_face;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level);
+
+
+	procedure display_stencil (
+		module_cursor	: in pac_generic_modules.cursor;
+		face			: in type_face;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level);
+
+
+	procedure display_stopmask (
+		module_cursor	: in pac_generic_modules.cursor;
+		face			: in type_face;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level);
+
+
+	procedure display_origins (
+		module_cursor	: in pac_generic_modules.cursor;
+		face			: in type_face;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level);
+
+
+	procedure display_vias (
+		module_cursor	: in pac_generic_modules.cursor;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level);
+
+
+	procedure display_route_restrict (
+		module_cursor	: in pac_generic_modules.cursor;
+		layers			: in pac_signal_layers.set;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level);
+
+
+	procedure display_via_restrict (
+		module_cursor	: in pac_generic_modules.cursor;
+		layers			: in pac_signal_layers.set;
+		status			: in type_layer_status := ON;
+		log_threshold	: in type_log_level);
 
 end et_board_ops_layer_display;
 

@@ -264,6 +264,21 @@ package body et_display.board is
 
 
 
+	procedure display_device_origins (
+		layers	: in out type_displayed_layers;
+		face	: in type_face;
+		status	: in type_layer_status := ON)
+	is begin
+		case face is
+			when TOP => layers.device_origins.top := status;
+			when BOTTOM => layers.device_origins.bottom := status;
+		end case;
+	end display_device_origins;
+
+
+
+
+
 
 -- RATSNEST:
 
@@ -271,6 +286,14 @@ package body et_display.board is
 		layers	: in type_displayed_layers)
 		return boolean
 	is (layers.ratsnest = ON);
+
+
+	procedure display_ratsnest (
+		layers	: in out type_displayed_layers;
+		status	: in type_layer_status := ON)
+	is begin
+		layers.ratsnest := status;
+	end display_ratsnest;
 
 
 
@@ -382,6 +405,15 @@ package body et_display.board is
 		layers	: in type_displayed_layers)
 		return boolean
 	is (layers.vias = ON);
+
+
+	procedure display_vias (
+		layers	: in out type_displayed_layers;
+		status	: in type_layer_status := ON)
+	is begin
+		layers.vias := status;
+	end display_vias;
+
 
 
 

@@ -117,9 +117,9 @@ package et_board_ops_signal_layers is
 	procedure display_layers (
 		module_cursor	: in pac_generic_modules.cursor;
 		layers			: in pac_signal_layers.set;
-		status			: in type_layer_status;
+		status			: in type_layer_status; -- CS: default ON ?
 		log_threshold	: in type_log_level);
-
+	-- CS: move to et_board_ops_layer_display
 
 end et_board_ops_signal_layers;
 
