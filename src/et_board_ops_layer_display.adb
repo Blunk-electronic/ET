@@ -398,6 +398,57 @@ package body et_board_ops_layer_display is
 
 
 
+	procedure display_layers (
+		module_cursor	: in pac_generic_modules.cursor;
+		layers			: in pac_signal_layers.set;
+		status			: in type_layer_status;
+		log_threshold	: in type_log_level)
+	is
+
+		-- Iterates through the given layer set
+		-- and enables them one by one:
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in out type_generic_module)
+		is
+			pragma unreferenced (module_name);
+
+
+			procedure query_layer (
+				c : in pac_signal_layers.cursor)
+			is
+				use pac_signal_layers;
+				ly : type_signal_layer renames element (c);
+			begin
+				log (text => "layer " & to_string (ly),
+					 level => log_threshold + 1);
+
+				module.board.displayed_layers.conductors (ly) := status;
+			end query_layer;
+
+		begin
+			layers.iterate (query_layer'access);
+		end query_module;
+
+
+	begin
+		log (text => "module " & to_string (module_cursor)
+			 & " display signal layers " & to_string (layers)
+			 & " status " & to_string (status),
+			level => log_threshold);
+
+		log_indentation_up;
+
+		update_element (
+			container	=> generic_modules,
+			position	=> module_cursor,
+			process		=> query_module'access);
+
+		log_indentation_down;
+	end display_layers;
+
+
+
 
 
 	procedure display_route_restrict (

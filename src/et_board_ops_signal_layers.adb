@@ -23,7 +23,7 @@
 -- <http://www.gnu.org/licenses/>.                                          --
 ------------------------------------------------------------------------------
 
---   For correct displaying set tab with in your editor to 4.
+--   For correct displaying set tab width in your editor to 4.
 
 --   The two letters "CS" indicate a "construction site" where things are not
 --   finished yet or intended for the future.
@@ -40,17 +40,13 @@
 --
 
 
-
 -- with ada.exceptions;				use ada.exceptions;
-
-
 -- with ada.text_io;			use ada.text_io;
+
 with et_module;						use et_module;
 with et_modes.board;
 with et_undo_redo;
 with et_commit;
-
-with et_display.board;				use et_display.board;
 
 
 package body et_board_ops_signal_layers is
@@ -285,60 +281,6 @@ package body et_board_ops_signal_layers is
 		query_element (module, query_module'access);
 		return result;
 	end get_deepest_conductor_layer;
-
-
-
-
-
-
-	procedure display_layers (
-		module_cursor	: in pac_generic_modules.cursor;
-		layers			: in pac_signal_layers.set;
-		status			: in type_layer_status;
-		log_threshold	: in type_log_level)
-	is
-
-		-- Iterates through the given layer set
-		-- and enables them one by one:
-		procedure query_module (
-			module_name	: in type_module_name;
-			module		: in out type_generic_module)
-		is
-			pragma unreferenced (module_name);
-
-
-			procedure query_layer (
-				c : in pac_signal_layers.cursor)
-			is
-				use pac_signal_layers;
-				ly : type_signal_layer renames element (c);
-			begin
-				log (text => "layer " & to_string (ly),
-					 level => log_threshold + 1);
-
-				module.board.displayed_layers.conductors (ly) := status;
-			end query_layer;
-
-		begin
-			layers.iterate (query_layer'access);
-		end query_module;
-
-
-	begin
-		log (text => "module " & to_string (module_cursor)
-			 & " display signal layers " & to_string (layers)
-			 & " status " & to_string (status),
-			level => log_threshold);
-
-		log_indentation_up;
-
-		update_element (
-			container	=> generic_modules,
-			position	=> module_cursor,
-			process		=> query_module'access);
-
-		log_indentation_down;
-	end display_layers;
 
 
 
