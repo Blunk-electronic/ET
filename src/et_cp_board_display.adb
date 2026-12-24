@@ -307,7 +307,7 @@ package body et_cp_board_display is
 
 			-- CS: evaluate the error flag
 
-			log (text => "display conductor layers "
+			log (text => "display conductor layer(s) "
 				& to_string (layers_tmp) & space & to_string (ls),
 				level => log_threshold + 1);
 
@@ -322,7 +322,7 @@ package body et_cp_board_display is
 
 
 	begin
-		log (text => "display conductor/signal layers", level => log_threshold);
+		log (text => "display conductor/signal layer(s)", level => log_threshold);
 		log_indentation_up;
 
 		case cmd_field_count is
@@ -424,12 +424,15 @@ package body et_cp_board_display is
 
 
 		procedure display_restrict_layer (
-			objects	: in string; -- route/via
-			layer	: in string; -- 1, 2, 8, ...
-			status	: in string := "")
+			category		: in string; -- route/via
+			layers_string	: in string; -- 1, 2, 8, [4-6] ...
+			status			: in string := "")
 		is
+			use et_board_ops_signal_layers;
 			ls : type_layer_status;
-			ly : type_signal_layer;
+
+			layers_tmp : pac_signal_layers.set;
+			error : boolean := false;
 		begin
 			-- Convert the given status to type_layer_status.
 			-- If no status given, assume status ON:
@@ -439,40 +442,61 @@ package body et_cp_board_display is
 				ls := to_layer_status (status);
 			end if;
 
-			-- Convert the given layer to type_signal_layer:
-			ly := to_signal_layer (layer);
+			-- Convert the given layer string to
+			-- a real set of signal layers;
+			layers_tmp := to_signal_layers (
+				layers_string, log_threshold + 1, error);
 
-			if objects = keyword_route then
-				log (text => "display route restrict layer " & to_string (ly) & space & to_string (ls),
+
+			-- Route restrict:
+			if category = keyword_route then
+				log (text => "display route restrict layer(s) "
+					& to_string (layers_tmp) & space & to_string (ls),
 					level => log_threshold + 1);
 
-				-- layers.route_restrict (ly) := ls;
+				log_indentation_up;
 
-			elsif objects = keyword_via then
-				log (text => "display via restrict layer " & to_string (ly) & space & to_string (ls),
+				display_route_restrict (module, layers_tmp, ls, log_threshold + 2);
+
+				log_indentation_down;
+
+
+			-- Via restrict:
+			elsif category = keyword_via then
+				log (text => "display via restrict layer(s) "
+					& to_string (layers_tmp) & space & to_string (ls),
 					level => log_threshold + 1);
 
-				-- layers.via_restrict (ly) := ls;
+				log_indentation_up;
+
+				display_via_restrict (module, layers_tmp, ls, log_threshold + 2);
+
+				log_indentation_down;
+
 
 			else
 				log (SEVERITY_ERROR, "Expect keyword " &
-						enclose_in_quotes (keyword_route) & " or " &
-						enclose_in_quotes (keyword_via) & "after noun " &
-						to_string (NOUN_RESTRICT) & " !",
-						console => true);
+					enclose_in_quotes (keyword_route) & " or " &
+					enclose_in_quotes (keyword_via) & "after noun " &
+					to_string (NOUN_RESTRICT) & " !");
 				raise constraint_error;
 			end if;
 
 			-- CS exception handler if status is invalid
 		end display_restrict_layer;
 
+
 	begin
-		-- CS log message
+		log (text => "display restrict layer(s)", level => log_threshold);
+		log_indentation_up;
+
 
 		case cmd_field_count is
-			when 6 => display_restrict_layer (get_field (cmd, 5), get_field (cmd, 6)); -- if status is omitted
+			when 6 => display_restrict_layer (
+				get_field (cmd, 5), get_field (cmd, 6)); -- if status is omitted
 
-			when 7 => display_restrict_layer (get_field (cmd, 5), get_field (cmd, 6), get_field (cmd, 7));
+			when 7 => display_restrict_layer (
+				get_field (cmd, 5), get_field (cmd, 6), get_field (cmd, 7));
 
 			when 8 .. type_field_count'last =>
 				command_too_long (cmd, cmd_field_count - 1);

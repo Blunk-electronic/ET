@@ -451,6 +451,7 @@ package body et_board_ops_layer_display is
 
 
 
+
 	procedure display_route_restrict (
 		module_cursor	: in pac_generic_modules.cursor;
 		layers			: in pac_signal_layers.set;
@@ -463,8 +464,23 @@ package body et_board_ops_layer_display is
 			module		: in out type_generic_module)
 		is
 			pragma unreferenced (module_name);
+
+
+			procedure query_layer (
+				c : in pac_signal_layers.cursor)
+			is
+				use pac_signal_layers;
+				ly : type_signal_layer renames element (c);
+			begin
+				log (text => "layer " & to_string (ly),
+					 level => log_threshold + 1);
+
+				module.board.displayed_layers.route_restrict (ly) := status;
+			end query_layer;
+
 		begin
-			null;
+			layers.iterate (query_layer'access);
+
 			--display_route_restrict (module.board.displayed_layers, layers, status);
 		end query_module;
 
@@ -503,8 +519,23 @@ package body et_board_ops_layer_display is
 			module		: in out type_generic_module)
 		is
 			pragma unreferenced (module_name);
+
+
+			procedure query_layer (
+				c : in pac_signal_layers.cursor)
+			is
+				use pac_signal_layers;
+				ly : type_signal_layer renames element (c);
+			begin
+				log (text => "layer " & to_string (ly),
+					 level => log_threshold + 1);
+
+				module.board.displayed_layers.via_restrict (ly) := status;
+			end query_layer;
+
 		begin
-			null;
+			layers.iterate (query_layer'access);
+
 			-- display_via_restrict (module.board.displayed_layers, layers, status);
 		end query_module;
 
