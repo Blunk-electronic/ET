@@ -78,40 +78,11 @@ package et_display.board is
 
 
 
-	type type_displayed_layers is record -- CS: must be private
-	-- CS: rename to type_layer_display_status ?
-		outline			: type_layer_status := ON;
-		plated_millings	: type_layer_status := ON;
 
-		silkscreen		: type_layer_status_paired := (top => ON, bottom => OFF);
-		assy_doc		: type_layer_status_paired := (top => ON, bottom => OFF);
-		keepout			: type_layer_status_paired := (others => OFF);
-		stopmask		: type_layer_status_paired := (others => OFF);
-		stencil			: type_layer_status_paired := (others => OFF);
-		device_origins	: type_layer_status_paired := (others => ON);
-		-- CS text_origins (for texts and placeholders) ?
-
-		ratsnest		: type_layer_status := ON;
+	type type_displayed_layers is private;
+	
 
 
-		-- By default conductor layers 1..4 are displayed:
-		conductors		: type_layer_status_conductors := (
-							1 => ON,
-							2 => ON,
-							3 => ON,
-							4 => ON,
-							others => OFF);
-
-		--vias			: type_vias := (others => OFF);
-		vias			: type_layer_status := ON; -- CS really useful ?
-		route_restrict	: type_layer_status_route_restrict := (others => OFF);
-		via_restrict	: type_layer_status_via_restrict := (others => OFF);
-	end record;
-
-
-
-	-- layers : type_displayed_layers;
-	-- CS: This should be an element of a generic module.
 
 
 
@@ -410,6 +381,42 @@ package et_display.board is
 		layers		: in out type_displayed_layers;
 		layer_set	: in pac_signal_layers.set;
 		status		: in type_layer_status := ON);
+
+
+
+
+private
+
+	type type_displayed_layers is record
+	-- CS: rename to type_layer_display_status ?
+		outline			: type_layer_status := ON;
+		plated_millings	: type_layer_status := ON;
+
+		silkscreen		: type_layer_status_paired := (top => ON, bottom => OFF);
+		assy_doc		: type_layer_status_paired := (top => ON, bottom => OFF);
+		keepout			: type_layer_status_paired := (others => OFF);
+		stopmask		: type_layer_status_paired := (others => OFF);
+		stencil			: type_layer_status_paired := (others => OFF);
+		device_origins	: type_layer_status_paired := (others => ON);
+		-- CS text_origins (for texts and placeholders) ?
+
+		ratsnest		: type_layer_status := ON;
+
+
+		-- By default conductor layers 1..4 are displayed:
+		conductors		: type_layer_status_conductors := (
+							1 => ON,
+							2 => ON,
+							3 => ON,
+							4 => ON,
+							others => OFF);
+
+		--vias			: type_vias := (others => OFF);
+		vias			: type_layer_status := ON; -- CS really useful ?
+		route_restrict	: type_layer_status_route_restrict := (others => OFF);
+		via_restrict	: type_layer_status_via_restrict := (others => OFF);
+	end record;
+
 
 end et_display.board;
 
