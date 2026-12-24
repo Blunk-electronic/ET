@@ -19,6 +19,7 @@
 - human readable and editable design and model files
 - multi-schematic/board/layout support
 - true hierarchic and modular design with interfaces (so called Netchangers) at the module boundaries
+  (see <http://www.blunk-electronic.de/pub/agile-hw/netchangers_en.pdf> for details)
 - submodules instantiated in parent module by reference
 - extensive design rule checking (device prefixes, purpose of user-interactive devices, partcodes, pinout of board-to-board connections ...)
 - interfacing with system modeling tools
@@ -97,6 +98,7 @@ et --open-project demo --log-level 4 --script demo/test_schematic_group.scr
 ```
 
 
+
 ### Documentation
 
 User Manual <http://www.blunk-electronic.de/ET/pdf/caesystemet.pdf>
@@ -116,7 +118,10 @@ uv run make html
 ```
 
 For those interested in the basic mechanisms of the canvas engine, a textbook is available
-at <http://www.blunk-electronic.de/en/index.html>.
+at <http://www.blunk-electronic.de/en/index.html>. It can be downloaded for free here:
+- German: <http://www.blunk-electronic.de/pub/buecher/canvas/2025-02-24_canvas_de.pdf>
+- English: <http://www.blunk-electronic.de/pub/buecher/canvas/2025-06-04_canvas_en.pdf>
+
 
 
 ### Installation
@@ -137,6 +142,8 @@ $ alr build
 - The build process cares for everything required (GtkAda, GprBuild, ...).
 - The outcome is the binary executable file ET in $HOME/bin (where other executables usually live).
 - Please let me know if anything fails so that I can improve the install process.
+
+
 
 #### Known Issues
 - Currently the build process aborts with the error message:
