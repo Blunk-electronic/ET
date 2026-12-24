@@ -344,10 +344,36 @@ package body et_display.board is
 
 	procedure display_conductor (
 		layers	: in out type_displayed_layers;
-		layer	: in type_signal_layer)
+		layer	: in type_signal_layer;
+		status	: in type_layer_status := ON)
 	is begin
-		layers.conductors (layer) := ON;
+		layers.conductors (layer) := status;
 	end display_conductor;
+
+
+
+	procedure display_conductors (
+		layers		: in out type_displayed_layers;
+		layer_set	: in pac_signal_layers.set;
+		status		: in type_layer_status := ON)
+	is
+		use pac_signal_layers;
+
+		procedure query_layer (
+			c : in pac_signal_layers.cursor)
+		is
+			ly : type_signal_layer renames element (c);
+		begin
+			-- Enable the candidate layer in
+			-- the given layers:
+			layers.conductors (ly) := status;
+		end query_layer;
+
+	begin
+		-- Iterate the given layer set:
+		layer_set.iterate (query_layer'access);
+	end display_conductors;
+
 
 
 
@@ -488,11 +514,36 @@ package body et_display.board is
 
 	procedure display_route_restrict (
 		layers	: in out type_displayed_layers;
-		layer	: in type_signal_layer)
+		layer	: in type_signal_layer;
+		status	: in type_layer_status := ON)
 	is begin
-		layers.route_restrict (layer) := ON;
+		layers.route_restrict (layer) := status;
 	end display_route_restrict;
 
+
+
+
+	procedure display_route_restrict (
+		layers		: in out type_displayed_layers;
+		layer_set	: in pac_signal_layers.set;
+		status		: in type_layer_status := ON)
+	is
+		use pac_signal_layers;
+
+		procedure query_layer (
+			c : in pac_signal_layers.cursor)
+		is
+			ly : type_signal_layer renames element (c);
+		begin
+			-- Enable the candidate layer in
+			-- the given layers:
+			layers.route_restrict (ly) := status;
+		end query_layer;
+
+	begin
+		-- Iterate the given layer set:
+		layer_set.iterate (query_layer'access);
+	end display_route_restrict;
 
 
 
@@ -570,12 +621,36 @@ package body et_display.board is
 
 	procedure display_via_restrict (
 		layers	: in out type_displayed_layers;
-		layer 	: in type_signal_layer)
+		layer 	: in type_signal_layer;
+		status	: in type_layer_status := ON)
 	is begin
-		layers.via_restrict (layer) := ON;
+		layers.via_restrict (layer) := status;
 	end display_via_restrict;
 
 
+
+
+	procedure display_via_restrict (
+		layers		: in out type_displayed_layers;
+		layer_set	: in pac_signal_layers.set;
+		status		: in type_layer_status := ON)
+	is
+		use pac_signal_layers;
+
+		procedure query_layer (
+			c : in pac_signal_layers.cursor)
+		is
+			ly : type_signal_layer renames element (c);
+		begin
+			-- Enable the candidate layer in
+			-- the given layers:
+			layers.via_restrict (ly) := status;
+		end query_layer;
+
+	begin
+		-- Iterate the given layer set:
+		layer_set.iterate (query_layer'access);
+	end display_via_restrict;
 
 
 end et_display.board;

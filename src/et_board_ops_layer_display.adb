@@ -405,35 +405,22 @@ package body et_board_ops_layer_display is
 		log_threshold	: in type_log_level)
 	is
 
-		-- Iterates through the given layer set
-		-- and enables them one by one:
+		-- Sets the status of the given layers:
 		procedure query_module (
 			module_name	: in type_module_name;
 			module		: in out type_generic_module)
 		is
 			pragma unreferenced (module_name);
-
-
-			procedure query_layer (
-				c : in pac_signal_layers.cursor)
-			is
-				use pac_signal_layers;
-				ly : type_signal_layer renames element (c);
-			begin
-				log (text => "layer " & to_string (ly),
-					 level => log_threshold + 1);
-
-				module.board.displayed_layers.conductors (ly) := status;
-			end query_layer;
-
 		begin
-			layers.iterate (query_layer'access);
+			display_conductors (
+				module.board.displayed_layers, layers, status);
+
 		end query_module;
 
 
 	begin
 		log (text => "module " & to_string (module_cursor)
-			 & " display signal layers " & to_string (layers)
+			 & " display signal layer(s) " & to_string (layers)
 			 & " status " & to_string (status),
 			level => log_threshold);
 
@@ -459,29 +446,16 @@ package body et_board_ops_layer_display is
 		log_threshold	: in type_log_level)
 	is
 
+		-- Sets the status of the given layers:
 		procedure query_module (
 			module_name	: in type_module_name;
 			module		: in out type_generic_module)
 		is
 			pragma unreferenced (module_name);
-
-
-			procedure query_layer (
-				c : in pac_signal_layers.cursor)
-			is
-				use pac_signal_layers;
-				ly : type_signal_layer renames element (c);
-			begin
-				log (text => "layer " & to_string (ly),
-					 level => log_threshold + 1);
-
-				module.board.displayed_layers.route_restrict (ly) := status;
-			end query_layer;
-
 		begin
-			layers.iterate (query_layer'access);
+			display_route_restrict (
+				module.board.displayed_layers, layers, status);
 
-			--display_route_restrict (module.board.displayed_layers, layers, status);
 		end query_module;
 
 
@@ -514,29 +488,16 @@ package body et_board_ops_layer_display is
 		log_threshold	: in type_log_level)
 	is
 
+		-- Sets the status of the given layers:
 		procedure query_module (
 			module_name	: in type_module_name;
 			module		: in out type_generic_module)
 		is
 			pragma unreferenced (module_name);
-
-
-			procedure query_layer (
-				c : in pac_signal_layers.cursor)
-			is
-				use pac_signal_layers;
-				ly : type_signal_layer renames element (c);
-			begin
-				log (text => "layer " & to_string (ly),
-					 level => log_threshold + 1);
-
-				module.board.displayed_layers.via_restrict (ly) := status;
-			end query_layer;
-
 		begin
-			layers.iterate (query_layer'access);
+			display_via_restrict (
+				module.board.displayed_layers, layers, status);
 
-			-- display_via_restrict (module.board.displayed_layers, layers, status);
 		end query_module;
 
 

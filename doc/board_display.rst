@@ -27,6 +27,11 @@ Display Conductor Layers
 
 		display conductors [1-3,6]
 
+	.. code-block::
+
+		display conductors [1-3,5-10]
+
+
 
 	Via the option [on/off] layers can also be turned
 	off:
@@ -126,6 +131,10 @@ Display Route Restrict
 
 		display restrict route [1-3,6]
 
+	.. code-block::
+
+		display restrict route [1-3,5-10]
+
 
 	Via the option [on/off] layers can also be turned
 	off:
@@ -154,6 +163,11 @@ Display Via Restrict
 	.. code-block::
 
 		display restrict via [1-3,6]
+
+	.. code-block::
+
+		display restrict via [1-3,5-10]
+
 
 
 	Via the option [on/off] layers can also be turned

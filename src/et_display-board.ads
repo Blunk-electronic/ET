@@ -279,8 +279,15 @@ package et_display.board is
 	-- Enables the given conductor layer:
 	procedure display_conductor (
 		layers	: in out type_displayed_layers;
-		layer	: in type_signal_layer);
+		layer	: in type_signal_layer;
+		status	: in type_layer_status := ON);
 
+
+	-- Enables the given set of conductor layers:
+	procedure display_conductors (
+		layers		: in out type_displayed_layers;
+		layer_set	: in pac_signal_layers.set;
+		status		: in type_layer_status := ON);
 
 
 	-- Returns all enabled conductor layers
@@ -345,7 +352,15 @@ package et_display.board is
 	-- Enables the given route restrict layer:
 	procedure display_route_restrict (
 		layers	: in out type_displayed_layers;
-		layer	: in type_signal_layer);
+		layer	: in type_signal_layer;
+		status	: in type_layer_status := ON);
+
+
+	-- Enables the given set of route restrict layers:
+	procedure display_route_restrict (
+		layers		: in out type_displayed_layers;
+		layer_set	: in pac_signal_layers.set;
+		status		: in type_layer_status := ON);
 
 
 
@@ -386,8 +401,15 @@ package et_display.board is
 	-- Enables the given via restrict layer:
 	procedure display_via_restrict (
 		layers	: in out type_displayed_layers;
-		layer 	: in type_signal_layer);
+		layer 	: in type_signal_layer;
+		status	: in type_layer_status := ON);
 
+
+	-- Enables the given set of via restrict layers:
+	procedure display_via_restrict (
+		layers		: in out type_displayed_layers;
+		layer_set	: in pac_signal_layers.set;
+		status		: in type_layer_status := ON);
 
 end et_display.board;
 
