@@ -35,8 +35,16 @@
 --
 --   history of changes:
 --
--- To Do:
+-- DESCRIPTION:
 --
+-- This package is about displaying and hiding layers
+-- of objects, conductors, restrict objects.
+--
+--
+--  To Do:
+--
+--
+
 
 with et_pcb_sides;					use et_pcb_sides;
 with et_pcb_signal_layers;			use et_pcb_signal_layers;
@@ -58,9 +66,11 @@ package et_board_ops_layer_display is
 	use pac_generic_modules;
 
 
+	-- Fetches the information about displayed or hidden layers
+	-- and outputs it via variable "layers":
 	procedure set_layers_status (
 		module_cursor	: in pac_generic_modules.cursor;
-		layers			: out type_displayed_layers);
+		layers			: out type_layer_display_status);
 
 
 	procedure display_outline (

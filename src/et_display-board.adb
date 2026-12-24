@@ -50,14 +50,14 @@ package body et_display.board is
 -- OUTLINE:
 
 	function is_outline_displayed (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return boolean
 	is (layers.outline = ON);
 
 
 
 	procedure display_outline (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		status	: in type_layer_status := ON)
 	is begin
 		layers.outline := status;
@@ -70,7 +70,7 @@ package body et_display.board is
 -- PLATED MILLINGS:
 
 	function is_plated_millings_displayed (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return boolean
 	is (layers.plated_millings = ON);
 
@@ -80,7 +80,7 @@ package body et_display.board is
 -- SILKSCREEN:
 
 	function is_silkscreen_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		face	: in type_face)
 		return boolean
 	is begin
@@ -96,7 +96,7 @@ package body et_display.board is
 
 
 	procedure display_silkscreen (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		face	: in type_face;
 		status	: in type_layer_status := ON)
 	is begin
@@ -113,7 +113,7 @@ package body et_display.board is
 -- ASSEMBLY DOCUMENTATION:
 
 	function is_assy_doc_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		face	: in type_face)
 		return boolean
 	is begin
@@ -129,7 +129,7 @@ package body et_display.board is
 
 
 	procedure display_assy_doc (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		face	: in type_face;
 		status	: in type_layer_status := ON)
 	is begin
@@ -146,7 +146,7 @@ package body et_display.board is
 -- KEEPOUT:
 
 	function is_keepout_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		face	: in type_face)
 		return boolean
 	is begin
@@ -162,7 +162,7 @@ package body et_display.board is
 
 
 	procedure display_keepout (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		face	: in type_face;
 		status	: in type_layer_status := ON)
 	is begin
@@ -181,7 +181,7 @@ package body et_display.board is
 -- STOPMASK:
 
 	function is_stopmask_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		face	: in type_face)
 		return boolean
 	is begin
@@ -197,7 +197,7 @@ package body et_display.board is
 
 
 	procedure display_stopmask (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		face	: in type_face;
 		status	: in type_layer_status := ON)
 	is begin
@@ -214,7 +214,7 @@ package body et_display.board is
 -- STENCIL:
 
 	function is_stencil_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		face	: in type_face)
 		return boolean
 	is begin
@@ -230,7 +230,7 @@ package body et_display.board is
 
 
 	procedure display_stencil (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		face	: in type_face;
 		status	: in type_layer_status := ON)
 	is begin
@@ -248,7 +248,7 @@ package body et_display.board is
 -- ORIGINS:
 
 	function is_device_origins_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		face	: in type_face)
 		return boolean
 	is begin
@@ -265,7 +265,7 @@ package body et_display.board is
 
 
 	procedure display_device_origins (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		face	: in type_face;
 		status	: in type_layer_status := ON)
 	is begin
@@ -283,13 +283,13 @@ package body et_display.board is
 -- RATSNEST:
 
 	function is_ratsnest_displayed (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return boolean
 	is (layers.ratsnest = ON);
 
 
 	procedure display_ratsnest (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		status	: in type_layer_status := ON)
 	is begin
 		layers.ratsnest := status;
@@ -302,7 +302,7 @@ package body et_display.board is
 -- CONDUCTOR LAYERS:
 
 	function conductors_displayed (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return boolean
 	is begin
 		for r in type_layer_status_conductors'first
@@ -318,7 +318,7 @@ package body et_display.board is
 
 
 	function inner_conductors_displayed (
-		layers			: in type_displayed_layers;
+		layers			: in type_layer_display_status;
 		deepest_layer	: in type_signal_layer)
 		return boolean is
 	begin
@@ -335,7 +335,7 @@ package body et_display.board is
 
 
 	function conductor_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		layer	: in type_signal_layer)
 		return boolean
 	is (layers.conductors (layer) = ON);
@@ -343,7 +343,7 @@ package body et_display.board is
 
 
 	procedure display_conductor (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		layer	: in type_signal_layer;
 		status	: in type_layer_status := ON)
 	is begin
@@ -353,7 +353,7 @@ package body et_display.board is
 
 
 	procedure display_conductors (
-		layers		: in out type_displayed_layers;
+		layers		: in out type_layer_display_status;
 		layer_set	: in pac_signal_layers.set;
 		status		: in type_layer_status := ON)
 	is
@@ -378,7 +378,7 @@ package body et_display.board is
 
 
 	function get_displayed_conductors (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return string
 	is
 		use ada.strings;
@@ -428,13 +428,13 @@ package body et_display.board is
 -- VIAS:
 
 	function vias_displayed (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return boolean
 	is (layers.vias = ON);
 
 
 	procedure display_vias (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		status	: in type_layer_status := ON)
 	is begin
 		layers.vias := status;
@@ -448,7 +448,7 @@ package body et_display.board is
 -- ROUTE RESTRICT:
 
 	function route_restrict_displayed (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return boolean
 	is begin
 		for r in type_layer_status_route_restrict'first
@@ -464,7 +464,7 @@ package body et_display.board is
 
 
 	function route_restrict_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		layer	: in type_signal_layer)
 		return boolean
 	is (layers.route_restrict (layer) = ON);
@@ -472,7 +472,7 @@ package body et_display.board is
 
 
 	function route_restrict_displayed (
-		layers		: in type_displayed_layers;
+		layers		: in type_layer_display_status;
 		layers_set	: in pac_signal_layers.set)
 		return boolean
 	is
@@ -496,7 +496,7 @@ package body et_display.board is
 
 
 	function route_restrict_displayed (
-		layers			: in type_displayed_layers;
+		layers			: in type_layer_display_status;
 		face			: in type_face;
 		deepest_layer	: in type_signal_layer)
 		return boolean
@@ -513,7 +513,7 @@ package body et_display.board is
 
 
 	procedure display_route_restrict (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		layer	: in type_signal_layer;
 		status	: in type_layer_status := ON)
 	is begin
@@ -524,7 +524,7 @@ package body et_display.board is
 
 
 	procedure display_route_restrict (
-		layers		: in out type_displayed_layers;
+		layers		: in out type_layer_display_status;
 		layer_set	: in pac_signal_layers.set;
 		status		: in type_layer_status := ON)
 	is
@@ -553,7 +553,7 @@ package body et_display.board is
 -- VIA RESTRICT:
 
 	function via_restrict_displayed (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return boolean
 	is begin
 		for r in type_layer_status_via_restrict'first
@@ -569,7 +569,7 @@ package body et_display.board is
 
 
 	function via_restrict_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		layer	: in type_signal_layer)
 		return boolean
 	is (layers.via_restrict (layer) = ON);
@@ -577,7 +577,7 @@ package body et_display.board is
 
 
 	function via_restrict_displayed (
-		layers		: in type_displayed_layers;
+		layers		: in type_layer_display_status;
 		layers_set	: in pac_signal_layers.set)
 		return boolean
 	is
@@ -601,7 +601,7 @@ package body et_display.board is
 
 
 	function via_restrict_displayed (
-		layers			: in type_displayed_layers;
+		layers			: in type_layer_display_status;
 		face			: in type_face;
 		deepest_layer	: in type_signal_layer)
 		return boolean
@@ -620,7 +620,7 @@ package body et_display.board is
 
 
 	procedure display_via_restrict (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		layer 	: in type_signal_layer;
 		status	: in type_layer_status := ON)
 	is begin
@@ -631,7 +631,7 @@ package body et_display.board is
 
 
 	procedure display_via_restrict (
-		layers		: in out type_displayed_layers;
+		layers		: in out type_layer_display_status;
 		layer_set	: in pac_signal_layers.set;
 		status		: in type_layer_status := ON)
 	is

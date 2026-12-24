@@ -355,7 +355,7 @@ package et_device_electrical.packge is
 		device				: in out type_device_electrical;
 		package_position	: in type_board_object; -- CS: no need. already provided in device
 		catch_zone			: in type_catch_zone;
-		layers				: in type_displayed_layers;
+		layers				: in type_layer_display_status;
 		count				: in out natural;
 		log_threshold		: in type_log_level);
 

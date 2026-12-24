@@ -58,7 +58,7 @@ package body et_board_ops_layer_display is
 
 	procedure set_layers_status (
 		module_cursor	: in pac_generic_modules.cursor;
-		layers			: out type_displayed_layers)
+		layers			: out type_layer_display_status)
 	is
 
 		procedure query_module (

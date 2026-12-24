@@ -403,7 +403,11 @@ package et_canvas_board is
 
 -- DISPLAYED LAYERS / LAYER STATUS:
 
-	layers : et_display.board.type_displayed_layers;
+	-- This variable is updated each time the board is drawn
+	-- via procedure draw_board.
+	-- Since many draw processes need information about displayed
+	-- or hidden layers, the variable is global:
+	layers : et_display.board.type_layer_display_status;
 
 
 end et_canvas_board;

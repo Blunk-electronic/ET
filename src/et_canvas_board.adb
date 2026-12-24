@@ -826,6 +826,7 @@ package body et_canvas_board is
 		use et_board_ops_layer_display;
 		use et_board_ops_signal_layers;
 	begin
+		-- Set the status of displayed and hidden layers:
 		et_board_ops_layer_display.set_layers_status (
 			active_module, layers);
 

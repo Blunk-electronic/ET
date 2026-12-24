@@ -79,8 +79,8 @@ package et_display.board is
 
 
 
-	type type_displayed_layers is private;
-	
+	type type_layer_display_status is private;
+
 
 
 
@@ -89,12 +89,12 @@ package et_display.board is
 -- BOARD OUTLINE:
 
 	function is_outline_displayed (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return boolean;
 
 
 	procedure display_outline (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		status	: in type_layer_status := ON);
 
 
@@ -104,7 +104,7 @@ package et_display.board is
 -- PLATED MILLINGS:
 
 	function is_plated_millings_displayed (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return boolean;
 
 
@@ -114,13 +114,13 @@ package et_display.board is
 -- SILKSCREEN:
 
 	function is_silkscreen_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		face	: in type_face)
 		return boolean;
 
 
 	procedure display_silkscreen (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		face	: in type_face;
 		status	: in type_layer_status := ON);
 
@@ -130,13 +130,13 @@ package et_display.board is
 -- ASSEMBLY DOCUMENTATION:
 
 	function is_assy_doc_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		face	: in type_face)
 		return boolean;
 
 
 	procedure display_assy_doc (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		face	: in type_face;
 		status	: in type_layer_status := ON);
 
@@ -146,13 +146,13 @@ package et_display.board is
 -- KEEPOUT:
 
 	function is_keepout_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		face	: in type_face)
 		return boolean;
 
 
 	procedure display_keepout (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		face	: in type_face;
 		status	: in type_layer_status := ON);
 
@@ -163,13 +163,13 @@ package et_display.board is
 -- STOPMASK:
 
 	function is_stopmask_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		face	: in type_face)
 		return boolean;
 
 
 	procedure display_stopmask (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		face	: in type_face;
 		status	: in type_layer_status := ON);
 
@@ -180,13 +180,13 @@ package et_display.board is
 -- STENCIL:
 
 	function is_stencil_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		face	: in type_face)
 		return boolean;
 
 
 	procedure display_stencil (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		face	: in type_face;
 		status	: in type_layer_status := ON);
 
@@ -196,13 +196,13 @@ package et_display.board is
 -- ORIGINS:
 
 	function is_device_origins_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		face	: in type_face)
 		return boolean;
 
 
 	procedure display_device_origins (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		face	: in type_face;
 		status	: in type_layer_status := ON);
 
@@ -212,12 +212,12 @@ package et_display.board is
 -- RATSNEST:
 
 	function is_ratsnest_displayed (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return boolean;
 
 
 	procedure display_ratsnest (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		status	: in type_layer_status := ON);
 
 
@@ -228,35 +228,35 @@ package et_display.board is
 
 	-- Returns true if any conductor layer is enabled:
 	function conductors_displayed (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return boolean;
 
 
 	-- Returns true if any inner conductor layer is enabled.
 	-- The deepest conductor layer of the board must be provided:
 	function inner_conductors_displayed (
-		layers			: in type_displayed_layers;
+		layers			: in type_layer_display_status;
 		deepest_layer	: in type_signal_layer)
 		return boolean;
 
 
 	-- Returns true if the given conductor layer is enabled:
 	function conductor_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		layer	: in type_signal_layer)
 		return boolean;
 
 
 	-- Enables the given conductor layer:
 	procedure display_conductor (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		layer	: in type_signal_layer;
 		status	: in type_layer_status := ON);
 
 
 	-- Enables the given set of conductor layers:
 	procedure display_conductors (
-		layers		: in out type_displayed_layers;
+		layers		: in out type_layer_display_status;
 		layer_set	: in pac_signal_layers.set;
 		status		: in type_layer_status := ON);
 
@@ -264,7 +264,7 @@ package et_display.board is
 	-- Returns all enabled conductor layers
 	-- as a string like "1..4,7,10..32"
 	function get_displayed_conductors (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return string;
 
 
@@ -274,14 +274,14 @@ package et_display.board is
 
 	-- Returns true if via layer is enabled:
 	function vias_displayed (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return boolean;
 	-- CS: currently not used and probably
 	-- not required.
 
 	-- Enables the via layer layer:
 	procedure display_vias (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		status	: in type_layer_status := ON);
 
 
@@ -291,13 +291,13 @@ package et_display.board is
 
 	-- Returns true if any route restrict layer is enabled:
 	function route_restrict_displayed (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return boolean;
 
 
 	-- Returns true if the given route restrict layer is enabled:
 	function route_restrict_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		layer	: in type_signal_layer)
 		return boolean;
 
@@ -305,7 +305,7 @@ package et_display.board is
 	-- Returns true if at least one of the
 	-- given route restrict layers is enabled.
 	function route_restrict_displayed (
-		layers		: in type_displayed_layers;
+		layers		: in type_layer_display_status;
 		layers_set	: in pac_signal_layers.set)
 		return boolean;
 
@@ -314,7 +314,7 @@ package et_display.board is
 	-- on TOP/BOTTOM is enabled:
 	-- The deepest conductor layer of the board must be provided:
 	function route_restrict_displayed (
-		layers			: in type_displayed_layers;
+		layers			: in type_layer_display_status;
 		face			: in type_face;
 		deepest_layer	: in type_signal_layer)
 		return boolean;
@@ -322,14 +322,14 @@ package et_display.board is
 
 	-- Enables the given route restrict layer:
 	procedure display_route_restrict (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		layer	: in type_signal_layer;
 		status	: in type_layer_status := ON);
 
 
 	-- Enables the given set of route restrict layers:
 	procedure display_route_restrict (
-		layers		: in out type_displayed_layers;
+		layers		: in out type_layer_display_status;
 		layer_set	: in pac_signal_layers.set;
 		status		: in type_layer_status := ON);
 
@@ -340,13 +340,13 @@ package et_display.board is
 
 	-- Returns true if any via restrict layer is enabled:
 	function via_restrict_displayed (
-		layers	: in type_displayed_layers)
+		layers	: in type_layer_display_status)
 		return boolean;
 
 
 	-- Returns true if the given via restrict layer is enabled:
 	function via_restrict_displayed (
-		layers	: in type_displayed_layers;
+		layers	: in type_layer_display_status;
 		layer	: in type_signal_layer)
 		return boolean;
 
@@ -354,7 +354,7 @@ package et_display.board is
 	-- Returns true if at least one of the
 	-- given via restrict layers is enabled.
 	function via_restrict_displayed (
-		layers		: in type_displayed_layers;
+		layers		: in type_layer_display_status;
 		layers_set	: in pac_signal_layers.set)
 		return boolean;
 
@@ -363,7 +363,7 @@ package et_display.board is
 	-- on TOP/BOTTOM is enabled.
 	-- The deepest conductor layer of the board must be provided:
 	function via_restrict_displayed (
-		layers			: in type_displayed_layers;
+		layers			: in type_layer_display_status;
 		face			: in type_face;
 		deepest_layer	: in type_signal_layer)
 		return boolean;
@@ -371,14 +371,14 @@ package et_display.board is
 
 	-- Enables the given via restrict layer:
 	procedure display_via_restrict (
-		layers	: in out type_displayed_layers;
+		layers	: in out type_layer_display_status;
 		layer 	: in type_signal_layer;
 		status	: in type_layer_status := ON);
 
 
 	-- Enables the given set of via restrict layers:
 	procedure display_via_restrict (
-		layers		: in out type_displayed_layers;
+		layers		: in out type_layer_display_status;
 		layer_set	: in pac_signal_layers.set;
 		status		: in type_layer_status := ON);
 
@@ -387,8 +387,7 @@ package et_display.board is
 
 private
 
-	type type_displayed_layers is record
-	-- CS: rename to type_layer_display_status ?
+	type type_layer_display_status is record
 		outline			: type_layer_status := ON;
 		plated_millings	: type_layer_status := ON;
 

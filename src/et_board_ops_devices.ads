@@ -603,7 +603,7 @@ package et_board_ops_devices is
 	procedure propose_placeholders (
 		module_cursor	: in pac_generic_modules.cursor;
 		catch_zone		: in type_catch_zone;
-		layers			: in type_displayed_layers;
+		layers			: in type_layer_display_status;
 		count			: in out natural; -- the number of affected placeholders
 		log_threshold	: in type_log_level);
 

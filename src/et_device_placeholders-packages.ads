@@ -317,7 +317,7 @@ package et_device_placeholders.packages is
 		placeholders		: in out type_text_placeholders;
 		package_position	: in type_board_object;
 		catch_zone			: in type_catch_zone;
-		layers				: in type_displayed_layers;
+		layers				: in type_layer_display_status;
 		count				: in out natural;
 		log_threshold		: in type_log_level);
 

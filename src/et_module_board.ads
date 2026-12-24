@@ -97,7 +97,7 @@ package et_module_board is
 
 		user_settings	: type_user_settings;
 
-		displayed_layers	: type_displayed_layers;
+		displayed_layers	: type_layer_display_status;
 		-- CS: rename to layer_status
 	end record;
 
