@@ -424,6 +424,25 @@ package body et_display.board is
 
 
 
+	function get_displayed_conductors (
+		layers	: in type_layer_display_status)
+		return pac_signal_layers.set
+	is
+		result : pac_signal_layers.set;
+	begin
+		for l in type_signal_layer'first .. type_signal_layer'last loop
+			if layers.conductors (l) = ON then
+				result.insert (l);
+			end if;
+		end loop;
+
+		return result;
+	end get_displayed_conductors;
+
+
+
+
+
 
 -- VIAS:
 

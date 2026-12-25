@@ -133,12 +133,24 @@ package et_board_ops_layer_display is
 		log_threshold	: in type_log_level);
 
 
+
+
+-- CONDUCTORS:
+
 	procedure display_conductor (
 		module_cursor	: in pac_generic_modules.cursor;
 		layers			: in pac_signal_layers.set;
 		status			: in type_layer_status := ON;
 		log_threshold	: in type_log_level);
 
+	function get_displayed_conductors (
+		module_cursor	: in pac_generic_modules.cursor)
+		return pac_signal_layers.set;
+
+
+
+
+-- ROUTE RESTRICT:
 
 	procedure display_route_restrict (
 		module_cursor	: in pac_generic_modules.cursor;
@@ -146,6 +158,8 @@ package et_board_ops_layer_display is
 		status			: in type_layer_status := ON;
 		log_threshold	: in type_log_level);
 
+
+-- VIA RESTRICT:
 
 	procedure display_via_restrict (
 		module_cursor	: in pac_generic_modules.cursor;

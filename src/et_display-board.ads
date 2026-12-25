@@ -268,6 +268,12 @@ package et_display.board is
 		return string;
 
 
+	-- Returns all enabled conductor layers in a set:
+	function get_displayed_conductors (
+		layers	: in type_layer_display_status)
+		return pac_signal_layers.set;
+
+
 
 
 -- VIAS:

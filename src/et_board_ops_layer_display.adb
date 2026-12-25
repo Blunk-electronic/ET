@@ -439,6 +439,35 @@ package body et_board_ops_layer_display is
 
 
 
+	function get_displayed_conductors (
+		module_cursor	: in pac_generic_modules.cursor)
+		return pac_signal_layers.set
+	is
+		result : pac_signal_layers.set;
+
+
+		procedure query_module (
+			module_name	: in type_module_name;
+			module		: in type_generic_module)
+		is
+			pragma unreferenced (module_name);
+		begin
+			result := get_displayed_conductors (
+				module.board.displayed_layers);
+
+		end query_module;
+
+	begin
+		query_element (module_cursor, query_module'access);
+
+		return result;
+	end get_displayed_conductors;
+
+
+
+
+
+
 	procedure display_route_restrict (
 		module_cursor	: in pac_generic_modules.cursor;
 		layers			: in pac_signal_layers.set;
