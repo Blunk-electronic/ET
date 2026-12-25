@@ -643,11 +643,21 @@ package body et_board_ops_vias is
 				procedure query_via (
 					via : in out type_via)
 				is begin
+					log (text => "probe " & to_string (via),
+						level => log_threshold + 2);
+
+					log_indentation_up;
+
 					if in_area_and_in_any_layer (
 						via, area, layers, bottom_layer) then
 
+						log (text => "select " & to_string (via),
+							 level => log_threshold + 2);
+
 						set_selected (via);
 					end if;
+
+					log_indentation_down;
 				end query_via;
 
 
