@@ -1,6 +1,12 @@
 # SYSTEM ET
 ## An ECAD-Tool for Complex Schematics and PCB-Layouts
 
+SYSTEM ET is an ECAD tool for complex schematics and PCB layouts, built for agile hardware development. Its human- and machine-readable, text-based design and device-model files are optimized for version control with Git, so designs can be reviewed, diffed, and evolved like software.
+
+True hierarchical, modular design is central: submodules are instantiated by reference, interfaces at module boundaries are defined by so-called netchangers, and rig configurations describe module instances and board-to-board connections across a complete system. ET is highly scripting capable — everything available through the GUI must also be possible from the command line or a script — and runs natively on Linux under the GPL-3.0 license. The GUI is currently under construction; feedback and collaboration are welcome.
+
+Want to try it? Install ET with Alire (see [Installation](#installation) below), then work through the training examples linked further down.
+
 ### The Idea behind
 - Most ECAD tools do not allow opening, checking and editing of multiple designs simultaneously.
 - We need real hierarchic and modular designs.
