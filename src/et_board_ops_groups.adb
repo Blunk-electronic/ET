@@ -42,6 +42,9 @@
 
 with et_pcb_sides;
 with et_pcb_signal_layers;
+with et_display.board;
+
+with et_board_ops_layer_display;
 with et_board_ops_devices;
 with et_board_ops_netchangers;
 with et_board_ops_assy_doc;
@@ -252,6 +255,9 @@ package body et_board_ops_groups is
 		area			: in type_area;
 		log_threshold	: in type_log_level)
 	is
+		-- use et_display.board;
+		use et_board_ops_layer_display;
+
 
 		procedure group_devices is
 			use et_board_ops_devices;
@@ -396,20 +402,19 @@ package body et_board_ops_groups is
 		procedure group_vias is
 			use et_board_ops_vias;
 			use et_pcb_signal_layers;
-			layer : constant type_signal_layer := 1;
-			-- CS: the layer should depend on which
-			-- signal layers are displayed.
-			-- Use a layer range like (1..4) instead.
+
+			-- Get the displayed signal layers:
+			layers : constant pac_signal_layers.set :=
+				get_displayed_conductors (module_cursor);
 		begin
-			log (text => "vias",
-				 level => log_threshold + 1);
+			log (text => "vias", level => log_threshold + 1);
 
 			log_indentation_up;
 
+			-- Select all vias that are in the given area
+			-- and in any of the displayed signal layers:
 			group_vias_in_rectangular_area (
-				module_cursor, area, layer, log_threshold + 2);
-
-			-- CS iterate through the displayed signal layers
+				module_cursor, area, layers, log_threshold + 2);
 
 			log_indentation_down;
 		end group_vias;

@@ -610,7 +610,7 @@ package body et_board_ops_vias is
 	procedure group_vias_in_rectangular_area (
 		module_cursor	: in pac_generic_modules.cursor;
 		area			: in type_area;
-		layer			: in type_signal_layer;
+		layers			: in pac_signal_layers.set;
 		log_threshold	: in type_log_level)
 	is
 
@@ -643,7 +643,9 @@ package body et_board_ops_vias is
 				procedure query_via (
 					via : in out type_via)
 				is begin
-					if in_area_and_in_layer (via, area, layer, bottom_layer) then
+					if in_area_and_in_any_layer (
+						via, area, layers, bottom_layer) then
+
 						set_selected (via);
 					end if;
 				end query_via;
@@ -676,7 +678,7 @@ package body et_board_ops_vias is
 		log (text => "module " & to_string (module_cursor)
 			 & " group vias in rectangular area "
 			 & to_string (area)
-			 & " signal layer " & to_string (layer),
+			 & " signal layer(s) " & to_string (layers),
 			level => log_threshold);
 
 		log_indentation_up;
