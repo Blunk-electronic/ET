@@ -362,6 +362,15 @@ package et_via is
 		bottom	: in type_signal_layer)
 		return boolean;
 
+	-- Returns true if the given via is in any
+	-- of the given signal layers.
+	-- (For more see function in_area_and_in_layer):
+	function in_area_and_in_any_layer (
+		via		: in type_via;
+		area	: in type_area;
+		layers	: in pac_signal_layers.set;
+		bottom	: in type_signal_layer)
+		return boolean;
 
 
 

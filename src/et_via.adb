@@ -368,6 +368,47 @@ package body et_via is
 
 
 
+	function in_area_and_in_any_layer (
+		via		: in type_via;
+		area	: in type_area;
+		layers	: in pac_signal_layers.set;
+		bottom	: in type_signal_layer)
+		return boolean
+	is
+		result : boolean := false;
+
+		use pac_signal_layers;
+		layer_cursor : pac_signal_layers.cursor := layers.first;
+
+		procedure query_layer (
+			layer : type_signal_layer)
+		is begin
+			result := in_area_and_in_layer (
+				via, area, layer, bottom);
+		end query_layer;
+
+	begin
+		-- Iterate through the given layer set
+		-- and test if the given via is in the
+		-- given area and in the candidate signal layer.
+		-- On match, abort the loop and return true:
+		while has_element (layer_cursor) loop
+			query_element (layer_cursor, query_layer'access);
+
+			if result = true then
+				exit;
+			end if;
+
+			next (layer_cursor);
+		end loop;
+
+		return result;
+	end in_area_and_in_any_layer;
+
+
+
+
+
 
 	function to_string (
 		via : in type_via)
