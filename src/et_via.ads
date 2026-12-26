@@ -46,6 +46,7 @@
 with et_board_geometry;			use et_board_geometry;
 with et_drill;					use et_drill;
 with et_via_category;			use et_via_category;
+with et_via_layers;				use et_via_layers;
 with et_pcb_signal_layers;		use et_pcb_signal_layers;
 with et_design_rules_board;		use et_design_rules_board;
 with et_fonts;					use et_fonts;
@@ -62,57 +63,20 @@ package et_via is
 
 -- MICROVIA:
 
+	-- CS: Move microvia related stuff to a
+	-- separate package.
+
 	type type_micro_vias_allowed is (NO, YES);
 
-	function to_micro_vias_allowed (allowed : in string) return type_micro_vias_allowed;
+	function to_micro_vias_allowed (
+		allowed : in string)
+		return type_micro_vias_allowed;
 
-	function to_string (allowed : in type_micro_vias_allowed) return string;
-
-
-
-
--- SIGNAL LAYERS:
-
-	-- For blind or buried vias use this type.
-	-- This is about inner layers only:
-	subtype type_via_inner_layer is type_signal_layer range
-		type_signal_layer'first + 1 -- the topmost inner layer
-		..
-		type_signal_layer'last - 1; -- the deepest inner layer.
-		-- NOTE: The upper end of the range defined here does not
-		-- suffice. The deepest inner layer of a particular buried or blind
-		-- via must be validated against the pcb layer stack of the board.
+	function to_string (
+		allowed : in type_micro_vias_allowed)
+		return string;
 
 
-	-- This is for buried vias. They never use
-	-- outer signal layers but only inner layers:
-	type type_buried_layers is record
-		-- The topmost signal layer of the via:
-		upper	: type_via_inner_layer := type_via_inner_layer'first;
-		-- CS rename to top
-
-		-- The deepest signal layer of the via:
-		lower	: type_via_inner_layer := type_via_inner_layer'first;
-		-- CS rename to bottom
-
-		-- NOTE: It is reasonable to use as default the
-		-- same as for the upper layer. The last value in
-		-- range type_via_inner_layer would always produce a lower
-		-- layer much deeper than the deepest layer of the stack.
-	end record;
-
-
-
-	-- Converts two strings like "2" and "6" to a type_buried_layers.
-	-- Checks the layers. The layers must be inner layers. Otherwise
-	-- exception error is raised.
-	function to_buried_layers (
-		upper, lower	: in string; -- 2, 6
-		bottom			: in type_signal_layer) -- 16
-		return type_buried_layers;
-
-
-	function to_string (layers : in type_buried_layers) return string;
 
 
 

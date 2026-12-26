@@ -45,6 +45,7 @@ with et_canvas_messages;				use et_canvas_messages;
 with et_board_geometry;					use et_board_geometry;
 
 with et_drill;							use et_drill;
+with et_via_layers;						use et_via_layers;
 with et_via;							use et_via;
 with et_via_category;					use et_via_category;
 with et_design_rules_board;				use et_design_rules_board;

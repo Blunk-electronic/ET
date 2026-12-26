@@ -117,6 +117,7 @@ package body et_via is
 
 
 
+
 -- RESTRING:
 
 	function get_restring_inner (
@@ -459,49 +460,6 @@ package body et_via is
 
 
 
-
-	function to_buried_layers (
-		upper, lower	: in string; -- 2, 6
-		bottom			: in type_signal_layer) -- 16
-		return type_buried_layers
-	is
-		u, l : type_signal_layer;
-		layers : type_buried_layers; -- to be returned
-
-		text : constant string := " invalid. Must be an inner signal layer !";
-	begin
-		u := to_signal_layer (upper);
-		l := to_signal_layer (lower);
-
-		-- Validate upper layer:
-		if u > type_signal_layer'first and u < bottom then
-			layers.upper := u;
-		else
-			raise semantic_error_1 with
-				"ERROR: Layer " & upper & text;
-		end if;
-
-		-- Validate lower layer:
-		if u < l then
-			if l < bottom then
-				layers.lower := l;
-			else
-				raise semantic_error_1 with
-					"ERROR: Layer " & lower & text;
-			end if;
-		else
-			raise semantic_error_1 with
-				"ERROR: The lower layer must be deeper than " & upper & " !";
-		end if;
-
-		return layers;
-	end to_buried_layers;
-
-
-
-	function to_string (layers : in type_buried_layers)
-		return string
-	is (to_string (layers.upper) & space & to_string (layers.lower));
 
 
 

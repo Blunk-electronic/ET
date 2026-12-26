@@ -46,6 +46,7 @@ with et_board_ops_signal_layers;
 with et_board_ops_ratsnest;			use et_board_ops_ratsnest;
 
 with et_pcb_signal_layers;			use et_pcb_signal_layers;
+with et_via_layers;					use et_via_layers;
 with et_module;						use et_module;
 with et_keywords;					use et_keywords;
 

@@ -36,7 +36,7 @@
 --
 --   history of changes:
 --
--- ToDo:
+-- To Do:
 -- - clean up
 -- - move write via to separate package
 -- - move write fill zone to separate package
@@ -59,6 +59,7 @@ with et_track_segment.arcs;
 with et_track_segment.circles;
 
 with et_via_category;				use et_via_category;
+with et_via_layers;
 with et_via;
 with et_vias;
 
@@ -311,6 +312,8 @@ package body et_module_write_tracks_route is
 				via : type_via renames element (c);
 				-- CS: apply functions that return a string directly
 				-- so that calls of to_string are no longer needed.
+
+				use et_via_layers;
 			begin
 				section_mark (section_via, HEADER);
 

@@ -60,6 +60,7 @@ with et_drill;
 with et_design_rules_board;
 
 with et_via_category;					use et_via_category;
+with et_via_layers;						use et_via_layers;
 with et_via;							use et_via;
 with et_vias;
 
