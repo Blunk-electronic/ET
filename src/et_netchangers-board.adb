@@ -138,6 +138,46 @@ package body et_netchangers.board is
 
 
 
+	function in_area_and_in_any_layer (
+		netchanger	: in type_netchanger;
+		area		: in type_area;
+		layers		: in pac_signal_layers.set)
+		return boolean
+	is
+		result : boolean := false;
+
+		use pac_signal_layers;
+		layer_cursor : pac_signal_layers.cursor := layers.first;
+
+		procedure query_layer (
+			layer : type_signal_layer)
+		is begin
+			result := in_layer_and_in_area (
+				netchanger, layer, area);
+		end query_layer;
+
+	begin
+		-- Iterate through the given layer set
+		-- and test if the given netchanger is in the
+		-- given area and in the candidate signal layer.
+		-- On match, abort the loop and return true:
+		while has_element (layer_cursor) loop
+			query_element (layer_cursor, query_layer'access);
+
+			if result = true then
+				exit;
+			end if;
+
+			next (layer_cursor);
+		end loop;
+
+		return result;
+	end in_area_and_in_any_layer;
+
+
+
+
+
 
 -- CATCH ZONE:
 

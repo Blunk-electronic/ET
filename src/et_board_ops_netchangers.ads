@@ -167,11 +167,11 @@ package et_board_ops_netchangers is
 
 	-- Sets "selected" flag of all netchangers
 	-- that are in the given area and in
-	-- the given signal layer:
+	-- any of the given signal layers:
 	procedure group_netchangers_in_rectangular_area (
 		module_cursor	: in pac_generic_modules.cursor;
 		area			: in type_area;
-		layer			: in type_signal_layer;
+		layers			: in pac_signal_layers.set;
 		log_threshold	: in type_log_level);
 
 

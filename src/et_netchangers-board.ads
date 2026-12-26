@@ -90,11 +90,22 @@ package et_netchangers.board is
 	-- Returns true if the given netchanger
 	-- in the given signal layer and in the
 	-- given area:
-	function in_layer_and_in_area (
+	function in_layer_and_in_area ( -- CS: rename to in_area_and_in_layer
 		netchanger	: in type_netchanger;
-		layer		: in type_signal_layer;
+		layer		: in type_signal_layer; -- CS: swap order of layer and area
 		area		: in type_area)
 		return boolean;
+
+
+	-- Returns true if the given netchanger is in any
+	-- of the given signal layers.
+	-- (For more see function in_area_and_in_layer):
+	function in_area_and_in_any_layer (
+		netchanger	: in type_netchanger;
+		area		: in type_area;
+		layers		: in pac_signal_layers.set)
+		return boolean;
+
 
 
 

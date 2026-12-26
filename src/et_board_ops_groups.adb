@@ -282,10 +282,11 @@ package body et_board_ops_groups is
 		procedure group_netchangers is
 			use et_board_ops_netchangers;
 			use et_pcb_signal_layers;
-			layer : constant type_signal_layer := 1;
-			-- CS: the layer should depend on which
-			-- signal layers are displayed.
-			-- Use a layer range like (1..4) instead.
+
+			-- Get the displayed signal layers:
+			layers : constant pac_signal_layers.set :=
+				get_displayed_conductors (module_cursor);
+
 		begin
 			log (text => "netchangers",
 				 level => log_threshold + 1);
@@ -293,9 +294,7 @@ package body et_board_ops_groups is
 			log_indentation_up;
 
 			group_netchangers_in_rectangular_area (
-				module_cursor, area, layer, log_threshold + 2);
-
-			-- CS iterate through the displayed signal layers
+				module_cursor, area, layers, log_threshold + 2);
 
 			log_indentation_down;
 		end group_netchangers;

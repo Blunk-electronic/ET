@@ -594,7 +594,7 @@ package body et_board_ops_netchangers is
 	procedure group_netchangers_in_rectangular_area (
 		module_cursor	: in pac_generic_modules.cursor;
 		area			: in type_area;
-		layer			: in type_signal_layer;
+		layers			: in pac_signal_layers.set;
 		log_threshold	: in type_log_level)
 	is
 
@@ -615,12 +615,20 @@ package body et_board_ops_netchangers is
 				name		: in type_netchanger_id;
 				netchanger	: in out type_netchanger)
 			is begin
-				if in_layer_and_in_area (netchanger, layer, area) then
-					log (text => to_string (name),
+				log (text => "probe " & get_netchanger_name (name),
+					level => log_threshold + 1);
+
+				log_indentation_up;
+
+				if in_area_and_in_any_layer (netchanger, area, layers) then
+
+					log (text => "select " & get_netchanger_name (name),
 						 level => log_threshold + 1);
 
 					set_selected (netchanger);
 				end if;
+
+				log_indentation_down;
 			end query_netchanger;
 
 
@@ -639,7 +647,7 @@ package body et_board_ops_netchangers is
 		log (text => "module " & to_string (module_cursor)
 			 & " group netchangers in rectangular area "
 			 & to_string (area)
-			 & " signal layer " & to_string (layer),
+			 & " signal layer(s) " & to_string (layers),
 			level => log_threshold);
 
 		log_indentation_up;
