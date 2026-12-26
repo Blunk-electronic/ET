@@ -73,8 +73,9 @@ package et_via is
 
 -- SIGNAL LAYERS:
 
-	-- For blind or buried vias use this type. This is about inner layers only.
-	subtype type_via_layer is type_signal_layer range
+	-- For blind or buried vias use this type.
+	-- This is about inner layers only:
+	subtype type_via_inner_layer is type_signal_layer range
 		type_signal_layer'first + 1 -- the topmost inner layer
 		..
 		type_signal_layer'last - 1; -- the deepest inner layer.
@@ -83,18 +84,20 @@ package et_via is
 		-- via must be validated against the pcb layer stack of the board.
 
 
+	-- This is for buried vias. They never use
+	-- outer signal layers but only inner layers:
 	type type_buried_layers is record
 		-- The topmost signal layer of the via:
-		upper	: type_via_layer := type_via_layer'first;
+		upper	: type_via_inner_layer := type_via_inner_layer'first;
 		-- CS rename to top
 
 		-- The deepest signal layer of the via:
-		lower	: type_via_layer := type_via_layer'first;
+		lower	: type_via_inner_layer := type_via_inner_layer'first;
 		-- CS rename to bottom
 
 		-- NOTE: It is reasonable to use as default the
 		-- same as for the upper layer. The last value in
-		-- range type_via_layer would always produce a lower
+		-- range type_via_inner_layer would always produce a lower
 		-- layer much deeper than the deepest layer of the stack.
 	end record;
 
@@ -241,7 +244,7 @@ package et_via is
 	-- Otherwise an exception is raised:
 	function get_bottom_layer (
 		via		: in type_via)
-		return type_via_layer;
+		return type_via_inner_layer;
 
 	-- CS: function that returns a string
 
@@ -249,14 +252,14 @@ package et_via is
 	-- Otherwise an exception is raised:
 	procedure set_bottom_layer (
 		via		: in out type_via;
-		bottom	: in type_via_layer);
+		bottom	: in type_via_inner_layer);
 
 
 	-- This function works with a BLIND_DRILLED_FROM_BOTTOM via only.
 	-- Otherwise an exception is raised:
 	function get_top_layer (
 		via		: in type_via)
-		return type_via_layer;
+		return type_via_inner_layer;
 
 	-- CS: function that returns a string
 
@@ -264,7 +267,7 @@ package et_via is
 	-- Otherwise an exception is raised:
 	procedure set_top_layer (
 		via		: in out type_via;
-		top		: in type_via_layer);
+		top		: in type_via_inner_layer);
 
 
 
@@ -288,7 +291,7 @@ package et_via is
 	-- Otherwise an exception is raised:
 	function get_buried_top_layer (
 		via		: in type_via)
-		return type_via_layer;
+		return type_via_inner_layer;
 
 	-- CS: function that returns a string
 
@@ -296,14 +299,14 @@ package et_via is
 	-- Otherwise an exception is raised:
 	procedure set_buried_top_layer (
 		via		: in out type_via;
-		layer	: in type_via_layer);
+		layer	: in type_via_inner_layer);
 
 
 	-- This function works with a BURIED via only.
 	-- Otherwise an exception is raised:
 	function get_buried_bottom_layer (
 		via		: in type_via)
-		return type_via_layer;
+		return type_via_inner_layer;
 
 	-- CS: function that returns a string
 
@@ -311,7 +314,7 @@ package et_via is
 	-- Otherwise an exception is raised:
 	procedure set_buried_bottom_layer (
 		via		: in out type_via;
-		layer	: in type_via_layer);
+		layer	: in type_via_inner_layer);
 
 
 
@@ -453,7 +456,7 @@ private
 				restring_top	: type_restring_width;
 
 				-- the deepest layer of the via:
-				lower			: type_via_layer; -- CS rename to bottom_layer
+				lower			: type_via_inner_layer; -- CS rename to bottom_layer
 
 				-- CS: stop mask open
 
@@ -461,7 +464,7 @@ private
 				restring_bottom	: type_restring_width;
 
 				-- the topmost layer of the via:
-				upper			: type_via_layer; -- CS rename to top_layer
+				upper			: type_via_inner_layer; -- CS rename to top_layer
 
 				-- CS: stop mask open
 

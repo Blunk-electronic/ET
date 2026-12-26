@@ -266,8 +266,8 @@ package body et_cp_board_via is
 		restring_bottom	: type_restring_width;
 		restring_inner	: type_restring_width;
 		buried_layers	: type_buried_layers;
-		lower_layer		: type_via_layer;
-		upper_layer		: type_via_layer;
+		lower_layer		: type_via_inner_layer;
+		upper_layer		: type_via_inner_layer;
 
 
 		procedure set_net_name is begin

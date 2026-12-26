@@ -578,7 +578,7 @@ package body et_canvas_board_vias is
 			-- Insert the available destination layers in the storage model:
 			for choice in
 				-- The topmost layer is number 2 because this is about BLIND vias:
-				type_via_layer'first ..
+				type_via_inner_layer'first ..
 
 				-- The deepest available layer depends on the stack configuration.
 				-- The bottom layer must not be the destination because this
@@ -587,7 +587,7 @@ package body et_canvas_board_vias is
 			loop
 				storage_model.append (iter);
 				gtk.list_store.set (storage_model, iter, column_0,
-					type_via_layer'image (choice));
+					type_via_inner_layer'image (choice));
 			end loop;
 
 			-- Create the combo box:
@@ -639,7 +639,7 @@ package body et_canvas_board_vias is
 			-- Insert the available destination layers in the storage model:
 			for choice in
 				-- The topmost layer is number 2 because this is about BURIED vias:
-				type_via_layer'first ..
+				type_via_inner_layer'first ..
 
 				-- The deepest available layer depends on the stack configuration.
 				-- The bottom layer must not be the destination because this
@@ -648,7 +648,7 @@ package body et_canvas_board_vias is
 			loop
 				storage_model.append (iter);
 				gtk.list_store.set (storage_model, iter, column_0,
-					type_via_layer'image (choice));
+					type_via_inner_layer'image (choice));
 			end loop;
 
 			-- Create the combo box:
@@ -699,7 +699,7 @@ package body et_canvas_board_vias is
 			-- Insert the available destination layers in the storage model:
 			for choice in
 				-- The topmost layer is number 2 because this is about BURIED vias:
-				type_via_layer'first ..
+				type_via_inner_layer'first ..
 
 				-- The deepest available layer depends on the stack configuration.
 				-- The bottom layer must not be the destination because this
@@ -708,7 +708,7 @@ package body et_canvas_board_vias is
 			loop
 				storage_model.append (iter);
 				gtk.list_store.set (storage_model, iter, column_0,
-					type_via_layer'image (choice));
+					type_via_inner_layer'image (choice));
 			end loop;
 
 			-- Create the combo box:

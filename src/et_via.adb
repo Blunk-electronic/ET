@@ -188,13 +188,13 @@ package body et_via is
 
 	function get_bottom_layer (
 		via		: in type_via)
-		return type_via_layer
+		return type_via_inner_layer
 	is (via.lower);
 
 
 	procedure set_bottom_layer (
 		via		: in out type_via;
-		bottom	: in type_via_layer)
+		bottom	: in type_via_inner_layer)
 	is begin
 		via.lower := bottom;
 	end set_bottom_layer;
@@ -202,13 +202,13 @@ package body et_via is
 
 	function get_top_layer (
 		via		: in type_via)
-		return type_via_layer
+		return type_via_inner_layer
 	is (via.upper);
 
 
 	procedure set_top_layer (
 		via		: in out type_via;
-		top		: in type_via_layer)
+		top		: in type_via_inner_layer)
 	is begin
 		via.upper := top;
 	end set_top_layer;
@@ -232,13 +232,13 @@ package body et_via is
 
 	function get_buried_top_layer (
 		via		: in type_via)
-		return type_via_layer
+		return type_via_inner_layer
 	is (via.layers.upper);
 
 
 	procedure set_buried_top_layer (
 		via		: in out type_via;
-		layer	: in type_via_layer)
+		layer	: in type_via_inner_layer)
 	is begin
 		via.layers.upper := layer;
 	end set_buried_top_layer;
@@ -246,13 +246,13 @@ package body et_via is
 
 	function get_buried_bottom_layer (
 		via		: in type_via)
-		return type_via_layer
+		return type_via_inner_layer
 	is (via.layers.lower);
 
 
 	procedure set_buried_bottom_layer (
 		via		: in out type_via;
-		layer	: in type_via_layer)
+		layer	: in type_via_inner_layer)
 	is begin
 		via.layers.lower := layer;
 	end set_buried_bottom_layer;
@@ -269,9 +269,11 @@ package body et_via is
 		layer	: in type_signal_layer)
 		return boolean
 	is
-		-- if the given via is not buried, then an exception is raised here,
+		-- if the given via is not buried, then an
+		-- exception is raised here,
 		-- because only buried vias have the element "layers":
-		subtype stack is type_via_layer range via.layers.upper .. via.layers.lower;
+		subtype stack is type_via_inner_layer
+			range via.layers.upper .. via.layers.lower;
 	begin
 		if layer in stack then
 			return true;
@@ -295,7 +297,7 @@ package body et_via is
 					-- CS: remove this statement once the
 					-- following statement has been proven correct:
 
-					-- subtype stack is type_via_layer
+					-- subtype stack is type_via_inner_layer
 					-- 	range type_signal_layer'first + 1 .. via.lower;
 
 					subtype stack is type_signal_layer
@@ -314,7 +316,7 @@ package body et_via is
 					-- CS: remove this statement once the
 					-- following statement has been proven correct:
 
-					-- subtype stack is type_via_layer
+					-- subtype stack is type_via_inner_layer
 					-- 	range via.upper .. bottom - 1;
 
 					subtype stack is type_signal_layer

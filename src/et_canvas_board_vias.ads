@@ -65,7 +65,7 @@ package et_canvas_board_vias is
 		diameter			: type_drill_size := type_drill_size'first;
 
 		-- for blind via:
-		destination_blind	: type_via_layer := type_via_layer'first;
+		destination_blind	: type_via_inner_layer := type_via_inner_layer'first;
 
 		restring_inner		: type_restring_width := type_restring_width'first;
 		restring_outer		: type_restring_width := type_restring_width'first;

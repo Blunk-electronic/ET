@@ -74,7 +74,7 @@ package body et_module_read_via is
 	via_restring_inner	: type_restring_width; -- CS default DRC
 	via_restring_outer	: type_restring_width; -- CS default DRC
 	via_layers_buried	: type_buried_layers;
-	via_layer_blind		: type_via_layer;
+	via_layer_blind		: type_via_inner_layer;
 
 
 
@@ -227,7 +227,7 @@ package body et_module_read_via is
 		via_diameter := type_drill_size'first;
 		via_category := via_category_default;
 		via_layers_buried := (others => <>);
-		via_layer_blind := type_via_layer'first;
+		via_layer_blind := type_via_inner_layer'first;
 		-- CS
 		-- via_restring_inner := DRC ?
 		-- via_restring_outer :=
