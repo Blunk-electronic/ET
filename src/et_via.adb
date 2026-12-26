@@ -282,6 +282,7 @@ package body et_via is
 
 
 
+
 	function blind_via_uses_layer (
 		via		: in type_via;
 		layer	: in type_signal_layer;
@@ -291,8 +292,15 @@ package body et_via is
 		case via.category is
 			when BLIND_DRILLED_FROM_TOP =>
 				declare
-					subtype stack is type_via_layer
-						range type_signal_layer'first + 1 .. via.lower;
+					-- CS: remove this statement once the
+					-- following statement has been proven correct:
+
+					-- subtype stack is type_via_layer
+					-- 	range type_signal_layer'first + 1 .. via.lower;
+
+					subtype stack is type_signal_layer
+						range type_signal_layer'first .. via.lower;
+					-- CS: correct ?
 				begin
 					if layer in stack then
 						return true;
@@ -303,8 +311,15 @@ package body et_via is
 
 			when BLIND_DRILLED_FROM_BOTTOM =>
 				declare
-					subtype stack is type_via_layer
-						range via.upper .. bottom - 1;
+					-- CS: remove this statement once the
+					-- following statement has been proven correct:
+
+					-- subtype stack is type_via_layer
+					-- 	range via.upper .. bottom - 1;
+
+					subtype stack is type_signal_layer
+						range via.upper .. bottom;
+					-- CS: correct ?
 				begin
 					if layer in stack then
 						return true;
@@ -316,6 +331,7 @@ package body et_via is
 			when others => raise constraint_error;
 		end case;
 	end blind_via_uses_layer;
+
 
 
 
